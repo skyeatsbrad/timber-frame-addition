@@ -1892,7 +1892,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const TWO = document.documentElement.dataset.walls === "2s";
 const LINK = document.documentElement.dataset.link || "closet";                       // conn | closet | hall
 const LNAME = { conn: "Connector", closet: "Closet link", hall: "Back hall" }[LINK];
-const SHOW_ROOMS = true;                                                             // the share build turns this off until the whole house is measured
+const SHOW_ROOMS = true;                                                             // existing-house rooms, plan tab and wall paint (set false to hide them)
 const GIRT_BOT = 8.0, GIRT_TOP = 8.0 + 11.25 / 12, FLOOR = GIRT_TOP + 0.75 / 12;   // 8'-0" ceiling, 9'-0" floor
 const SPAN = 30, LEN = 50, WALL = TWO ? FLOOR + 8 + 7.5 / 12 : 12.0, OH = 2;     // 8'-0" clear under the 8x8 ties; LEN = z of the west gable
 const L60 = document.documentElement.dataset.len === "60";                          // 30×60: the extra bay goes on the east end
