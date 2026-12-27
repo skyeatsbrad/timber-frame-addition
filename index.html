@@ -2765,7 +2765,7 @@ const LAU = { x0: HBA.x0, x1: HBA.x0 + 12, z0: HZ0 + HT, z1: HZH0 - HPT };   // 
 const LAUE = { x0: LAU.x0, x1: LAU.x1, z0: LAU.z0, z1: HBA.z0 - HPT }, LAUS = { x0: HBA.x1 + HPT, x1: LAU.x1, z0: HBA.z0 - HPT, z1: LAU.z1 };   // its legs: along the east wall, and the alcove south of the bath
 const LAX = (LAU.x0 + LAU.x1) / 2, LAZ = (LAUE.z0 + LAUE.z1) / 2;
 const LPD = [LAU.x1 - 0.5 - 3, LAU.x1 - 0.5], LWN = [LAU.x0 + 0.75, LAU.x0 + 3.75];   // 36″ back-porch door in the laundry's SE corner, ≈6″ off the south wall (Brad), hinged on the north jamb, swings in; a 3′ window at the north end (spot assumed)
-const LKD = [LAU.z0 + 2, LAU.z0 + 2 + 32 * IN];            // uncased opening to the kitchen in the laundry's south wall – no door (Brad); spot and 32″ width assumed
+const LKD = [LAU.z0 + 2, LAU.z0 + 2 + 32 * IN];            // floor-to-ceiling opening to the kitchen in the laundry's south wall – no door, no header (Brad); spot and 32″ width assumed
 const WDX = (LAUS.x0 + LAUS.x1) / 2;                       // stacked washer/dryer, centered in the alcove against the hall wall (assumed)
 // kitchen, ≈12′ × 14′ (old plan), wide open to the hall (Brad): lowers only on the east and south walls, the sink centered on the east wall under a centered window; on the north wall, from the hall: a pantry cabinet flush with the hall, the fridge, then the dishwasher
 const KIT = { x0: LAU.x1 + HPT, x1: LAU.x1 + HPT + 14, z0: HZ0 + HT, z1: HZH0 - HPT };
@@ -2796,7 +2796,7 @@ const MBD = [HZ1 - HT - 0.25 - 2.5, HZ1 - HT - 0.25];      // 30″ bath door in
 const MBW = [(SLX + MBB.x1) / 2 - 1.5, (SLX + MBB.x1) / 2 + 1.5];   // 3′ bedroom window, centered on the west wall of the room in front of the headboard wall
 const MAW = [(SHW.x1 + MBA.x1) / 2 - 1, (SHW.x1 + MBA.x1) / 2 + 1], MAS = HF + 4;   // 2′ bath window, centered between the shower and the bath's south wall; 4′ sill (size assumed)
 const LPW = [LVX - 1.5, LVX + 1.5], LPS = HF + 2, LFW = [MBZ - 1.5, MBZ + 1.5];   // living room: ≈36″ picture window centered on the west wall (2′ sill assumed); 3′ window centered on the front wall
-const LVE = LVR.x0 + 4;                                    // the living room's ≈4′ open entry from the hall, at its north end; an 11′ hall wall from there to the front (old plan)
+const LVE = LVR.x0 + 4;                                    // the living room's ≈4′ floor-to-ceiling opening from the hall (no header, Brad), at its north end; an 11′ hall wall from there to the front (old plan)
 const HWALL = { ...H, name: "Existing house wall", size: "8′ walls (assumed)" };
 wallOps("x", HZ0 + HT / 2, HX0, HX1, HF - 0.06, HP, [[NEX - BWW / 2, NEX + BWW / 2, WS, WH, bedwin("right", "east")],
   [...LWN, WS, WH, { mat: M.glass, info: { name: "Window – laundry, east wall (existing)", size: "north of the porch door; 3′ × 4′ drawn – spot and size not measured yet" } }],
@@ -2878,7 +2878,7 @@ function paint(axis, c, dir, u0, u1, ops, k, room, wall, y0 = HF, y1 = HP) {
 const rparts = r => r.parts || [r];                        // floor pieces – an L-shaped room lists its rectangles in parts
 const ROOMS = !SHOW_ROOMS ? [] : [
   { id: "hall", name: "Hallway", x0: HL0, x1: HX1 - HT, z0: HZH0, z1: HZH1, size: `4′ × 40′ + ≈${ftin(HX1 - HT - HL0 - 40)}`, ceil: "8′", walls: [["blue", "all"]],
-    open: "the 3 bedrooms and the master's hall door, the hall bath, the hall closet, the kitchen (open along the hall), the living room (≈4′ open entry at its north end), the office (5′ French doors), and the front door at its south end",
+    open: "the 3 bedrooms and the master's hall door, the hall bath, the hall closet, the kitchen (open along the hall), the living room (≈4′ floor-to-ceiling opening at its north end, no header), the office (5′ French doors), and the front door at its south end",
     note: `40′ measured from the closet wall, then straight on to the front door (Brad). The house as drawn (≈${ftin(HLN)} long, from the old plan's west-side rooms) puts the front door ≈${ftin(HX1 - HT - HL0 - 40)} past the measured 40′ – either the hall measurement or one of the old plan's room sizes is a little off; a tape on the house's outside length would settle it` },
   { id: "closet", name: "Shared closet", x0: CL0, x1: CL1, z0: HZH0, z1: HZH1, size: "7′-6″ × 4′", ceil: "8′",
     open: "a 30″ door centered on each side wall, one into each back bedroom; solid wall to the hall",
@@ -2898,16 +2898,16 @@ const ROOMS = !SHOW_ROOMS ? [] : [
     open: "the 30″ door from the master bedroom, in the 3′ gap west of the shower (swing assumed); one window on the west wall, centered between the shower and the south wall",
     note: `12′ hall-to-west-wall × 6′ north–south, from the earlier floor plan – not tape-measured. Laid out the way the old plan shows it: a 6′ × 3′ walk-in shower against the bedroom wall, ≈3′ in from the west wall; no tub (Brad). The glass front, the toilet and vanity spots, and the window size (2′ × 3′ drawn) are assumed – toilet and vanity not drawn yet` },
   { id: "living", name: "Living room", x0: LVR.x0, x1: LVR.x1, z0: LVR.z0, z1: LVR.z1, size: "≈12′ × 15′", ceil: "8′", approx: true, walls: [["blue", "all"]],
-    open: "a ≈4′ open entry from the hall at its north end, then an ≈11′ wall along the hall (old plan); a ≈36″ picture window centered on the west wall and one window on the front (south) wall; the front door is at the end of the hall, next door",
+    open: "a ≈4′ floor-to-ceiling opening from the hall at its north end – no door, no header (Brad) – then an ≈11′ wall along the hall (old plan); a ≈36″ picture window centered on the west wall and one window on the front (south) wall; the front door is at the end of the hall, next door",
     note: `12′ hall-to-west-wall × 15′ north–south, from the earlier floor plan – not tape-measured. Using it makes the house ≈${ftin(HLN)} long instead of the assumed 50′. Assumed: the picture window's height (5′ drawn, 2′ sill) and the front window's size and spot (3′ × 4′, centered on the room)` },
   { id: "hbath", name: "Hall bath", x0: HBA.x0, x1: HBA.x1, z0: HBA.z0, z1: HBA.z1, size: "≈5′ × 7′", ceil: "8′", approx: true, walls: [["tile", "wainscot + tub surround"], ["green", "above"]],
     open: "a door off the hall – location and width not measured (28″ drawn near the south end, swinging in); toilet, vanity and a tub-shower combo; no window",
     note: "From the earlier floor plan – not tape-measured. Laid out the way the old plan shows it: 7′ along the hall × 5′ across, with the laundry's L wrapped around its east and south sides. Fixture layout assumed (the usual 5′ × 7′ bath): the tub across the north end, the toilet and vanity on the east wall, the door opposite them. Beige stone-tile wainscot running into the shower, forest green above (Brad) – wainscot height (4′) and the tub surround's height (6′-6″) assumed" },
   { id: "laundry", name: "Laundry", x0: LAU.x0, x1: LAU.x1, z0: LAU.z0, z1: LAU.z1, parts: [LAUE, LAUS], lx: LAX, lz: LAZ, size: "≈12′ × 12′ L", ceil: "8′", approx: true, walls: [["white", "all"]],
-    open: "a door to the back porch (36″ drawn) in the east wall, ≈6″ off the laundry's SE corner (Brad); an uncased opening to the kitchen in the south wall – no door (Brad); no door to the hall; a window in the east wall; stacked washer/dryer; no sink",
+    open: "a door to the back porch (36″ drawn) in the east wall, ≈6″ off the laundry's SE corner (Brad); a floor-to-ceiling opening to the kitchen in the south wall – no door, no header (Brad); no door to the hall; a window in the east wall; stacked washer/dryer; no sink",
     note: `From the earlier floor plan – not tape-measured: a 12′ × 12′ block with the hall bath in its NW corner, leaving a ≈${ftin(LAUE.z1 - LAUE.z0)}-wide leg along the east wall and a ≈${ftin(LAUS.x1 - LAUS.x0)} × ${ftin(LAUS.z1 - LAUS.z0)} alcove south of the bath. Spots assumed: the window at the north end of the east wall, the kitchen opening at the east end of the south wall (32″ drawn), the washer/dryer in the alcove against the hall wall. The back porch isn't drawn – Brad isn't sure of it yet` },
   { id: "kitchen", name: "Kitchen", x0: KIT.x0, x1: KIT.x1, z0: KIT.z0, z1: KIT.z1, size: "≈12′ × 14′", ceil: "8′", approx: true, walls: [["blue", "all"]],
-    open: "wide open to the hall (no wall); an uncased opening to the laundry in the north wall (no door); no outside door; one window, centered on the east wall over the sink",
+    open: "wide open to the hall (no wall); a floor-to-ceiling opening to the laundry in the north wall (no door, no header); no outside door; one window, centered on the east wall over the sink",
     note: "From the earlier floor plan – not tape-measured. Lower cabinets only (no uppers) on the east and south walls, the sink centered under the window; on the north wall, from the hall: a pantry cabinet flush with the hall, the fridge, then the dishwasher. Assumed: the range on the south wall, the widths (24″ pantry, 36″ fridge, 24″ dishwasher) and the window size (3′ drawn). Eat-in table: unsure – none drawn" },
   { id: "office", name: "Office / gaming / 3D-print + hobby room", x0: OFF.x0, x1: OFF.x1, z0: OFF.z0, z1: OFF.z1, size: "≈12′ × 12′", ceil: "8′", approx: true, walls: [["beige", "all"]],
     open: "5′ French doors centered on the hall wall (two 30″ leaves, drawn swinging in); solid wall to the kitchen; no closet; a window centered on the east wall and one on the front (south) wall",
@@ -2927,11 +2927,11 @@ wallOps("z", MBA.x1 + HPT / 2, HZH1 + HPT, HZ1 - HT, HF, HP, [], M.part, { ...H,
 wallOps("z", SLX - HPT / 2, MBZ - 4, MBZ + 4, HF, HP, [], M.part, { ...H, name: "Headboard wall – master bedroom (existing)", size: "8′ wide, 4′ off the north wall, centered – a closet behind it, open at both ends (old plan)" }, HPT);
 for (const z of [SHW.z0 - HPT / 2, SHW.z1 + HPT / 2])
   wallOps("x", z, MBA.x0, SHW.x1, HF, HP, [], M.part, { ...H, name: "Shower end wall – master bath (existing)", size: "6′ × 3′ walk-in shower against the bedroom wall (old plan)" }, HPT);
-wallOps("x", HZH1 + HPT / 2, LVR.x0, HX1 - HT, HF, HP, [[LVR.x0, LVE, HF, DH, null]], M.part, { ...H, name: "Hall wall – living room (existing)", size: "≈11′, with a ≈4′ open entry at its north end (old plan)" }, HPT);
+wallOps("x", HZH1 + HPT / 2, LVR.x0, HX1 - HT, HF, HP, [[LVR.x0, LVE, HF, HP, null]], M.part, { ...H, name: "Hall wall – living room (existing)", size: "≈11′, with a ≈4′ floor-to-ceiling opening at its north end – no header (Brad)" }, HPT);
 wallOps("x", HZH0 - HPT / 2, BRX + HPT, LAU.x1 + HPT, HF, HP, [[...HBD, HF, DH, null]], M.part, { ...H, name: "Hall wall – hall bath + laundry (existing)", size: "the bath door's spot and width are assumed (28″ drawn); the laundry has no hall door" }, HPT);
 wallOps("x", HBA.z0 - HPT / 2, BRX + HPT, HBA.x1 + HPT, HF, HP, [], M.part, { ...H, name: "Hall bath – east wall (existing)", size: "≈5′ in from the hall (approx., old plan)" }, HPT);
 wallOps("z", HBA.x1 + HPT / 2, HBA.z0 - HPT, HZH0 - HPT, HF, HP, [], M.part, { ...H, name: "Hall bath – south wall (existing)", size: "≈7′ south of the back-right bedroom (approx., old plan)" }, HPT);
-wallOps("z", LAU.x1 + HPT / 2, HZ0 + HT, HZH0 - HPT, HF, HP, [[...LKD, HF, DH, null]], M.part, { ...H, name: "Laundry / kitchen wall (existing)", size: "≈12′ south of the back-right bedroom (approx., old plan); an uncased opening to the kitchen, no door (Brad) – spot and 32″ width assumed" }, HPT);
+wallOps("z", LAU.x1 + HPT / 2, HZ0 + HT, HZH0 - HPT, HF, HP, [[...LKD, HF, HP, null]], M.part, { ...H, name: "Laundry / kitchen wall (existing)", size: "≈12′ south of the back-right bedroom (approx., old plan); a floor-to-ceiling opening to the kitchen, no door or header (Brad) – spot and 32″ width assumed" }, HPT);
 wallOps("z", KIT.x1 + HPT / 2, HZ0 + HT, HZH0, HF, HP, [], M.part, { ...H, name: "Kitchen / office wall (existing)", size: "≈14′ south of the laundry (approx., old plan); the kitchen's south counter runs along it" }, HPT);
 wallOps("x", HZH0 - HPT / 2, KIT.x1 + HPT, HX1 - HT, HF, HP, [[...OFD, HF, DH, null]], M.part, { ...H, name: "Hall wall – office (existing)", size: "5′ French doors centered on it (old plan); swing assumed" }, HPT);
 for (const [x0, x1] of [[OFD[0], OFD[0] + 0.14], [OFD[1] - 0.14, OFD[1]]])
@@ -2981,6 +2981,7 @@ if (SHOW_ROOMS) {   // hall bath fixtures (Brad's list), the laundry's stacked w
   // wall paint (Brad), one coat per face – faces listed room by room; c = the face, dir = into the room
   const NOP = (zc, zd) => LINK === "conn" ? [[zc - BWW / 2, zc + BWW / 2, WS, WH]] : [[zd[0], zd[1], HF, DH]];
   const DR = (a, b) => [a, b, HF, DH];
+  const OP = (a, b) => [a, b, HF, HP];   // the two headerless, floor-to-ceiling openings (hall→living, kitchen→laundry)
   const XW = HZ1 - HT, XE = HZ0 + HT, XF = HX1 - HT;   // inside faces of the west, east and front walls
   for (const [ax, c, d, u0, u1, ops, k, room, wall] of [
     ["z", NWB.x0, 1, NWB.z0, NWB.z1, NOP(NWZ, CDW), "navy", "back-left bedroom", "north wall"], ["z", NWB.x1, -1, NWB.z0, NWB.z1, [], "navy", "back-left bedroom", "south wall"],
@@ -2994,16 +2995,16 @@ if (SHOW_ROOMS) {   // hall bath fixtures (Brad's list), the laundry's stacked w
     ["x", MBA.z0, 1, MBA.x0, MBA.x1, [], "offw", "master bath", "east (hall) wall"], ["x", XW, -1, MBA.x0, MBA.x1, [[...MAW, MAS, WH]], "offw", "master bath", "west wall"],
     ["z", MBA.x1, -1, MBA.z0, MBA.z1, [], "offw", "master bath", "south wall"],
     ["z", LVR.x0, 1, LVR.z0, LVR.z1, [], "blue", "living room", "north wall"], ["x", XW, -1, LVR.x0, LVR.x1, [[...LPW, LPS, WH]], "blue", "living room", "west wall"],
-    ["z", XF, -1, LVR.z0, LVR.z1, [[...LFW, WS, WH]], "blue", "living room", "front wall"], ["x", LVR.z0, 1, LVR.x0, LVR.x1, [DR(LVR.x0, LVE)], "blue", "living room", "hall wall"],
-    ["z", HL0, 1, HZH0, HZH1, [], "blue", "hall", "closet end wall"], ["x", HZH1, -1, HL0, XF, [DR(...BDW), DR(...MHD), DR(LVR.x0, LVE)], "blue", "hall", "west side"],
+    ["z", XF, -1, LVR.z0, LVR.z1, [[...LFW, WS, WH]], "blue", "living room", "front wall"], ["x", LVR.z0, 1, LVR.x0, LVR.x1, [OP(LVR.x0, LVE)], "blue", "living room", "hall wall"],
+    ["z", HL0, 1, HZH0, HZH1, [], "blue", "hall", "closet end wall"], ["x", HZH1, -1, HL0, XF, [DR(...BDW), DR(...MHD), OP(LVR.x0, LVE)], "blue", "hall", "west side"],
     ["x", HZH0, 1, HL0, LAU.x1 + HPT, [DR(...BDW), DR(...HBD)], "blue", "hall", "east side"], ["x", HZH0, 1, KIT.x1, XF, [DR(...OFD)], "blue", "hall", "east side"],
     ["z", XF, -1, HZH0, HZH1, [DR(HZC - 1.5, HZC + 1.5)], "blue", "hall", "front wall"],
-    ["z", KIT.x0, 1, KIT.z0, HZH0, [DR(...LKD)], "blue", "kitchen", "north wall"], ["x", XE, 1, KIT.x0, KIT.x1, [[...KWN, WS + 0.5, WH]], "blue", "kitchen", "east wall"],
+    ["z", KIT.x0, 1, KIT.z0, HZH0, [OP(...LKD)], "blue", "kitchen", "north wall"], ["x", XE, 1, KIT.x0, KIT.x1, [[...KWN, WS + 0.5, WH]], "blue", "kitchen", "east wall"],
     ["z", KIT.x1, -1, KIT.z0, HZH0, [], "blue", "kitchen", "south wall"],
     ["z", OFF.x0, 1, OFF.z0, OFF.z1, [], "beige", "office", "north wall"], ["x", XE, 1, OFF.x0, OFF.x1, [[...OEW, WS, WH]], "beige", "office", "east wall"],
     ["z", XF, -1, OFF.z0, OFF.z1, [[...OSW, WS, WH]], "beige", "office", "front wall"], ["x", OFF.z1, -1, OFF.x0, OFF.x1, [DR(...OFD)], "beige", "office", "hall wall"],
     ["z", LAU.x0, 1, LAU.z0, LAUE.z1, [], "white", "laundry", "north wall"], ["x", XE, 1, LAU.x0, LAU.x1, [[...LWN, WS, WH], DR(...LPD)], "white", "laundry", "east wall"],
-    ["z", LAU.x1, -1, LAU.z0, LAU.z1, [DR(...LKD)], "white", "laundry", "south wall"], ["x", LAU.z1, -1, LAUS.x0, LAU.x1, [], "white", "laundry", "hall wall"],
+    ["z", LAU.x1, -1, LAU.z0, LAU.z1, [OP(...LKD)], "white", "laundry", "south wall"], ["x", LAU.z1, -1, LAUS.x0, LAU.x1, [], "white", "laundry", "hall wall"],
     ["x", LAUE.z1, -1, LAU.x0, LAUS.x0, [], "white", "laundry", "hall bath's east wall"], ["z", LAUS.x0, 1, LAUE.z1, LAU.z1, [], "white", "laundry", "hall bath's south wall"],
   ]) paint(ax, c, d, u0, u1, ops, k, room, wall);
   // hall bath: beige stone tile wainscot (4′ drawn) that runs up the tub surround (6′-6″ drawn), forest green above – both heights assumed
@@ -4199,7 +4200,7 @@ const planKit = SF => {
     wall(MBA.x1, MBA.x1 + HPT, HZH1, HZ1 - HT), wall(SLX - HPT, SLX, MBZ - 4, MBZ + 4));   // master suite: hall wall with the bedroom door, the bedroom / bath wall with the bath door, the bath's south wall, the headboard wall
   o.push(wall(MBA.x0, SHW.x1, SHW.z0 - HPT, SHW.z0), wall(MBA.x0, SHW.x1, SHW.z1, SHW.z1 + HPT), wall(LVE, HX1 - HT, HZH1, HZH1 + HPT));   // the shower's end walls; the living room's hall wall past its open entry
   o.push(wall(BRX + HPT, HBD[0], HZH0 - HPT, HZH0), wall(HBD[1], LAU.x1 + HPT, HZH0 - HPT, HZH0), wall(BRX + HPT, HBA.x1 + HPT, HBA.z0 - HPT, HBA.z0), wall(HBA.x1, HBA.x1 + HPT, HBA.z0 - HPT, HZH0 - HPT));   // hall bath: hall side (door assumed), east + south walls; the hall side runs on past the laundry (no hall door)
-  o.push(wall(LAU.x1, LAU.x1 + HPT, HZ0 + HT, LKD[0]), wall(LAU.x1, LAU.x1 + HPT, LKD[1], HZH0 - HPT));   // laundry / kitchen wall with its uncased opening (spot assumed)
+  o.push(wall(LAU.x1, LAU.x1 + HPT, HZ0 + HT, LKD[0]), wall(LAU.x1, LAU.x1 + HPT, LKD[1], HZH0 - HPT));   // laundry / kitchen wall with its floor-to-ceiling opening (spot assumed)
   o.push(rect("win", ...LWN, HZ0, HZ0 + HT), rect("fix", ...LPD, HZ0, HZ0 + HT));   // laundry window + back-porch door (spots assumed)
   o.push(wall(KIT.x1, KIT.x1 + HPT, HZ0 + HT, HZH0), rect("win", ...KWN, HZ0, HZ0 + HT));   // kitchen / office wall (the kitchen is open to the hall) + the window over the sink
   o.push(wall(KIT.x1 + HPT, OFD[0], HZH0 - HPT, HZH0), wall(OFD[1], HX1 - HT, HZH0 - HPT, HZH0), rect("win", ...OEW, HZ0, HZ0 + HT), rect("win", HX1 - HT, HX1, ...OSW));   // office: hall wall with the French doors, east + front windows
@@ -4267,7 +4268,7 @@ const planKit = SF => {
   o.push(tx("Master bath\n≈12′ × 6′\n8′ ceiling", (SHW.x1 + MBA.x1) / 2, MBZ - 0.6, { fs: 0.55, cls: "rlbl" }), tx("no tub", (SHW.x1 + MBA.x1) / 2, MBZ + 3.4, { fs: 0.45, cls: "soft" }),
     dimX(MBA.x0, MBA.x1, HZ1 + 1.4, "≈6′", false));
   o.push(tx("Living room\n≈12′ × 15′, 8′ ceiling", LVX - 1.2, MBZ, { fs: 0.72, cls: "rlbl" }),
-    tx("≈4′ open entry from the hall\npicture window + front window", LVX + 1.4, MBZ, { fs: 0.5, cls: "soft" }), dimX(LVR.x0, LVR.x1, HZ1 + 1.4, "≈15′", false));
+    tx("≈4′ full-height opening from the hall\npicture window + front window", LVX + 1.4, MBZ, { fs: 0.5, cls: "soft" }), dimX(LVR.x0, LVR.x1, HZ1 + 1.4, "≈15′", false));
   o.push(tx("Hall bath\n≈5′ × 7′\n8′ ceiling", HBA.x0 + 1.25, HBZ, { fs: 0.5, cls: "rlbl" }), dimX(HBA.x0, HBA.x1, HZH0 + 0.7, "≈7′", false));
   o.push(tx("Laundry\n≈12′ × 12′ L\n8′ ceiling", (LAU.x0 + LPD[0]) / 2, LAZ, { fs: 0.6, cls: "rlbl" }), dimX(LAU.x0, LAU.x1, HZ0 - 1.4, "≈12′", true),
     tx("hall bath + laundry: doors, window,\nfixture + W/D spots assumed", LAX - 1, HZ0 - 5.3, { fs: 0.5, rot: 90, cls: "soft" }));
