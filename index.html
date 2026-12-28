@@ -2860,7 +2860,7 @@ const TUB = HBA.x1 - 2.5, TCX = TUB - 1.25;                // Brad's layout: the
 const LAU = { x0: HBA.x0, x1: HBA.x0 + 12, z0: HZ0 + HT, z1: HZH0 - HPT };   // laundry, ≈12′ × 12′ outer block (old plan), L-shaped around the hall bath
 const LAUE = { x0: LAU.x0, x1: LAU.x1, z0: LAU.z0, z1: HBA.z0 - HPT }, LAUS = { x0: HBA.x1 + HPT, x1: LAU.x1, z0: HBA.z0 - HPT, z1: LAU.z1 };   // its legs: along the east wall, and the alcove south of the bath
 const LAX = (LAU.x0 + LAU.x1) / 2, LAZ = (LAUE.z0 + LAUE.z1) / 2;
-const LPD = [LAU.x1 - 0.5 - 3, LAU.x1 - 0.5], LWN = [LAU.x0 + 0.75, LAU.x0 + 3.75];   // 36″ back-porch door in the laundry's SE corner, ≈6″ off the south wall (Brad), hinged on the north jamb, swings in; a 3′ window at the north end (spot assumed)
+const LPD = [LAU.x1 - 0.5 - 3, LAU.x1 - 0.5], LWN = [LAU.x0 + 0.75, LAU.x0 + 3.75];   // 36″ back-porch door in the laundry's SE corner, ≈6″ off the south wall (Brad), hinged on the north jamb, swings in; a 3′ window at the north end – Brad's porch photos put it ≈4′-9″ north of the door
 const LKD = [LAU.z0 + 2, LAU.z0 + 2 + 32 * IN];            // floor-to-ceiling opening to the kitchen in the laundry's south wall – no door, no header (Brad); spot and 32″ width assumed
 const WDX = (LAUS.x0 + LAUS.x1) / 2;                       // stacked washer/dryer, centered in the alcove against the hall wall (assumed)
 // kitchen, ≈12′ × 14′ (old plan), wide open to the hall (Brad): lowers only on the east and south walls, the sink centered on the east wall under a centered window; on the north wall, from the hall: a pantry cabinet flush with the hall, the fridge, then the dishwasher
@@ -2896,8 +2896,8 @@ const LPW = [LVX - 1.5, LVX + 1.5], LPS = HF + 2, LFW = [MBZ - 1.5, MBZ + 1.5]; 
 const LVE = LVR.x0 + 4;                                    // the living room's ≈4′ floor-to-ceiling opening from the hall (no header, Brad), at its north end; a ≈15′ hall wall from there to the front, with the fireplace centered on the room
 const HWALL = { ...H, name: "Existing house wall", size: "8′ walls (assumed)" };
 wallOps("x", HZ0 + HT / 2, HX0, HX1, HF - 0.06, HP, [[NEX - BWW / 2, NEX + BWW / 2, WS, WH, bedwin("right", "east")],
-  [...LWN, WS, WH, { mat: M.glass, info: { name: "Window – laundry, east wall (existing)", size: "north of the porch door; 3′ × 4′ drawn – spot and size not measured yet" } }],
-  [...LPD, HF, DH, { mat: M.door, info: { name: "Back-porch door – laundry (existing)", size: "36″ drawn, in the laundry's SE corner ≈6″ off the south wall (Brad) – width and swing assumed" } }],
+  [...LWN, WS, WH, { mat: M.glass, info: { name: "Window – laundry, east wall (existing)", size: "≈4′-9″ north of the porch door (Brad's porch photos); 3′ × 4′ drawn – size not measured yet" } }],
+  [...LPD, HF, DH, { mat: M.door, info: { name: "Back-porch door – laundry (existing)", size: "36″ drawn, in the laundry's SE corner ≈6″ off the south wall (Brad); white with a 3-lite glass top (photos) – opens onto the enclosed back porch, one step down; width and swing assumed" } }],
   [...KWN, WS + 0.5, WH, { mat: M.glass, info: { name: "Window – kitchen, east wall (existing)", size: "centered on the wall, over the sink; 3′ × 3′-6″ drawn – size not measured yet" } }],
   [...OEW, WS, WH, { mat: M.glass, info: { name: "Window – office, east wall (existing)", size: "centered on the wall, over the file cabinet; 3′ × 4′ drawn – size not measured yet" } }]], M.siding, HWALL);
 wallOps("x", HZ1 - HT / 2, HX0, HX1, HF - 0.06, HP, [[NWX - BWW / 2, NWX + BWW / 2, WS, WH, bedwin("left", "west")],
@@ -2924,6 +2924,112 @@ for (const s of [-1, 1]) {   // −1 = east slope
   const xm = (HX0 + HX1) / 2;
   member(V(xm, HP - 0.5 + 0.3, HZC + s * (HZ1 - HZC + 1)), V(xm, HP + HRISE + 0.3, HZC - s * 0.25), HX1 - HX0 + 2, 0.5, Xd, M.hroof,
     { ...H, name: "Existing house – roof", size: "6:12 shingles (assumed)", nolist: true, cut: s < 0, peel: s > 0 });
+}
+// back porch (existing): enclosed, 13′ N–S × 10′ W–E inside, off the laundry's east door, its south wall in line with the laundry's, one step down from the house (Brad);
+// the rest from Brad's photos – knee walls with white sash windows above, a Dutch door at the west end of the south wall, a stair well along the north wall down to the crawl-space door, a low shed roof tucked under the house eave
+const BPT = 0.4, BPR = { x0: LAU.x1 - 13, x1: LAU.x1, z0: HZ0 - 10, z1: HZ0 }, BPY = HF - 7 * IN;   // inside faces; the floor ≈7″ below the house floor (one step – height assumed)
+const BPW = { x0: BPR.x0, x1: BPR.x0 + 4, z0: HZ0 - 6.25, z1: HZ0 };   // stair well along the north wall, ≈4′ × 6′-3″ out from the house wall, open at its east end (photos)
+const BPD = [HZ0 - 0.4 - 32 * IN, HZ0 - 0.4];                        // ≈32″ Dutch door at the west end of the south wall, right next to the laundry door (Brad)
+const BPN = [[BPR.z0 + 0.4, BPR.z0 + 3], [BPR.z0 + 3.3, BPR.z0 + 6.7], [BPR.z0 + 7, BPR.z0 + 9.6]];   // windows over the knee walls (photos – sizes assumed): 3 on the north wall,
+const BPE = [[BPR.x0 + 0.7, BPR.x0 + 3.7], [BPR.x0 + 4, BPR.x0 + 9], [BPR.x0 + 9.3, BPR.x0 + 12.3]];   // a band of 3 on the east wall,
+const BPS = [[BPR.z0 + 0.3, BPR.z0 + 2.3], [BPD[0] - 4.3, BPD[0] - 0.3]];   // and a narrow + a wide one on the south wall, east of the door
+const BKN = BPY + 3, BWH = BPY + 6 + 8 * IN;                          // knee-wall top (≈3′) and the window + door heads
+const BPNOTE = "back porch (existing, as is – not in the palette yet): 13′ × 10′ inside (Brad); finishes from his photos; window + door sizes, the roof pitch and the stair well's depth assumed";
+const BP = { ...H, name: "Back porch (existing)", size: "13′ × 10′ inside (Brad), enclosed, one step down from the house", note: BPNOTE };
+{
+  const PS = 1 / 12, R0 = HP - 0.05, RT = 0.35;                       // 1:12 shed roof from just under the house eave (pitch assumed)
+  const top = z => R0 - PS * (HZ0 - z), under = z => top(z) - RT - 0.02;
+  const XO0 = BPR.x0 - BPT, XO1 = BPR.x1 + BPT, ZO = BPR.z0 - BPT, YE = under(ZO), xm = (XO0 + XO1) / 2;
+  const white = mat(0xf1eee6), ply = mat(0xc49a63), slat = mat(0x8f8a80);
+  // foundation + floor slab around the stair well, which drops to grade at a crawl-space door in the house foundation
+  const BPF = { ...BP, name: "Back porch – foundation + floor (existing)", size: "floor ≈7″ below the house floor, one step down (Brad) – broken-tile mosaic (photos)" };
+  blk(XO0, XO1, 0, BPY, ZO, BPW.z0, M.found, BPF);
+  blk(BPW.x1, XO1, 0, BPY, BPW.z0, HZ0, M.found, BPF);
+  blk(XO0, BPW.x0, 0, BPY, BPW.z0, HZ0, M.found, BPF);
+  const BWL = { ...BP, name: "Back porch stair well (existing)", size: "≈4′ × 6′-3″ along the north wall, open at its east end; steps down west to a landing at the crawl-space door (photos) – depth + steps assumed (to grade, 3 risers drawn)" };
+  const RS = BPY / 3;
+  blk(BPW.x0, BPW.x1, 0, 0.04, BPW.z0, HZ0, M.conc, BWL);
+  blk(BPW.x0, BPW.x1, 0, BPY - RS, BPW.z0, BPW.z0 + 0.85, M.conc, BWL);
+  blk(BPW.x0, BPW.x1, 0, BPY - 2 * RS, BPW.z0 + 0.85, BPW.z0 + 1.7, M.conc, BWL);
+  const CRW = { ...BP, name: "Crawl-space door (existing)", size: "white louvered door in the house foundation at the bottom of the stair well (photos) – size assumed" };
+  const cx = (BPW.x0 + BPW.x1) / 2;
+  blk(cx - 1.2, cx + 1.2, 0.2, BPY - 0.15, HZ0 - 0.05, HZ0, white, CRW);   // its top sits just under the porch floor (photos)
+  for (let y = 0.4; y < BPY - 0.3; y += 0.18) blk(cx - 1, cx + 1, y, y + 0.06, HZ0 - 0.09, HZ0 - 0.05, slat, CRW);
+  const RL = { ...BP, name: "Stair-well railing (existing)", size: "white picket rail with a Z-brace along the well's south side, open at the east end (photos)" };
+  const RX = BPW.x1 + 0.12, RY1 = BPY + 3;
+  for (const z of [BPW.z0 + 0.1, HZ0 - 0.1]) blk(RX - 0.12, RX + 0.12, BPY, RY1 + 0.1, z - 0.12, z + 0.12, white, RL);
+  for (const y of [BPY + 0.35, RY1]) blk(RX - 0.05, RX + 0.05, y - 0.1, y + 0.1, BPW.z0 + 0.1, HZ0 - 0.1, white, RL);
+  for (let z = BPW.z0 + 0.45; z < HZ0 - 0.3; z += 0.35) blk(RX - 0.03, RX + 0.03, BPY + 0.25, RY1, z - 0.06, z + 0.06, white, RL);
+  member(V(RX + 0.08, BPY + 0.45, BPW.z0 + 0.25), V(RX + 0.08, RY1 - 0.1, HZ0 - 0.25), 0.06, 0.25, Xd, white, { ...RL, nolist: true });
+  // walls: sided outside, bare plywood inside up to a white sill, sash windows above; the north + south walls step up under the sloped roof
+  const BPWALL = { ...BP, name: "Back porch wall (existing)", size: "≈3′ knee wall with windows above (photos) – sided outside, bare plywood inside" };
+  const kw = (a, b) => [a, b, BKN, BWH, { mat: M.glass, info: { name: "Window – back porch (existing)", size: "white sash over the knee wall (photos) – size assumed" } }];
+  wallOps("x", ZO + BPT / 2, XO0, XO1, BPY - 0.04, YE, BPE.map(([a, b]) => kw(a, b)), M.siding, BPWALL, BPT);
+  wallOps("z", XO0 + BPT / 2, BPR.z0, HZ0, BPY - 0.04, YE, BPN.map(([a, b]) => kw(a, b)), M.siding, BPWALL, BPT);
+  wallOps("z", XO1 - BPT / 2, BPR.z0, HZ0, BPY - 0.04, YE, [...BPS.map(([a, b]) => kw(a, b)), [...BPD, BPY - 0.04, BWH, null]], M.siding, BPWALL, BPT);
+  for (const xs of [XO0, BPR.x1]) {
+    const g = new T.ExtrudeGeometry(new T.Shape([new T.Vector2(BPR.z0, YE), new T.Vector2(HZ0, YE), new T.Vector2(HZ0, under(HZ0)), new T.Vector2(BPR.z0, under(BPR.z0))]), { depth: BPT, bevelEnabled: false });
+    g.applyMatrix4(B(0, 0, 1, 1, 0, 0, xs, 0, 0));
+    addMesh(g, M.siding, BPWALL);
+  }
+  const PLY = { ...BP, name: "Back porch knee wall – inside (existing)", size: "bare plywood with a white sill ledge (photos)" };
+  blk(BPR.x0, BPR.x1, BPY, BKN, BPR.z0, BPR.z0 + 0.05, ply, PLY);
+  blk(BPR.x0, BPR.x0 + 0.05, BPY, BKN, BPR.z0, HZ0, ply, PLY);
+  blk(BPR.x1 - 0.05, BPR.x1, BPY, BKN, BPR.z0, BPD[0], ply, PLY);
+  blk(BPR.x0, BPR.x1, BKN, BKN + 0.08, BPR.z0, BPR.z0 + 0.35, white, PLY);
+  blk(BPR.x0, BPR.x0 + 0.35, BKN, BKN + 0.08, BPR.z0, HZ0, white, PLY);
+  blk(BPR.x1 - 0.35, BPR.x1, BKN, BKN + 0.08, BPR.z0, BPD[0], white, PLY);
+  const SASH = { ...BP, name: "Window – back porch (existing)", size: "white sash over the knee wall (photos) – size assumed" };
+  const sash = (axis, c, a, b) => {   // white frame + meeting rail in each window opening
+    const f = 0.2, ym = (BKN + BWH) / 2;
+    const bx = (u0, u1, y0, y1) => axis === "x" ? blk(u0, u1, y0, y1, c - 0.07, c + 0.07, white, SASH) : blk(c - 0.07, c + 0.07, y0, y1, u0, u1, white, SASH);
+    bx(a, b, BKN, BKN + f); bx(a, b, BWH - f, BWH); bx(a, a + f, BKN, BWH); bx(b - f, b, BKN, BWH); bx(a, b, ym - f / 2, ym + f / 2);
+  };
+  for (const [a, b] of BPE) sash("x", ZO + BPT / 2, a, b);
+  for (const [a, b] of BPN) sash("z", XO0 + BPT / 2, a, b);
+  for (const [a, b] of BPS) sash("z", XO1 - BPT / 2, a, b);
+  // Dutch door: a white X-panel bottom leaf, a half-glass top leaf
+  const DD = { ...BP, name: "Back porch Dutch door (existing)", size: "≈32″, white – half glass on top, X-panel bottom (photos); width + swing assumed" };
+  const dx = BPR.x1 + BPT / 2, dl = BPY + 3.4;
+  blk(dx - 0.07, dx + 0.07, BPY, dl, ...BPD, white, DD);
+  for (const xf of [dx - 0.1, dx + 0.1]) for (const [za, zb] of [[BPD[0] + 0.3, BPD[1] - 0.3], [BPD[1] - 0.3, BPD[0] + 0.3]])
+    member(V(xf, BPY + 0.35, za), V(xf, dl - 0.35, zb), 0.05, 0.22, Xd, white, { ...DD, nolist: true });
+  blk(dx - 0.04, dx + 0.04, dl, BWH, ...BPD, M.glass, DD);
+  for (const [z0, z1, y0, y1] of [[BPD[0], BPD[1], dl, dl + 0.25], [BPD[0], BPD[1], BWH - 0.25, BWH], [BPD[0], BPD[0] + 0.25, dl, BWH], [BPD[1] - 0.25, BPD[1], dl, BWH]])
+    blk(dx - 0.07, dx + 0.07, y0, y1, z0, z1, white, DD);
+  for (const [i, h] of [[0, 2 / 3], [1, 1 / 3]]) blk(XO1 + i, XO1 + i + 1, 0, BPY * h, BPD[0] - 0.5, HZ0 - 0.1, M.found, { ...BP, name: "Back porch steps (assumed)", size: "two risers to grade outside the Dutch door – not in the photos" });
+  // roof + ceiling (both lift off with the cutaway, like the house's east slope)
+  member(V(xm, top(HZ0) - RT / 2, HZ0), V(xm, top(ZO - 1) - RT / 2, ZO - 1), XO1 - XO0 + 1.5, RT, Xd, M.hroof,
+    { ...BP, name: "Back porch roof (existing)", size: "low shed roof tucked under the house eave – pitch assumed (1:12 drawn)", nolist: true, cut: true });
+  const CEIL = { ...BP, name: "Back porch ceiling (existing)", size: "white panels with battens, ≈8′ at the house sloping to ≈7′-2″ at the east wall (photos); one dome light", cut: true };
+  member(V(xm, under(HZ0) - 0.06, HZ0), V(xm, under(BPR.z0) - 0.06, BPR.z0), BPR.x1 - BPR.x0, 0.1, Xd, white, { ...CEIL, nolist: true });
+  for (let z = BPR.z0 + 2; z < HZ0 - 0.5; z += 2) blk(BPR.x0, BPR.x1, under(z) - 0.16, under(z) - 0.11, z - 0.12, z + 0.12, white, CEIL);
+  const dome = addMesh(new T.SphereGeometry(0.45, 18, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat(0xfffbe8, { emissive: 0xfff2c0, emissiveIntensity: 0.45 }), CEIL);
+  dome.position.set((BPR.x0 + BPR.x1) / 2 + 1.5, under(BPR.z0 + 5) - 0.11, BPR.z0 + 5);
+  if (SHOW_ROOMS) {   // the mosaic floor and the chest freezer (photos)
+    const mosaic = mat(0xffffff, { roughness: 0.7, map: ctex(512, 512, (g, rnd, w, h) => {   // broken-tile shards in light grout; the jittered grid wraps so it tiles
+      g.fillStyle = "#d9d2c3"; g.fillRect(0, 0, w, h);
+      const N = 16, sz = w / N, pal = ["#b5603a", "#c98a5a", "#a8462c", "#d2b48a", "#8c4a30", "#6f7f8c", "#c7a173", "#9a5a3c", "#7c8a91"];
+      const jit = Array.from({ length: N }, () => Array.from({ length: N }, () => [(rnd() - 0.5) * sz * 0.7, (rnd() - 0.5) * sz * 0.7]));
+      const J = (i, j) => { const p = jit[i % N][j % N]; return [i * sz + p[0], j * sz + p[1]]; };
+      const shard = pts => {
+        const c = pts.reduce((t, p) => [t[0] + p[0] / pts.length, t[1] + p[1] / pts.length], [0, 0]);
+        g.fillStyle = pal[Math.floor(rnd() * pal.length)];
+        for (const [ox, oy] of [[0, 0], [-w, 0], [0, -h], [-w, -h]]) {
+          g.beginPath(); pts.forEach(([x, y], k) => { const X = c[0] + (x - c[0]) * 0.86 + ox, Y = c[1] + (y - c[1]) * 0.86 + oy; k ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.closePath(); g.fill();
+        }
+      };
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+        const q = [J(i, j), J(i + 1, j), J(i + 1, j + 1), J(i, j + 1)];
+        if (rnd() < 0.45) { shard([q[0], q[1], q[2]]); shard([q[0], q[2], q[3]]); } else shard(q);
+      }
+      noise(g, rnd, w, h, 2500, 0.22, ["#ffffff", "#3a2a20"]);
+    }) });
+    const MF = { layer: "rooms", len: 0, name: "Back porch floor (existing)", size: "broken-tile mosaic – terracotta, tan, rust + slate pieces in light grout (photos)", note: BPNOTE };
+    stoneUV(blk(BPW.x1, BPR.x1, BPY, BPY + 0.02, BPR.z0, HZ0, mosaic, MF), 5);
+    stoneUV(blk(BPR.x0, BPW.x1, BPY, BPY + 0.02, BPR.z0, BPW.z0, mosaic, MF), 5);
+    blk(BPR.x1 - 6.6, BPR.x1 - 4.2, BPY, BPY + 2.8, HZ0 - 1.95, HZ0 - 0.15, M.appl, { layer: "rooms", len: 0, name: "Chest freezer (existing)", size: "compact, on the house wall between the laundry door and the window (photos) – size assumed", note: BPNOTE });
+  }
 }
 // inside the house: measured rooms (inside faces, drywall to drywall), added one room at a time – see the House plan tab
 const CL0 = HX0 + HT, CL1 = CL0 + 7.5, HL0 = CL1 + HPT;     // shared closet at the north end of the hall (7′-6″ deep), then the hall to the front wall
@@ -3005,8 +3111,12 @@ const ROOMS = !SHOW_ROOMS ? [] : [
     note: "From the earlier floor plan – sizes not tape-measured: 7′ along the hall × 5′ across, with the laundry's L wrapped around its east and south sides. Fixture sizes assumed (24″ vanity, 60″ × 30″ tub). Beige stone-tile wainscot running into the shower (Brad) – wainscot height (4′) and the tub surround's height (6′-6″) assumed" },
   { id: "laundry", name: "Laundry", x0: LAU.x0, x1: LAU.x1, z0: LAU.z0, z1: LAU.z1, parts: [LAUE, LAUS], lx: LAX, lz: LAZ, size: "≈12′ × 12′ L", ceil: "8′", approx: true,
     walls: [["pewter", "all, wrapping the returns of the kitchen opening"]], was: "white",
-    open: "a door to the back porch (36″ drawn) in the east wall, ≈6″ off the laundry's SE corner (Brad); a floor-to-ceiling opening to the kitchen in the south wall – no door, no header (Brad); no door to the hall; a window in the east wall; stacked washer/dryer; no sink",
-    note: `From the earlier floor plan – not tape-measured: a 12′ × 12′ block with the hall bath in its NW corner, leaving a ≈${ftin(LAUE.z1 - LAUE.z0)}-wide leg along the east wall and a ≈${ftin(LAUS.x1 - LAUS.x0)} × ${ftin(LAUS.z1 - LAUS.z0)} alcove south of the bath. Spots assumed: the window at the north end of the east wall, the kitchen opening at the east end of the south wall (32″ drawn), the washer/dryer in the alcove against the hall wall. The back porch isn't drawn – Brad isn't sure of it yet` },
+    open: "a door to the enclosed back porch (36″ drawn; white, 3-lite glass top) in the east wall, ≈6″ off the laundry's SE corner (Brad), one step down to the porch; a floor-to-ceiling opening to the kitchen in the south wall – no door, no header (Brad); no door to the hall; a window in the east wall; stacked washer/dryer; no sink",
+    note: `From the earlier floor plan – not tape-measured: a 12′ × 12′ block with the hall bath in its NW corner, leaving a ≈${ftin(LAUE.z1 - LAUE.z0)}-wide leg along the east wall and a ≈${ftin(LAUS.x1 - LAUS.x0)} × ${ftin(LAUS.z1 - LAUS.z0)} alcove south of the bath. Spots assumed: the kitchen opening at the east end of the south wall (32″ drawn), the washer/dryer in the alcove against the hall wall. Brad's back-porch photos confirm the window at the north end of the east wall, ≈4′-9″ north of the porch door` },
+  { id: "porch", name: "Back porch (enclosed)", x0: BPR.x0, x1: BPR.x1, z0: BPR.z0, z1: BPR.z1, parts: [{ x0: BPW.x1, x1: BPR.x1, z0: BPR.z0, z1: HZ0 }, { x0: BPR.x0, x1: BPW.x1, z0: BPR.z0, z1: BPW.z0 }],
+    lx: (BPW.x1 + BPR.x1) / 2, lz: BPR.z0 + 4, size: "13′ × 10′", ceil: "≈8′ → 7′-2″, sloped", ck: "",
+    open: "the laundry's east door, one step up into the house; a ≈32″ Dutch door to the yard at the west end of the south wall, right next to it; a stair well along the north wall down to the crawl-space door; windows over ≈3′ knee walls – 3 on the north wall, a band of 3 on the east, a wide + a narrow one on the south",
+    note: "Existing, drawn as it is – not in the palette yet. 13′ N–S × 10′ W–E inside, enclosed, its south wall in line with the laundry's, one step down from the house (Brad). From his photos: the house wall is white lap siding; bare plywood knee walls with a white sill; white sash windows; a white panel-and-batten ceiling sloping from ≈8′ at the house to ≈7′-2″, one dome light; a broken-tile mosaic floor (terracotta, tan, rust, slate); a chest freezer on the house wall; a white picket rail with a Z-brace around a ≈4′ × 6′-3″ stair well. Assumed: the window + door sizes, the 1:12 roof, the ≈7″ step, the well going down to grade (3 risers drawn) and the steps outside the Dutch door" },
   { id: "kitchen", name: "Kitchen", x0: KIT.x0, x1: KIT.x1, z0: KIT.z0, z1: KIT.z1, size: "≈12′ × 14′", ceil: "8′", approx: true, walls: [["city", "all"]], was: "very pale blue",
     open: "wide open to the hall (no wall); a floor-to-ceiling opening to the laundry in the north wall (no door, no header); no outside door; one window, centered on the east wall over the sink",
     note: "From the earlier floor plan – not tape-measured. White lower cabinets only (no uppers) on the east and south walls, the sink centered under the window; on the north wall, from the hall: a pantry cabinet flush with the hall, the fridge, then the dishwasher. No countertops yet – oak butcher block drawn (planned). Floor (Brad): matte black marble with white veining, 12×24 (layout drawn in a ⅓ offset – not known). Assumed: the range on the south wall, the widths (24″ pantry, 36″ fridge, 24″ dishwasher), stainless appliances and the window size (3′ drawn). Eat-in table: unsure – none drawn" },
@@ -3017,6 +3127,7 @@ const ROOMS = !SHOW_ROOMS ? [] : [
 ];
 if (SHOW_ROOMS) {   // floors (existing, Brad): walnut-colored planks everywhere but the kitchen (matte black marble) – the hall is a walnut border around a double row of white marble
   for (const r of ROOMS) for (const p of rparts(r)) {
+    if (r.id === "porch") continue;   // the porch's mosaic floor is built with the porch
     const e = r.id === "hall" || r.id === "closet" ? 0 : HPT / 2;   // run each room's floor under its partitions, so door openings show floor, not subfloor
     const q = { x0: p.x0 - e, x1: p.x1 + e, z0: p.z0 - e, z1: p.z1 + e };
     if (r.id === "kitchen") q.z1 = HZH0;   // the kitchen is open to the hall
@@ -3245,7 +3356,8 @@ if (LINK === "conn") {
   } else blk(30.5, 33.3, HF, HF + 1.5, ZE + 0.2, ZE + 1.4, M.stick, { ...C, name: "Boot bench + hooks", size: "≈3′ × 1¼′" });
 }
 // site: courtyard, septic, water line, basement keep-out, drive spur, north arrow
-const PAT = [[SPAN + 0.5, 4], [56 + DX, 4], [56 + DX, HZ0 - 0.5], [HX0, HZ0 - 0.5], [HX0, LZ0 - 0.3], [SPAN + 0.5, LZ0 - 0.3]];
+const PATX = Math.min(56 + DX, BPR.x0 - BPT - 0.5);   // stops short of the back porch
+const PAT = [[SPAN + 0.5, 4], [PATX, 4], [PATX, HZ0 - 0.5], [HX0, HZ0 - 0.5], [HX0, LZ0 - 0.3], [SPAN + 0.5, LZ0 - 0.3]];
 const patArea = Math.abs(PAT.reduce((t, [x, z], i) => { const [x2, z2] = PAT[(i + 1) % PAT.length]; return t + x * z2 - x2 * z; }, 0)) / 2;
 patch(PAT, 0.04, M.patio,
   { ...S, name: "Courtyard patio (idea)", size: `≈${Math.round(patArea / 10) * 10} sq ft`, note: "inside corner of the L – morning and midday sun, afternoon shade from the house" });
@@ -4260,6 +4372,11 @@ const planKit = SF => {
   // existing house: roof outline, walls, basement, hall, bedrooms, closet, doors
   o.push(rect("roofline", HX0 - 1, HX1 + 1, HZ0 - 1, HZ1 + 1));
   o.push(rect("house", HX0, HX1, HZ0, HZ1));
+  {   // enclosed back porch (existing) off the laundry's east door, with its roof edge and the Dutch door
+    const XO0 = BPR.x0 - BPT, XO1 = BPR.x1 + BPT, ZO = BPR.z0 - BPT;
+    o.push(rect("house", XO0, XO1, ZO, HZ0), `<polyline class="roofline" points="${[[XO0 - 0.75, HZ0 - 1], [XO0 - 0.75, ZO - 1], [XO1 + 0.75, ZO - 1], [XO1 + 0.75, HZ0 - 1]].map(([x, z]) => sp(x, z)).join(" ")}"/>`);
+    o.push(rect("door", XO1 - 0.55, XO1 + 0.55, ...BPD));
+  }
   o.push(rect("bsmt", BS.x0, BS.x1, BS.z0, BS.z1));
   for (const r of ROOMS) for (const p of rparts(r)) o.push(rect("room", p.x0, p.x1, p.z0, p.z1));
   for (const z of [HZH0 - HPT / 2, HZH1 + HPT / 2]) o.push(ln("part", HX0, z, BDW[0], z), ln("part", BDW[1], z, BRX + HPT, z));
@@ -4309,6 +4426,7 @@ const planKit = SF => {
   else o.push(lead(SPAN + GAP / 2 + 0.6, 11.4, 43.4 + DX, 33.6), tx("closet comes out", SPAN + GAP / 2, 4.6, { fs: 0.85, cls: "warn" }));
   o.push(tx(`Existing house\n30′ × ≈${Math.round(HLN)}′, one story\ncrawl space`, 76 + DX, HZC, { cls: "lbl" }));
   o.push(tx("Front porch\n≈30′ × 6′, covered", HX1 + 2.9, HZC - 8, { fs: 0.7, cls: "soft" }));
+  o.push(tx("Back porch\n(enclosed)", (BPR.x0 + BPR.x1) / 2 + 1.5, BPR.z0 + 4.2, { fs: 0.55, cls: "soft" }));
   o.push(tx("Courtyard\n(patio idea)", 49 + DX, 11.8, { fs: 0.9 }));
   o.push(tx("Water line in (route assumed)", WX + 2.6, 70, { fs: 0.85, cls: "soft" }));
   // dimensions
@@ -4326,7 +4444,7 @@ const planKit = SF => {
   const { sp, rect, ln, tx, dimZ, dimX } = planKit(SF);
   const box = (x0, x1, z0, z1) => `M${sp(x0, z0)}L${sp(x1, z0)}L${sp(x1, z1)}L${sp(x0, z1)}Z`;
   const wall = (x0, x1, z0, z1) => rect("pwall", x0, x1, z0, z1);
-  const XM = (HX0 + HX1) / 2;
+  const XM = (HX0 + HX1) / 2, EZ = BPR.z0 - BPT;   // the east dimensions and labels sit out past the back porch
   // a stub of the link to the addition, then the house shell (outside walls as a band) and the floor
   const [AZ0, AZ1] = LINK === "conn" ? [CZ0, CZ1] : [LZ0, LZ1];
   o.push(rect("conn", HX0 - 5, HX0, AZ0, AZ1), tx(`${LNAME} (new) ↑`, HX0 - 2.6, (AZ0 + AZ1) / 2, { fs: 0.85, cls: "acc" }));
@@ -4336,6 +4454,20 @@ const planKit = SF => {
   o.push(rect("fix", HX1, PCH.x1, HZ0, HZ1), rect("fix", PCH.x1, PCH.x1 + 2, HZC - 3, HZC + 3), rect("fix", PCH.x1 + 1, PCH.x1 + 2, HZC - 3, HZC + 3));
   for (const z of PPZ) o.push(rect("post", PCH.x1 - 0.63, PCH.x1 - 0.17, z - 0.23, z + 0.23));
   o.push(tx("Front porch\n≈30′ × 6′, covered", HX1 + 2.9, HZC + 8, { fs: 0.72, cls: "rlbl" }), tx("deck or slab, roof,\nposts + steps assumed", HX1 + 2.9, HZC - 8, { fs: 0.5, cls: "soft" }));
+  {   // back porch (existing, enclosed): knee walls with windows over them, the Dutch door next to the laundry door, the stair well along the north wall, the freezer
+    const XO0 = BPR.x0 - BPT, XO1 = BPR.x1 + BPT, ZO = BPR.z0 - BPT, r = BPD[1] - BPD[0];
+    o.push(rect("house", XO0, XO1, ZO, HZ0), `<path class="hwall" fill-rule="evenodd" d="${box(XO0, XO1, ZO, HZ0)}${box(BPR.x0, BPR.x1, BPR.z0, HZ0)}"/>`);
+    for (const [a, b] of BPN) o.push(rect("win", XO0, BPR.x0, a, b));
+    for (const [a, b] of BPE) o.push(rect("win", a, b, ZO, BPR.z0));
+    for (const [a, b] of BPS) o.push(rect("win", BPR.x1, XO1, a, b));
+    o.push(rect("fix", BPR.x1, XO1, ...BPD), ln("swing", BPR.x1, BPD[0], BPR.x1 - r, BPD[0]), `<path class="swing" d="M${sp(BPR.x1 - r, BPD[0])}A${r},${r} 0 0 0 ${sp(BPR.x1, BPD[1])}"/>`);
+    o.push(rect("fix", XO1, XO1 + 2, BPD[0] - 0.5, HZ0 - 0.1), ln("part", XO1 + 1, BPD[0] - 0.5, XO1 + 1, HZ0 - 0.1));   // steps to grade (assumed)
+    o.push(rect("stp", BPW.x0, BPW.x1, BPW.z0, HZ0), ...[0.85, 1.7].map(d => ln("part", BPW.x0, BPW.z0 + d, BPW.x1, BPW.z0 + d)), rect("fix", BPW.x1, BPW.x1 + 0.24, BPW.z0, HZ0));
+    o.push(tx("stair well ↓\nto crawl door", (BPW.x0 + BPW.x1) / 2, (BPW.z0 + 1.7 + HZ0) / 2, { fs: 0.4, cls: "soft" }));
+    o.push(rect("swing", BPR.x1 - 6.6, BPR.x1 - 4.2, HZ0 - 1.95, HZ0 - 0.15), tx("freezer", BPR.x1 - 5.4, HZ0 - 1.05, { fs: 0.36, cls: "soft" }));
+    o.push(tx("Back porch\n13′ × 10′\nenclosed", BPR.x0 + 7, BPR.z0 + 3.2, { fs: 0.62, cls: "rlbl" }), tx("one step down\nas is – not in\nthe palette yet", BPR.x0 + 10.6, BPR.z0 + 3.2, { fs: 0.42, cls: "soft" }));
+    o.push(dimZ(BPR.z0, HZ0, XO1 + 3, "10′-0″", true));
+  }
   // existing windows in measured rooms, then the new openings in the north wall (rose) and the front door
   o.push(rect("win", NWX - BWW / 2, NWX + BWW / 2, HZ1 - HT, HZ1), rect("win", HX0, HX0 + HT, NWZ - BWW / 2, NWZ + BWW / 2));
   o.push(rect("win", NEX - BWW / 2, NEX + BWW / 2, HZ0, HZ0 + HT), rect("win", HX0, HX0 + HT, NEZ - BWW / 2, NEZ + BWW / 2));
@@ -4365,7 +4497,7 @@ const planKit = SF => {
   o.push(wall(MBA.x0, SHW.x1, SHW.z0 - HPT, SHW.z0), wall(MBA.x0, SHW.x1, SHW.z1, SHW.z1 + HPT), wall(LVE, HX1 - HT, HZH1, HZH1 + HPT));   // the shower's end walls; the living room's hall wall past its open entry
   o.push(wall(BRX + HPT, HBD[0], HZH0 - HPT, HZH0), wall(HBD[1], LAU.x1 + HPT, HZH0 - HPT, HZH0), wall(BRX + HPT, HBA.x1 + HPT, HBA.z0 - HPT, HBA.z0), wall(HBA.x1, HBA.x1 + HPT, HBA.z0 - HPT, HZH0 - HPT));   // hall bath: hall side (door at its north end), east + south walls; the hall side runs on past the laundry (no hall door)
   o.push(wall(LAU.x1, LAU.x1 + HPT, HZ0 + HT, LKD[0]), wall(LAU.x1, LAU.x1 + HPT, LKD[1], HZH0 - HPT));   // laundry / kitchen wall with its floor-to-ceiling opening (spot assumed)
-  o.push(rect("win", ...LWN, HZ0, HZ0 + HT), rect("fix", ...LPD, HZ0, HZ0 + HT));   // laundry window + back-porch door (spots assumed)
+  o.push(rect("win", ...LWN, HZ0, HZ0 + HT), rect("fix", ...LPD, HZ0, HZ0 + HT));   // laundry window + back-porch door (the porch photos confirm the window spot)
   o.push(wall(KIT.x1, KIT.x1 + HPT, HZ0 + HT, HZH0), rect("win", ...KWN, HZ0, HZ0 + HT));   // kitchen / office wall (the kitchen is open to the hall) + the window over the sink
   o.push(wall(KIT.x1 + HPT, OFD[0], HZH0 - HPT, HZH0), wall(OFD[1], HX1 - HT, HZH0 - HPT, HZH0), rect("win", ...OEW, HZ0, HZ0 + HT), rect("win", HX1 - HT, HX1, ...OSW));   // office: hall wall with the French doors, east + front windows
   {   // door swings – hall bath (hinged on the north jamb), porch door (north jamb, swings in), master bedroom (south jamb, in against the bath wall) – the master bath has no door – then the fixture layout, as light outlines
@@ -4431,27 +4563,27 @@ const planKit = SF => {
   o.push(tx(LINK === "conn" ? "window" : "window → walk-in door", HX0 + HT + 0.9, NEZ, { fs: 0.5, cls: LINK === "conn" ? "soft" : "acc" }),
     tx("window", NEX, HZ0 + HT + 0.6, { fs: 0.5, rot: 90, cls: "soft" }));
   o.push(dimZ(NWB.z0, NWB.z1, NWX + 2.8, "12′-0″"), dimX(NWB.x0, NWB.x1, HZ1 + 1.4, "12′-0″", false));
-  o.push(dimZ(NEB.z0, NEB.z1, NEX + 2.8, "12′-0″"), dimX(NEB.x0, NEB.x1, HZ0 - 1.4, "12′-0″", true));
+  o.push(dimZ(NEB.z0, NEB.z1, NEX + 2.8, "12′-0″"), dimX(NEB.x0, NEB.x1, EZ - 1.4, "12′-0″", true));
   o.push(tx("Master bedroom\n≈12′ × 13′, 8′ ceiling", SLX + 4.4, MBZ + 0.3, { fs: 0.62, cls: "rlbl" }), dimX(MBB.x0, MBB.x1, HZ1 + 1.4, "≈13′", false));
   o.push(tx("Master bath\n≈12′ × 6′\n8′ ceiling", (SHW.x1 + MBA.x1) / 2, MBZ - 0.6, { fs: 0.55, cls: "rlbl" }), tx("no tub\nopen, no header", (SHW.x1 + MBA.x1) / 2, MBZ + 3.4, { fs: 0.45, cls: "soft" }),
     dimX(MBA.x0, MBA.x1, HZ1 + 1.4, "≈6′", false));
   o.push(tx("Living room\n≈12′ × 19′, 8′ ceiling", LVX - 1.2, MBZ + 1.6, { fs: 0.72, cls: "rlbl" }),
     tx("≈4′ open entry, no header\nfireplace on the hall wall\npicture + front windows", LVX + 1.9, MBZ + 1.6, { fs: 0.5, cls: "soft" }), dimX(LVR.x0, LVR.x1, HZ1 + 1.4, "≈19′", false));
   o.push(tx("Hall bath\n≈5′ × 7′\n8′ ceiling", HBA.x1 - 1.25, HBZ, { fs: 0.5, cls: "rlbl" }), dimX(HBA.x0, HBA.x1, HZH0 + 0.7, "≈7′", false));
-  o.push(tx("Laundry\n≈12′ × 12′ L\n8′ ceiling", (LAU.x0 + LPD[0]) / 2, LAZ, { fs: 0.6, cls: "rlbl" }), dimX(LAU.x0, LAU.x1, HZ0 - 1.4, "≈12′", true),
-    tx("laundry: door, window + W/D spots\nassumed; hall bath sizes assumed", LAX - 1, HZ0 - 5.3, { fs: 0.5, rot: 90, cls: "soft" }));
+  o.push(tx("Laundry\n≈12′ × 12′ L\n8′ ceiling", (LAU.x0 + LPD[0]) / 2, LAZ, { fs: 0.6, cls: "rlbl" }), dimX(LAU.x0, LAU.x1, EZ - 1.4, "≈12′", true),
+    tx("laundry: W/D + kitchen-opening\nspots assumed; hall bath sizes assumed", LAX - 1, EZ - 5.3, { fs: 0.5, rot: 90, cls: "soft" }));
   o.push(tx("Kitchen\n≈12′ × 14′\n8′ ceiling", KIX - 1, KIZ + 1.2, { fs: 0.72, cls: "rlbl" }), tx("open to the hall\nrange + widths assumed", KIX + 1.7, KIZ + 1.2, { fs: 0.5, cls: "soft" }),
-    dimX(KIT.x0, KIT.x1, HZ0 - 1.4, "≈14′", true));
+    dimX(KIT.x0, KIT.x1, EZ - 1.4, "≈14′", true));
   o.push(tx("Office · gaming ·\n3D print + hobby\n≈12′ × 12′\n8′ ceiling", OFX - 1, OFZ - 0.15, { fs: 0.72, cls: "rlbl" }), tx("furniture sizes assumed", OFX + 1.9, OFZ - 0.15, { fs: 0.5, cls: "soft" }),
-    dimX(OFF.x0, OFF.x1, HZ0 - 1.4, "≈12′", true));
+    dimX(OFF.x0, OFF.x1, EZ - 1.4, "≈12′", true));
   o.push(dimX(HL0, HL0 + 40, HZH1 - 0.7, "", false), tx("40′-0″", HL0 + 32, HZC, { fs: 0.8, rot: -90, cls: "dimt" }));
   o.push(dimZ(HZH0, HZH1, HL0 + 4.5, "4′-0″"));
   o.push(ln("swing", HL0 + 40, HZH0, HL0 + 40, HZH1), tx(`40′ measured, then ≈${ftin(HX1 - HT - HL0 - 40)} to the front door`, HL0 + 40 + 0.6, HZH1 + 0.6, { fs: 0.55, anchor: "end", cls: "soft" }));
-  o.push(tx("WEST", (MBX + MBAX) / 2, HZ1 + 3.4, { fs: 0.85, rot: -90, cls: "soft" }), tx("EAST", XM, HZ0 - 3.4, { fs: 0.85, rot: 90, cls: "soft" }));   // WEST sits between the west-side dimension labels; EAST sits outside the east-side ones
-  o.push(dimZ(HZ0, HZ1, HX1 + 9.6, "30′ (assumed)", true), dimX(HX0, HX1, HZ0 - 6.4, `≈${ftin(HLN)}`, true));
+  o.push(tx("WEST", (MBX + MBAX) / 2, HZ1 + 3.4, { fs: 0.85, rot: -90, cls: "soft" }), tx("EAST", XM, EZ - 3.4, { fs: 0.85, rot: 90, cls: "soft" }));   // WEST sits between the west-side dimension labels; EAST sits outside the east-side ones
+  o.push(dimZ(HZ0, HZ1, HX1 + 9.6, "30′ (assumed)", true), dimX(HX0, HX1, EZ - 6.4, `≈${ftin(HLN)}`, true));
   o.push(`<polygon class="northa" points="-55,${HX0 - 6.6} -53.8,${HX0 - 2.9} -55,${HX0 - 3.7} -56.2,${HX0 - 2.9}"/>`, `<text class="acc" x="-55" y="${HX0 - 7.2}" font-size="${SF}" text-anchor="middle">N</text>`);
   const VX0 = -58, VY0 = HX0 - 8.6;
-  document.getElementById("svg-house").innerHTML = `<svg class="dwg" xmlns="${NS}" viewBox="${VX0} ${VY0} ${-4 - VX0} ${HX1 + 12.6 - VY0}" stroke-width="1">${o.join("")}</svg>`;
+  document.getElementById("svg-house").innerHTML = `<svg class="dwg" xmlns="${NS}" viewBox="${VX0} ${VY0} ${6 - VX0} ${HX1 + 12.6 - VY0}" stroke-width="1">${o.join("")}</svg>`;
   // the room table (with each room's wall colors) and what is left to measure
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const sw = k => `<span class="swatch" style="background:${PAINT[k].hex}"></span>`;
@@ -4459,8 +4591,8 @@ const planKit = SF => {
   const cl = r => { const k = r.ck ?? "ceil"; return k ? `<div class="wl">${sw(k)}${esc(PAINT[k].name.replace(/^SW \d+ /, ""))}${k !== "ceil" ? " (drenched)" : ""}</div>` : ""; };
   document.getElementById("rooms-table").innerHTML = `<table><thead><tr><th>Room &amp; wall colors (proposed)</th><th>Inside size</th><th>Ceiling</th><th>Doors &amp; openings</th><th>Notes</th></tr></thead><tbody>`
     + ROOMS.map(r => `<tr><td class="rm"><span class="rn">${esc(r.name)}</span>${wl(r)}</td><td class="nw">${esc(r.size)}</td><td class="nw">${esc(r.ceil)}${cl(r)}</td><td>${esc(r.open)}</td><td${r.out ? ' class="warnc"' : ""}>${esc(r.note)}</td></tr>`).join("") + "</tbody></table>"
-    + `<p class="sub" style="margin:6px 0 0">Wall colors are the proposed <b>Graphite, Bronze &amp; Oak</b> palette (Sherwin-Williams); the master's Iron Ore + Peppercorn are existing and stay. Every interior door and its casing: Iron Ore, satin; the three floor-to-ceiling openings (hall→living, kitchen→laundry, master bedroom→bath) have no door, header or casing – the wall color wraps the returns. Baseboards + window trim match each room's walls; ceilings Pure White except the drenched office (Urbane Bronze) and hall bath (Pewter Green) – flat, but matte in the master suite, whose two ceilings read as one plane through the headerless opening. The floors, the kitchen's white cabinets and the hall bath's beige tile stay. Screen colors are approximations – judge real samples on the wall. More: <a href="palette.html" target="_blank" rel="noopener">palette presentation</a> · <a href="house-colors.html" target="_blank" rel="noopener">3D color model with furniture</a>.</p>`;
-  const NEXT = ["the living room's length + the fireplace's size", "the three headerless openings' widths", "Back porch (not sure yet – not drawn)"];
+    + `<p class="sub" style="margin:6px 0 0">Wall colors are the proposed <b>Graphite, Bronze &amp; Oak</b> palette (Sherwin-Williams); the master's Iron Ore + Peppercorn are existing and stay. Every interior door and its casing: Iron Ore, satin; the three floor-to-ceiling openings (hall→living, kitchen→laundry, master bedroom→bath) have no door, header or casing – the wall color wraps the returns. Baseboards + window trim match each room's walls; ceilings Pure White except the drenched office (Urbane Bronze) and hall bath (Pewter Green) – flat, but matte in the master suite, whose two ceilings read as one plane through the headerless opening. The floors, the kitchen's white cabinets and the hall bath's beige tile stay. The enclosed back porch is drawn as it is – it isn't in the palette yet. Screen colors are approximations – judge real samples on the wall. More: <a href="palette.html" target="_blank" rel="noopener">palette presentation</a> · <a href="house-colors.html" target="_blank" rel="noopener">3D color model with furniture</a>.</p>`;
+  const NEXT = ["the living room's length + the fireplace's size", "the three headerless openings' widths", "the back porch's stair well – how deep, and what's down there", "the porch's window + door sizes"];
   document.getElementById("rooms-next").innerHTML = `<b>Still open:</b> ${NEXT.map(esc).join(" → ")}.`;
 })();
 // ---------- member list ----------

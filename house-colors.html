@@ -126,7 +126,7 @@ ul.notes li { margin-bottom: 6px; }
       <li><b>Assumed dining.</b> The plan has no dining room, so dining is drawn as a 42″ round in the kitchen's open middle (Cityscape, under one pendant). If the office ever becomes the dining room, it keeps its Urbane Bronze drench: dark dining rooms are a classic for a reason.</li>
     </ul>
   </div>
-  <div class="muted small" style="margin-top:10px">Existing finishes, as Brad described them: walnut-colored plank floors everywhere (baths + laundry too); 12×24 matte black marble with white veining on the kitchen floor (drawn in a ⅓ offset – layout not known); a double row of 12×24 white marble down the hall's center with ≈1′ of walnut border each side; white kitchen cabinets (pulls drawn as matte black bars – an idea), with butcher-block counters planned; a bumped-out white shiplap chimney breast centered on the living room's hall wall with a wood mantel, a semi-recessed electric fireplace and a live-edge oak hearth (breast drawn 6′ × 15″, unit 42″, hearth ≈6′ × 15–20″ × 3″ at floor level – none measured); and the hall bath with the door at its north end, vanity across from the door, toilet, then tub/shower at the south end. Master bedroom: 9′ from the bed wall to the south wall and a 3′7″ closet behind the bed wall (measured), so a standard king leaves ≈2′ at the foot; the master bath slid north with it and opens to the bedroom floor-to-ceiling with no header or door (width drawn 2½′ – not measured), and the living room is drawn filling to the front wall (≈19′ – not measured). Still assumed: stainless appliances, no upper cabinets, the shared closet still in place, and the dining spot (a 42″ round in the kitchen – there's no dining room on the plan). Kids' rooms are drawn repainted (Anonymous); today they're navy/grey and off-white/polka dots. Furniture is mock – sizes and spots are ideas, not measurements.</div>
+  <div class="muted small" style="margin-top:10px">Existing finishes, as Brad described them: walnut-colored plank floors everywhere (baths + laundry too); 12×24 matte black marble with white veining on the kitchen floor (drawn in a ⅓ offset – layout not known); a double row of 12×24 white marble down the hall's center with ≈1′ of walnut border each side; white kitchen cabinets (pulls drawn as matte black bars – an idea), with butcher-block counters planned; a bumped-out white shiplap chimney breast centered on the living room's hall wall with a wood mantel, a semi-recessed electric fireplace and a live-edge oak hearth (breast drawn 6′ × 15″, unit 42″, hearth ≈6′ × 15–20″ × 3″ at floor level – none measured); and the hall bath with the door at its north end, vanity across from the door, toilet, then tub/shower at the south end. Master bedroom: 9′ from the bed wall to the south wall and a 3′7″ closet behind the bed wall (measured), so a standard king leaves ≈2′ at the foot; the master bath slid north with it and opens to the bedroom floor-to-ceiling with no header or door (width drawn 2½′ – not measured), and the living room is drawn filling to the front wall (≈19′ – not measured). Still assumed: stainless appliances, no upper cabinets, the shared closet still in place, and the dining spot (a 42″ round in the kitchen – there's no dining room on the plan). Kids' rooms are drawn repainted (Anonymous); today they're navy/grey and off-white/polka dots. The enclosed back porch off the laundry door (13′ × 10′, one step down) is drawn as it is from Brad's photos – white lap siding on the house wall, plywood knee walls under white sash windows, a broken-tile mosaic floor, a railed stair well down to the crawl-space door – and isn't in the palette yet. Furniture is mock – sizes and spots are ideas, not measurements.</div>
 </aside>
 
 <script>
@@ -1497,6 +1497,7 @@ const uvScale = (m, ft) => {   // keep textures life-size on every box face
 
 // ---------- builders ----------
 const pickable = [], furn = [], ceilings = [], lamps = [];
+const BPORCH = {};   // back porch extents, filled in where it's built
 function blk(x0, x1, y0, y1, z0, z1, material, info = {}, tile = 0) {
   const m = new T.Mesh(new T.BoxGeometry(Math.max(x1 - x0, 0.001), Math.max(y1 - y0, 0.001), Math.max(z1 - z0, 0.001)), material);
   m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
@@ -1881,6 +1882,136 @@ const DZX = KIX, DZZ = 7.9;
 }
 capAll();
 
+// ---------- back porch (existing, drawn as it is – not in the palette yet) ----------
+// enclosed, 13′ N–S × 10′ W–E inside, off the laundry's east door, its south wall in line with the laundry's, one step down (Brad); the rest from his photos – same porch as the timber-frame model
+{
+  const GR = -2.5, BPT = 0.4, BPR = { x0: LAU.x1 - 13, x1: LAU.x1, z0: HZ0 - 10, z1: HZ0 }, BPY = HF - 7 * IN;
+  const BPW = { x0: BPR.x0, x1: BPR.x0 + 4, z0: HZ0 - 6.25, z1: HZ0 };   // stair well along the north wall, open at its east end
+  const BPD = [HZ0 - 0.4 - 32 * IN, HZ0 - 0.4];                        // ≈32″ Dutch door at the west end of the south wall
+  const BPN = [[BPR.z0 + 0.4, BPR.z0 + 3], [BPR.z0 + 3.3, BPR.z0 + 6.7], [BPR.z0 + 7, BPR.z0 + 9.6]];
+  const BPE = [[BPR.x0 + 0.7, BPR.x0 + 3.7], [BPR.x0 + 4, BPR.x0 + 9], [BPR.x0 + 9.3, BPR.x0 + 12.3]];
+  const BPS = [[BPR.z0 + 0.3, BPR.z0 + 2.3], [BPD[0] - 4.3, BPD[0] - 0.3]];
+  const BKN = BPY + 3, BWH = BPY + 6 + 8 * IN;
+  const XO0 = BPR.x0 - BPT, XO1 = BPR.x1 + BPT, ZO = BPR.z0 - BPT;
+  const CY = z => HP - 0.5 - (HZ0 - z) / 12, YE = CY(ZO);               // sloped ceiling: ≈8′ at the house down to ≈7′-2″ at the east wall
+  const I = (name, size) => ({ name: `${name} (existing)`, size: `${size} – drawn as it is, not in the palette yet` });
+  const white = mat("#f1eee6"), ply = mat("#c49a63", { roughness: 0.8 }), slat = mat("#8f8a80"), conc = mat("#a39e95", { roughness: 1 });
+  const slope = (x0, x1, z0, z1, yAt, th, material, info = {}) => {   // a box running along z whose center follows yAt(z)
+    const dy = yAt(z1) - yAt(z0), m = new T.Mesh(new T.BoxGeometry(x1 - x0, th, Math.hypot(z1 - z0, dy)), material);
+    m.position.set((x0 + x1) / 2, (yAt(z0) + yAt(z1)) / 2, (z0 + z1) / 2); m.rotation.x = -Math.atan2(dy, z1 - z0);
+    m.castShadow = m.receiveShadow = true; m.userData = { ...info }; scene.add(m); if (info.name) pickable.push(m); return m;
+  };
+  // foundation around the stair well, which drops to grade at a crawl-space door in the house foundation
+  const FD = I("Back porch foundation", "floor ≈7″ below the house floor – one step down (Brad)");
+  blk(XO0, XO1, GR, BPY - 0.02, ZO, BPW.z0, M.found, FD);
+  blk(BPW.x1, XO1, GR, BPY - 0.02, BPW.z0, HZ0, M.found, FD);
+  blk(XO0, BPW.x0, GR, BPY - 0.02, BPW.z0, HZ0, M.found, FD);
+  const WL = I("Back porch stair well", "≈4′ × 6′-3″ along the north wall, open at its east end, steps down west to the crawl-space door (photos) – depth + steps assumed");
+  const RS = (BPY - GR) / 3;
+  blk(BPW.x0, BPW.x1, GR, GR + 0.04, BPW.z0, HZ0, conc, WL);
+  blk(BPW.x0, BPW.x1, GR, BPY - RS, BPW.z0, BPW.z0 + 0.85, conc, WL);
+  blk(BPW.x0, BPW.x1, GR, BPY - 2 * RS, BPW.z0 + 0.85, BPW.z0 + 1.7, conc, WL);
+  const CW = I("Crawl-space door", "white louvered door in the house foundation at the bottom of the stair well (photos) – size assumed"), cx = (BPW.x0 + BPW.x1) / 2;
+  blk(cx - 1.2, cx + 1.2, GR + 0.2, BPY - 0.15, HZ0 - 0.05, HZ0, white, CW);
+  for (let y = GR + 0.4; y < BPY - 0.3; y += 0.18) blk(cx - 1, cx + 1, y, y + 0.06, HZ0 - 0.09, HZ0 - 0.05, slat, CW);
+  const RL = I("Stair-well railing", "white picket rail with a Z-brace along the well's south side, open at its east end (photos)");
+  const RX = BPW.x1 + 0.12, RY1 = BPY + 3, bz0 = BPW.z0 + 0.25, bz1 = HZ0 - 0.25;
+  for (const z of [BPW.z0 + 0.1, HZ0 - 0.1]) blk(RX - 0.12, RX + 0.12, BPY, RY1 + 0.1, z - 0.12, z + 0.12, white, RL);
+  for (const y of [BPY + 0.35, RY1]) blk(RX - 0.05, RX + 0.05, y - 0.1, y + 0.1, BPW.z0 + 0.1, HZ0 - 0.1, white, RL);
+  for (let z = BPW.z0 + 0.45; z < HZ0 - 0.3; z += 0.35) blk(RX - 0.03, RX + 0.03, BPY + 0.25, RY1, z - 0.06, z + 0.06, white, RL);
+  slope(RX + 0.05, RX + 0.11, bz0, bz1, z => BPY + 0.45 + (RY1 - 0.55 - BPY) * (z - bz0) / (bz1 - bz0), 0.25, white, RL);
+  // walls: ≈3′ knee walls with white sash windows above; the north + south walls step up under the sloped ceiling (no roof drawn – it's a dollhouse)
+  const WALL = I("Back porch wall", "≈3′ knee wall with white sash windows above (photos) – window sizes assumed");
+  const SASH = I("Window – back porch", "white sash over the knee wall (photos) – size assumed");
+  const kw = ([a, b]) => [a, b, BKN, BWH, { mat: M.glass, info: SASH }];
+  wallOps("x", ZO + BPT / 2, XO0, XO1, BPY - 0.04, YE, BPE.map(kw), white, WALL, BPT);
+  wallOps("z", XO0 + BPT / 2, BPR.z0, HZ0, BPY - 0.04, YE, BPN.map(kw), white, WALL, BPT);
+  wallOps("z", XO1 - BPT / 2, BPR.z0, HZ0, BPY - 0.04, YE, [...BPS.map(kw), [...BPD, BPY - 0.04, BWH, null]], white, WALL, BPT);
+  for (const xs of [XO0, BPR.x1]) {
+    const g = new T.ExtrudeGeometry(new T.Shape([new T.Vector2(ZO, YE), new T.Vector2(HZ0, YE), new T.Vector2(HZ0, CY(HZ0))]), { depth: BPT, bevelEnabled: false });
+    g.rotateY(-Math.PI / 2); g.translate(xs + BPT, 0, 0);
+    const m = new T.Mesh(g, white); m.castShadow = m.receiveShadow = true; m.userData = { ...WALL }; scene.add(m); pickable.push(m);
+    slope(xs, xs + BPT, ZO, HZ0, z => CY(z) + 0.02, 0.04, M.cap);   // section line, like the house's wall caps
+  }
+  blk(XO0, XO1, YE, YE + 0.04, ZO, BPR.z0, M.cap);
+  const lap = tmat(ctex(256, 512, (g, rnd, w, h) => {   // the house wall inside the porch: white lap siding, ≈4¾″ exposure (20 per 8 ft)
+    const b = h / 20;
+    for (let i = 0; i < 20; i++) { const gr = g.createLinearGradient(0, i * b, 0, (i + 1) * b); gr.addColorStop(0, "#f4f2ec"); gr.addColorStop(1, "#dcd9d1"); g.fillStyle = gr; g.fillRect(0, i * b, w, b); g.fillStyle = "#b5b1a8"; g.fillRect(0, (i + 1) * b - 2, w, 2); }
+  }));
+  wallOps("x", HZ0 - 0.015, BPR.x0, BPR.x1, BPY, CY(HZ0), [[...LWN, WS, WH, null], [...LPD, HF, DH, null]], lap, I("House wall inside the porch", "white lap siding (photos)"), 0.03, 8);
+  // the laundry door's porch face: white with a tall 3-lite glass top (photos) – its laundry side stays Iron Ore with every other door
+  const LDF = I("Back-porch door – porch side", "white, 3-lite glass top (photos); its laundry side is Iron Ore with the rest of the doors");
+  const lz0 = HZ0 - 0.08, lz1 = HZ0 - 0.005, ga = LPD[0] + 0.5, gb = LPD[1] - 0.5;   // proud of the Iron Ore jamb, which stands 0.07′ off the wall
+  const lites = [[HF + 2.1, HF + 3.9], [HF + 4.05, HF + 5], [HF + 5.15, DH - 0.5]];
+  blk(...LPD, HF, lites[0][0], lz0, lz1, white, LDF);
+  blk(...LPD, lites[2][1], DH, lz0, lz1, white, LDF);
+  blk(LPD[0], ga, lites[0][0], lites[2][1], lz0, lz1, white, LDF);
+  blk(gb, LPD[1], lites[0][0], lites[2][1], lz0, lz1, white, LDF);
+  for (let i = 0; i < 2; i++) blk(ga, gb, lites[i][1], lites[i + 1][0], lz0, lz1, white, LDF);
+  for (const [y0, y1] of lites) blk(ga, gb, y0, y1, lz0 + 0.02, lz1, M.glass, LDF);
+  const cas = (a, b, y0, y1, info, sill) => {   // white casing on the porch side (photos)
+    for (const [x0, x1, ya, yb] of [[a - 0.3, a + 0.02, y0 - (sill ? 0.3 : 0), y1 + 0.3], [b - 0.02, b + 0.3, y0 - (sill ? 0.3 : 0), y1 + 0.3], [a, b, y1 - 0.02, y1 + 0.3], ...(sill ? [[a, b, y0 - 0.3, y0 + 0.02]] : [])])
+      blk(x0, x1, ya, yb, HZ0 - 0.1, HZ0, white, info);
+  };
+  cas(...LPD, HF, DH, LDF, false);
+  cas(...LWN, WS, WH, I("Window – laundry, porch side", "white casing, sash window into the laundry (photos)"), true);
+  const PLY = I("Back porch knee wall – inside", "bare plywood with a white sill ledge (photos)");
+  blk(BPR.x0, BPR.x1, BPY, BKN, BPR.z0, BPR.z0 + 0.05, ply, PLY);
+  blk(BPR.x0, BPR.x0 + 0.05, BPY, BKN, BPR.z0, HZ0, ply, PLY);
+  blk(BPR.x1 - 0.05, BPR.x1, BPY, BKN, BPR.z0, BPD[0], ply, PLY);
+  blk(BPR.x0, BPR.x1, BKN, BKN + 0.08, BPR.z0, BPR.z0 + 0.35, white, PLY);
+  blk(BPR.x0, BPR.x0 + 0.35, BKN, BKN + 0.08, BPR.z0, HZ0, white, PLY);
+  blk(BPR.x1 - 0.35, BPR.x1, BKN, BKN + 0.08, BPR.z0, BPD[0], white, PLY);
+  const sash = (axis, c, a, b) => {   // white frame + meeting rail in each window opening
+    const f = 0.2, ym = (BKN + BWH) / 2;
+    const bx = (u0, u1, y0, y1) => axis === "x" ? blk(u0, u1, y0, y1, c - 0.07, c + 0.07, white, SASH) : blk(c - 0.07, c + 0.07, y0, y1, u0, u1, white, SASH);
+    bx(a, b, BKN, BKN + f); bx(a, b, BWH - f, BWH); bx(a, a + f, BKN, BWH); bx(b - f, b, BKN, BWH); bx(a, b, ym - f / 2, ym + f / 2);
+  };
+  for (const [a, b] of BPE) sash("x", ZO + BPT / 2, a, b);
+  for (const [a, b] of BPN) sash("z", XO0 + BPT / 2, a, b);
+  for (const [a, b] of BPS) sash("z", XO1 - BPT / 2, a, b);
+  // Dutch door: a white X-panel bottom leaf, a half-glass top leaf; two steps down to grade outside (assumed)
+  const DD = I("Back porch Dutch door", "≈32″, white – half glass on top, X-panel bottom (photos); width + swing assumed");
+  const dx = BPR.x1 + BPT / 2, dl = BPY + 3.4, za = BPD[0] + 0.3, zb = BPD[1] - 0.3, ya = BPY + 0.35, yb = dl - 0.35;
+  blk(dx - 0.07, dx + 0.07, BPY, dl, ...BPD, white, DD);
+  for (const xf of [dx - 0.1, dx + 0.1]) for (const up of [true, false])
+    slope(xf - 0.025, xf + 0.025, za, zb, z => { const t = (z - za) / (zb - za); return ya + (yb - ya) * (up ? t : 1 - t); }, 0.22, white, DD);
+  blk(dx - 0.04, dx + 0.04, dl, BWH, ...BPD, M.glass, DD);
+  for (const [z0, z1, y0, y1] of [[BPD[0], BPD[1], dl, dl + 0.25], [BPD[0], BPD[1], BWH - 0.25, BWH], [BPD[0], BPD[0] + 0.25, dl, BWH], [BPD[1] - 0.25, BPD[1], dl, BWH]])
+    blk(dx - 0.07, dx + 0.07, y0, y1, z0, z1, white, DD);
+  for (const [i, h] of [[0, 2 / 3], [1, 1 / 3]]) blk(XO1 + i, XO1 + i + 1, GR, GR + (BPY - GR) * h, BPD[0] - 0.5, HZ0 - 0.1, M.found, I("Back porch steps", "two risers to grade outside the Dutch door – assumed, not in the photos"));
+  // ceiling: white panels + battens, one dome light (shown from inside, like the house's ceilings)
+  const CL = I("Back porch ceiling", "white panels with battens, ≈8′ at the house sloping to ≈7′-2″ at the east wall (photos); one dome light");
+  ceilings.push(slope(BPR.x0, BPR.x1, BPR.z0, HZ0, z => CY(z) - 0.025, 0.05, white, CL));
+  for (let z = BPR.z0 + 2; z < HZ0 - 0.5; z += 2) ceilings.push(blk(BPR.x0, BPR.x1, CY(z) - 0.1, CY(z) - 0.05, z - 0.12, z + 0.12, white, CL));
+  const dome = new T.Mesh(new T.SphereGeometry(0.45, 18, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat("#fffbe8", { emissive: lin("#fff2c0"), emissiveIntensity: 0.45 }));
+  dome.position.set((BPR.x0 + BPR.x1) / 2 + 1.5, CY(BPR.z0 + 5) - 0.05, BPR.z0 + 5); dome.userData = { ...CL }; scene.add(dome); pickable.push(dome); ceilings.push(dome);
+  // the broken-tile mosaic floor and the chest freezer (photos)
+  const mosaic = tmat(ctex(512, 512, (g, rnd, w, h) => {   // tile shards in light grout; the jittered grid wraps so it tiles
+    g.fillStyle = "#d9d2c3"; g.fillRect(0, 0, w, h);
+    const N = 16, sz = w / N, pal = ["#b5603a", "#c98a5a", "#a8462c", "#d2b48a", "#8c4a30", "#6f7f8c", "#c7a173", "#9a5a3c", "#7c8a91"];
+    const jit = Array.from({ length: N }, () => Array.from({ length: N }, () => [(rnd() - 0.5) * sz * 0.7, (rnd() - 0.5) * sz * 0.7]));
+    const J = (i, j) => { const p = jit[i % N][j % N]; return [i * sz + p[0], j * sz + p[1]]; };
+    const shard = pts => {
+      const c = pts.reduce((t, p) => [t[0] + p[0] / pts.length, t[1] + p[1] / pts.length], [0, 0]);
+      g.fillStyle = pal[Math.floor(rnd() * pal.length)];
+      for (const [ox, oy] of [[0, 0], [-w, 0], [0, -h], [-w, -h]]) {
+        g.beginPath(); pts.forEach(([x, y], k) => { const X = c[0] + (x - c[0]) * 0.86 + ox, Y = c[1] + (y - c[1]) * 0.86 + oy; k ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.closePath(); g.fill();
+      }
+    };
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const q = [J(i, j), J(i + 1, j), J(i + 1, j + 1), J(i, j + 1)];
+      if (rnd() < 0.45) { shard([q[0], q[1], q[2]]); shard([q[0], q[2], q[3]]); } else shard(q);
+    }
+    noise(g, rnd, w, h, 2500, 0.22, ["#ffffff", "#3a2a20"]);
+  }), { roughness: 0.7 });
+  const MF = I("Back porch floor", "broken-tile mosaic – terracotta, tan, rust + slate pieces in light grout (photos)");
+  blk(BPW.x1, BPR.x1, BPY - 0.02, BPY, BPR.z0, HZ0, mosaic, MF, 5);
+  blk(BPR.x0, BPW.x1, BPY - 0.02, BPY, BPR.z0, BPW.z0, mosaic, MF, 5);
+  blk(BPR.x1 - 6.6, BPR.x1 - 4.2, BPY, BPY + 2.8, HZ0 - 1.95, HZ0 - 0.15, M.wd, I("Chest freezer", "compact, on the house wall between the laundry door and the window (photos) – size assumed"));
+  Object.assign(BPORCH, { x: (BPR.x0 + BPR.x1) / 2, z: (BPR.z0 + BPR.z1) / 2, x0: BPR.x0, x1: BPR.x1, z0: BPR.z0, dome: dome.position.clone() });
+}
+
 // ---------- lights: Day (sun + sky) and Evening (warm layered lamps) ----------
 const PTS = [];
 const K27 = 0xffc98f, K30 = 0xffd8ad, K35 = 0xffe5c8, K22 = 0xffad62;   // evening color temperatures: 2700K living/bedrooms/hall + master bath (open to the bedroom), 3000K kitchen, hall bath + laundry, 3500K office, dim-to-warm dining
@@ -1889,6 +2020,7 @@ pt(LVX, 7.2, MBZ, 1.4); pt(KIX, 7.2, (KIT.z0 + KIT.z1) / 2, 1.5, 18, K30); pt(OF
 pt(21, 7.2, MBZ, 1.2); pt(NWX, 7.2, NWZ, 1.0); pt(NEX, 7.2, NEZ, 1.0);
 pt((MBA.x0 + MBA.x1) / 2 + 1, 7.2, MBZ, 0.9, 12, K27); pt((HBA.x0 + HBA.x1) / 2, 7.2, (HBA.z0 + HBA.z1) / 2, 0.8, 10, K30); pt(LAX(), 7.2, 4, 0.9, 12, K30);
 pt(DZX, 5.2, DZZ, 0.7, 9, K22);
+pt(BPORCH.dome.x, BPORCH.dome.y - 0.4, BPORCH.dome.z, 0.6, 12, K35);   // back porch: its existing dome light (as is)
 for (const x of [HL0 + 6, HL0 + 22, HL0 + 36]) pt(x, 6.5, HZC, 0.8, 14);
 pt(LVX, 2.0, LVR.z0 + 2.4, 0.8, 12); PTS[PTS.length - 1].color.set(0xff8a3d);   // fire glow
 function LAX() { return (LAU.x0 + LAU.x1) / 2; }
@@ -1910,6 +2042,7 @@ const LBL = [
   ["Living room", "Cityscape · Urbane Bronze fireplace", LVX, MBZ], ["Kitchen + dining", "Cityscape · white cabinets · black marble", KIX, 6.5], ["Office", "Urbane Bronze, drenched", OFX, 6.5],
   ["Master bedroom", "Peppercorn · Iron Ore", (SLX + MBB.x1) / 2, MBZ], ["Master bath", "Peppercorn", MBA.x0 + 4.5, 21], ["Hall", "Cityscape · Iron Ore end wall", 38, HZC],
   ["Hall bath", "Pewter Green, drenched over tile", 16.4, 10.1], ["Laundry", "Pewter Green · open to the kitchen", 18.5, 3.8], ["NW bedroom", "Anonymous", NWX, NWZ], ["NE bedroom", "Anonymous", NEX, NEZ],
+  ["Back porch", "as is – not in the palette yet", BPORCH.x, BPORCH.z],
 ].map(([t, s, x, z]) => { const d = document.createElement("div"); d.className = "lbl"; d.innerHTML = `${t}<span>${s}</span>`; document.getElementById("labels").appendChild(d); return { d, p: new T.Vector3(x, HP + 1.2, z) }; });
 const tgL = document.getElementById("tgLabels"), tgF = document.getElementById("tgFurn");
 tgF.onchange = () => { for (const m of furn) m.visible = tgF.checked; for (const c of scene.children) if (c.isGroup) c.visible = tgF.checked; };
@@ -1938,6 +2071,7 @@ const VIEWS = {
   "Master bath": [[MBA.x0 + 3.6, 5.4, MBA.z1 - 0.6], [MBA.x1 - 0.5, 3.4, MBA.z0 + 2]],
   "Hall bath": [[HBA.x1 - 0.4, 6.2, HBA.z1 - 0.4], [HBA.x0 + 1.2, 2.4, HBA.z0 + 1.4]],
   "Laundry": [[LAU.x1 - 0.5, 5.4, LAU.z0 + 0.6], [WDX, 3.2, LAU.z1 - 1]],
+  "Back porch": [[BPORCH.x1 - 5.3, 5.3, BPORCH.z0 + 0.6], [BPORCH.x1 - 6.3, 2.4, HZ0]],   // from the east wall, like Brad's photo
   "NW bedroom": [[NWB.x0 + 0.8, 5.4, NWB.z0 + 0.7], [NWB.x1 - 2, 2.4, NWB.z1 - 3.5]],
   "NE bedroom": [[NEB.x0 + 0.8, 5.4, NEB.z1 - 0.7], [NEB.x1 - 2, 2.4, NEB.z0 + 3.5]],
 };
