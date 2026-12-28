@@ -387,7 +387,7 @@ aside .small { font-size: 12px; margin: 6px 0 0; line-height: 1.4; }
       </li>
       <li><b>Keep-outs:</b>
         <ul>
-          <li><b>Dirt-wall basement</b> (under the bedrooms): no footings, trenching or machine weight inside a 45° line from its floor. That is about 6 ft out from its walls if it is about 6 ft deep.
+          <li><b>Dirt-wall basement</b> (under the east half of the house, off the back porch's stair well): no footings, trenching or machine weight inside a 45° line from its floor. That is about 6 ft out from its walls if it is about 6 ft deep. The line drawn still starts from the earlier guess that the basement comes within about 1½ ft of the north wall; Brad's estimate puts its north wall farther in, so treat this as the cautious line until that wall is checked.
             <ul>
               <li>The wing's south wall is about <span class="lk-closet">3½ ft</span><span class="lk-conn">7½ ft</span><span class="lk-hall">7½ ft</span> outside that line.</li>
               <li class="lk-conn">The house end of the connector is inside it, so bear it on the house foundation or on piers taken below the basement floor (PE).</li>
@@ -2350,6 +2350,7 @@ member(V(BX, -2 * IN, (Z0 + LEN) / 2), V(SPAN, -2 * IN, (Z0 + LEN) / 2), LT, 4 *
 const shadowPlane = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ opacity: 0.18 }));
 shadowPlane.rotation.x = -Math.PI / 2; shadowPlane.position.y = -0.34; shadowPlane.receiveShadow = true;
 scene.add(shadowPlane);
+const lawnHoles = [];   // [x, z] outlines cut out of the ground (the lawn in the home look): the garage dig, the back porch's stair well
 
 // ---------- side-wall timber: posts, plates, eave struts ----------
 for (const side of ["L", "R"]) {
@@ -2791,7 +2792,9 @@ const CZ0 = 30, CZ1 = 40, CP = HF + 8;                         // 10 ft connecto
 const LZ0 = LINK === "conn" ? CZ0 : 22, LZ1 = LINK === "conn" ? CZ1 : 48;   // link footprint along the house's north wall
 const LPL = HF + 8.1, LSL = 0.5 / 12;                          // closet-link / back-hall plate (8 ft ceilings) and ½:12 roof
 const LROOF = LINK === "conn" ? CP + (CZ1 - CZ0) / 4 + 0.55 : LPL + 0.3 + (HZC - LZ0 + 1) * LSL + 0.25;   // top of the link roof
-const BS = { x0: 43.5 + DX, x1: 54 + DX, z0: 22, z1: 48, d: 6 };   // dirt-wall basement under the bedrooms (approx.)
+const BS = { x0: 43.5 + DX, x1: 54 + DX, z0: 22, z1: 48, d: 6 };   // the earlier guess at the dirt basement (≈1½′ in from the north wall, ≈6′ deep) – it still sets the keep-out, the cautious line until the real north wall is checked
+const XB = { x0: HX0 + 6, x1: HX0 + 16, z0: HZ0 + HT, z1: HZC + 4.4 };   // the dirt basement as Brad describes it: its south wall in line with the back porch's stair-well railing, ≈10′ north from there (his estimate); from the east foundation to 2′ west of the hall
+const XBJ = HF - 0.85, XBF = XBJ - 6.75;                              // underside of the floor joists, and the basement's concrete floor ≈6′-9″ below them (Brad: 6½–7′ headroom; joist depth + the house floor height assumed)
 const H = { layer: "house", len: 0, note: "existing house (rooms from Brad's measurements and the old floor plan – see the House plan tab)" };
 const C = { layer: "conn", len: 0, note: `${LNAME.toLowerCase()} to the house (new)` };
 const S = { layer: "site", len: 0 };
@@ -2829,7 +2832,12 @@ function wallOps(axis, c, u0, u1, y0, y1, ops, material, info, t = HT) {
   if (u < u1) box(u, u1, y0, y1, material, t, info);
 }
 // house: crawl-space foundation, floor, walls, gables, roof (east slope peels back with the cutaway)
-blk(HX0, HX1, 0, HF - 0.06, HZ0, HZ1, M.found, { ...H, name: "Existing house – crawl-space foundation", size: "floor ≈30″ above grade (assumed)" });
+{   // left open over the dirt basement (its east foundation wall + the door from the porch stair well are drawn with the basement)
+  const FN = { ...H, name: "Existing house – crawl-space foundation", size: "floor ≈30″ above grade (assumed)" };
+  blk(HX0, XB.x0, 0, HF - 0.06, HZ0, HZ1, M.found, FN);
+  blk(XB.x1, HX1, 0, HF - 0.06, HZ0, HZ1, M.found, FN);
+  blk(XB.x0, XB.x1, 0, HF - 0.06, XB.z1, HZ1, M.found, FN);
+}
 blk(HX0 + HT, HX1 - HT, HF - 0.06, HF, HZ0 + HT, HZ1 - HT, M.hfloor, { ...H, name: "Existing house – floor", size: `30′ × ≈${ftin(HLN)} (length from the old plan's room sizes)` });
 // front porch (old plan): ≈30′ × 6′, full width, covered – a low shed roof tucked under the gable's rake on four posts; deck or slab isn't known (concrete drawn, one step below the floor), steps to grade assumed
 const PCH = { x0: HX1, x1: HX1 + 6 }, PY = HF - 0.55, PPZ = [HZ0 + 0.3, HZ0 + 10.1, HZ1 - 10.1, HZ1 - 0.3];
@@ -2926,7 +2934,7 @@ for (const s of [-1, 1]) {   // −1 = east slope
     { ...H, name: "Existing house – roof", size: "6:12 shingles (assumed)", nolist: true, cut: s < 0, peel: s > 0 });
 }
 // back porch (existing): enclosed, 13′ N–S × 10′ W–E inside, off the laundry's east door, its south wall in line with the laundry's, one step down from the house (Brad);
-// the rest from Brad's photos – knee walls with white sash windows above, a Dutch door at the west end of the south wall, a stair well along the north wall down to the crawl-space door, a low shed roof tucked under the house eave
+// the rest from Brad's photos – knee walls with white sash windows above, a Dutch door at the west end of the south wall, a stair well along the north wall down to the dirt basement's door (Brad), a low shed roof tucked under the house eave
 const BPT = 0.4, BPR = { x0: LAU.x1 - 13, x1: LAU.x1, z0: HZ0 - 10, z1: HZ0 }, BPY = HF - 7 * IN;   // inside faces; the floor ≈7″ below the house floor (one step – height assumed)
 const BPW = { x0: BPR.x0, x1: BPR.x0 + 4, z0: HZ0 - 6.25, z1: HZ0 };   // stair well along the north wall, ≈4′ × 6′-3″ out from the house wall, open at its east end (photos)
 const BPD = [HZ0 - 0.4 - 32 * IN, HZ0 - 0.4];                        // ≈32″ Dutch door at the west end of the south wall, right next to the laundry door (Brad)
@@ -2934,27 +2942,36 @@ const BPN = [[BPR.z0 + 0.4, BPR.z0 + 3], [BPR.z0 + 3.3, BPR.z0 + 6.7], [BPR.z0 +
 const BPE = [[BPR.x0 + 0.7, BPR.x0 + 3.7], [BPR.x0 + 4, BPR.x0 + 9], [BPR.x0 + 9.3, BPR.x0 + 12.3]];   // a band of 3 on the east wall,
 const BPS = [[BPR.z0 + 0.3, BPR.z0 + 2.3], [BPD[0] - 4.3, BPD[0] - 0.3]];   // and a narrow + a wide one on the south wall, east of the door
 const BKN = BPY + 3, BWH = BPY + 6 + 8 * IN;                          // knee-wall top (≈3′) and the window + door heads
-const BPNOTE = "back porch (existing, as is – not in the palette yet): 13′ × 10′ inside (Brad); finishes from his photos; window + door sizes, the roof pitch and the stair well's depth assumed";
+const BPNOTE = "back porch (existing, as is – not in the palette yet): 13′ × 10′ inside (Brad); finishes from his photos; window + door sizes, the roof pitch and the stair well's steps assumed";
 const BP = { ...H, name: "Back porch (existing)", size: "13′ × 10′ inside (Brad), enclosed, one step down from the house", note: BPNOTE };
 {
   const PS = 1 / 12, R0 = HP - 0.05, RT = 0.35;                       // 1:12 shed roof from just under the house eave (pitch assumed)
   const top = z => R0 - PS * (HZ0 - z), under = z => top(z) - RT - 0.02;
   const XO0 = BPR.x0 - BPT, XO1 = BPR.x1 + BPT, ZO = BPR.z0 - BPT, YE = under(ZO), xm = (XO0 + XO1) / 2;
   const white = mat(0xf1eee6), ply = mat(0xc49a63), slat = mat(0x8f8a80);
-  // foundation + floor slab around the stair well, which drops to grade at a crawl-space door in the house foundation
+  // foundation + floor slab around the stair well, which goes down to the dirt basement's door in the house foundation (Brad)
   const BPF = { ...BP, name: "Back porch – foundation + floor (existing)", size: "floor ≈7″ below the house floor, one step down (Brad) – broken-tile mosaic (photos)" };
   blk(XO0, XO1, 0, BPY, ZO, BPW.z0, M.found, BPF);
   blk(BPW.x1, XO1, 0, BPY, BPW.z0, HZ0, M.found, BPF);
   blk(XO0, BPW.x0, 0, BPY, BPW.z0, HZ0, M.found, BPF);
-  const BWL = { ...BP, name: "Back porch stair well (existing)", size: "≈4′ × 6′-3″ along the north wall, open at its east end; steps down west to a landing at the crawl-space door (photos) – depth + steps assumed (to grade, 3 risers drawn)" };
-  const RS = BPY / 3;
-  blk(BPW.x0, BPW.x1, 0, 0.04, BPW.z0, HZ0, M.conc, BWL);
-  blk(BPW.x0, BPW.x1, 0, BPY - RS, BPW.z0, BPW.z0 + 0.85, M.conc, BWL);
-  blk(BPW.x0, BPW.x1, 0, BPY - 2 * RS, BPW.z0 + 0.85, BPW.z0 + 1.7, M.conc, BWL);
-  const CRW = { ...BP, name: "Crawl-space door (existing)", size: "white louvered door in the house foundation at the bottom of the stair well (photos) – size assumed" };
+  // the well's walls below grade, then steep steps down west to a landing at the basement floor – 10 risers drawn (assumed)
+  const BWL = { ...BP, name: "Back porch stair well (existing)", size: `≈4′ × 6′-3″ along the north wall, open at its east end; steps down west to the dirt basement's door, ≈${ftin(BPY - XBF)} below the porch floor (Brad) – steps assumed (10 steep risers drawn)`, xb: true };
+  // the home look's lawn hides what's below grade, so there the well is solid and the lawn is cut out over it; the framing look shows it x-ray
+  const BWG = HOME ? BWL : { ...BWL, gh: "bg" }, WC = HOME ? M.conc : M.concG;
+  lawnHoles.push([[BPW.x0, BPW.z0], [BPW.x1, BPW.z0], [BPW.x1, HZ0], [BPW.x0, HZ0]]);
+  blk(XO0, BPW.x0, XBF - 0.33, 0, BPW.z0 - 0.5, HZ0, WC, BWG);
+  blk(BPW.x1, BPW.x1 + 0.5, XBF - 0.33, 0, BPW.z0 - 0.5, HZ0, WC, BWG);
+  blk(BPW.x0, BPW.x1, XBF - 0.33, 0, BPW.z0 - 0.5, BPW.z0, WC, BWG);
+  const NR = 10, RS = (BPY - XBF) / NR, TR = 7 * IN;
+  for (let i = 1; i < NR; i++) {
+    const y = BPY - i * RS, z0 = BPW.z0 + (i - 1) * TR;
+    blk(BPW.x0, BPW.x1, y - RS, y, z0, z0 + TR, y > 0 ? M.conc : WC, y > 0 ? BWL : BWG);
+  }
+  blk(BPW.x0, BPW.x1, XBF - 0.33, XBF, BPW.z0 + (NR - 1) * TR, HZ0, WC, { ...BWG, name: "Stair-well landing (existing)", size: "at the basement floor, by the door – size assumed" });
+  const CRW = { ...BP, name: "Basement door (existing)", size: "white louvered door in the house's east foundation at the bottom of the stair well – into the dirt basement (photos + Brad); size assumed", xb: true };
   const cx = (BPW.x0 + BPW.x1) / 2;
-  blk(cx - 1.2, cx + 1.2, 0.2, BPY - 0.15, HZ0 - 0.05, HZ0, white, CRW);   // its top sits just under the porch floor (photos)
-  for (let y = 0.4; y < BPY - 0.3; y += 0.18) blk(cx - 1, cx + 1, y, y + 0.06, HZ0 - 0.09, HZ0 - 0.05, slat, CRW);
+  blk(cx - 1.2, cx + 1.2, XBF + 0.1, BPY - 0.15, HZ0 - 0.05, HZ0, white, CRW);   // its top sits just under the porch floor (photos)
+  for (let y = XBF + 0.3; y < BPY - 0.3; y += 0.18) blk(cx - 1, cx + 1, y, y + 0.06, HZ0 - 0.09, HZ0 - 0.05, slat, CRW);
   const RL = { ...BP, name: "Stair-well railing (existing)", size: "white picket rail with a Z-brace along the well's south side, open at the east end (photos)" };
   const RX = BPW.x1 + 0.12, RY1 = BPY + 3;
   for (const z of [BPW.z0 + 0.1, HZ0 - 0.1]) blk(RX - 0.12, RX + 0.12, BPY, RY1 + 0.1, z - 0.12, z + 0.12, white, RL);
@@ -3115,8 +3132,8 @@ const ROOMS = !SHOW_ROOMS ? [] : [
     note: `From the earlier floor plan – not tape-measured: a 12′ × 12′ block with the hall bath in its NW corner, leaving a ≈${ftin(LAUE.z1 - LAUE.z0)}-wide leg along the east wall and a ≈${ftin(LAUS.x1 - LAUS.x0)} × ${ftin(LAUS.z1 - LAUS.z0)} alcove south of the bath. Spots assumed: the kitchen opening at the east end of the south wall (32″ drawn), the washer/dryer in the alcove against the hall wall. Brad's back-porch photos confirm the window at the north end of the east wall, ≈4′-9″ north of the porch door` },
   { id: "porch", name: "Back porch (enclosed)", x0: BPR.x0, x1: BPR.x1, z0: BPR.z0, z1: BPR.z1, parts: [{ x0: BPW.x1, x1: BPR.x1, z0: BPR.z0, z1: HZ0 }, { x0: BPR.x0, x1: BPW.x1, z0: BPR.z0, z1: BPW.z0 }],
     lx: (BPW.x1 + BPR.x1) / 2, lz: BPR.z0 + 4, size: "13′ × 10′", ceil: "≈8′ → 7′-2″, sloped", ck: "",
-    open: "the laundry's east door, one step up into the house; a ≈32″ Dutch door to the yard at the west end of the south wall, right next to it; a stair well along the north wall down to the crawl-space door; windows over ≈3′ knee walls – 3 on the north wall, a band of 3 on the east, a wide + a narrow one on the south",
-    note: "Existing, drawn as it is – not in the palette yet. 13′ N–S × 10′ W–E inside, enclosed, its south wall in line with the laundry's, one step down from the house (Brad). From his photos: the house wall is white lap siding; bare plywood knee walls with a white sill; white sash windows; a white panel-and-batten ceiling sloping from ≈8′ at the house to ≈7′-2″, one dome light; a broken-tile mosaic floor (terracotta, tan, rust, slate); a chest freezer on the house wall; a white picket rail with a Z-brace around a ≈4′ × 6′-3″ stair well. Assumed: the window + door sizes, the 1:12 roof, the ≈7″ step, the well going down to grade (3 risers drawn) and the steps outside the Dutch door" },
+    open: "the laundry's east door, one step up into the house; a ≈32″ Dutch door to the yard at the west end of the south wall, right next to it; a stair well along the north wall down to the dirt basement's door; windows over ≈3′ knee walls – 3 on the north wall, a band of 3 on the east, a wide + a narrow one on the south",
+    note: "Existing, drawn as it is – not in the palette yet. 13′ N–S × 10′ W–E inside, enclosed, its south wall in line with the laundry's, one step down from the house (Brad). From his photos: the house wall is white lap siding; bare plywood knee walls with a white sill; white sash windows; a white panel-and-batten ceiling sloping from ≈8′ at the house to ≈7′-2″, one dome light; a broken-tile mosaic floor (terracotta, tan, rust, slate); a chest freezer on the house wall; a white picket rail with a Z-brace around a ≈4′ × 6′-3″ stair well that goes down to the dirt basement (Brad). Assumed: the window + door sizes, the 1:12 roof, the ≈7″ step, the well's steps (10 steep risers drawn) and the steps outside the Dutch door" },
   { id: "kitchen", name: "Kitchen", x0: KIT.x0, x1: KIT.x1, z0: KIT.z0, z1: KIT.z1, size: "≈12′ × 14′", ceil: "8′", approx: true, walls: [["city", "all"]], was: "very pale blue",
     open: "wide open to the hall (no wall); a floor-to-ceiling opening to the laundry in the north wall (no door, no header); no outside door; one window, centered on the east wall over the sink",
     note: "From the earlier floor plan – not tape-measured. White lower cabinets only (no uppers) on the east and south walls, the sink centered under the window; on the north wall, from the hall: a pantry cabinet flush with the hall, the fridge, then the dishwasher. No countertops yet – oak butcher block drawn (planned). Floor (Brad): matte black marble with white veining, 12×24 (layout drawn in a ⅓ offset – not known). Assumed: the range on the south wall, the widths (24″ pantry, 36″ fridge, 24″ dishwasher), stainless appliances and the window size (3′ drawn). Eat-in table: unsure – none drawn" },
@@ -3296,8 +3313,39 @@ if (SHOW_ROOMS) {   // hall bath fixtures (Brad's list), the laundry's stacked w
   }
 }
 blk(CL0, HL0, HF, HP - 0.02, HZH0, HZH1, M.keep, { ...H, name: "Shared closet (existing) – comes out", size: "7′-6″ × 4′ inside, a 30″ door on each side (measured)", note: LINK === "conn" ? "the hall runs straight to the new door" : "the hall runs straight out, level to the shop" });
-blk(BS.x0, BS.x1, -BS.d, -0.02, BS.z0, BS.z1, M.bsmt,
-  { ...H, name: "Dirt-wall basement (approx.)", size: "≈6′ deep (assumed)", note: "under the two bedrooms – hand-dug, soil walls" });
+{   // the dirt basement (existing, hand-dug, Brad): under the east half of the house, reached only from the back porch's stair well; drawn x-ray – no ground hides it, and the Dirt basement view cuts the house off at the joists
+  const XI = { ...H, name: "Dirt basement (existing)", size: "≈10′ N–S × ≈19′ W–E, 6½–7′ headroom, concrete floor (Brad)", note: "hand-dug, dirt walls; its south wall lines up with the back porch's stair-well railing, its north wall ≈10′ north of that (Brad's estimate – not pinned down), and it runs from the east foundation to 2′ west of the hall. Depth below grade assumed – the house floor's height isn't measured", xb: true };
+  const XG = { ...XI, gh: "bg" }, DT0 = { ...XG, solid: mat(0x6f5b45, { roughness: 1 }) };   // x-ray in the normal views, solid in the Dirt basement view
+  blk(XB.x0, XB.x1, XBF - 0.33, XBF, XB.z0, XB.z1, M.concG, { ...XG, solid: mat(0x56534e, { roughness: 0.95 }), name: "Dirt basement – concrete floor (existing)" });
+  blk(XB.x0 - 0.5, XB.x0, XBF - 0.33, 0, XB.z0, XB.z1 + 0.5, M.concG, { ...DT0, name: "Dirt basement – north wall (dirt)", size: "≈10′ north of the stair-well railing – Brad's estimate, not pinned down" });
+  blk(XB.x1, XB.x1 + 0.5, XBF - 0.33, 0, XB.z0, XB.z1 + 0.5, M.concG, { ...DT0, name: "Dirt basement – south wall (dirt)", size: "in line with the back porch's stair-well railing (Brad)" });
+  blk(XB.x0, XB.x1, XBF - 0.33, 0, XB.z1, XB.z1 + 0.5, M.concG, { ...DT0, name: "Dirt basement – west wall (dirt)", size: "2′ west of the hall (Brad)" });
+  // east: the house's foundation wall goes down to the basement floor, with the louvered door from the stair well (the door itself is drawn with the porch)
+  const dx = (BPW.x0 + BPW.x1) / 2, d0 = dx - 1.25, d1 = dx + 1.25, DT = BPY - 0.1, FE = { ...XI, name: "House foundation – east wall at the basement", size: "goes down to the basement floor here (assumed)" };
+  for (const [a, b] of [[XB.x0, d0], [d1, XB.x1]]) { blk(a, b, XBF - 0.33, 0, HZ0, XB.z0, M.concG, { ...FE, gh: "bg" }); blk(a, b, 0, HF - 0.06, HZ0, XB.z0, M.found, FE); }
+  blk(d0, d1, DT, HF - 0.06, HZ0, XB.z0, M.found, FE);
+  // what's down there (Brad): the water heater in the NE corner, the HVAC hung right under the hall, wooden shelves in the 2′ strip west of the hall with a booster pump plumbed to a 50-gal pressure tank on the north wall – sizes + colors assumed
+  const cyl = (x, z, r, y0, y1, material, info) => { const m = addMesh(new T.CylinderGeometry(r, r, y1 - y0, 24), material, info); m.position.set(x, (y0 + y1) / 2, z); return m; };
+  const wood = mat(0xb48a5a), galv = mat(0xb9bdc1, { roughness: 0.45, metalness: 0.4 }), tankB = mat(0x2f6db5, { roughness: 0.35 }), pipe = mat(0xc7782f, { roughness: 0.4, metalness: 0.5 });
+  const WH = { ...XI, name: "Water heater (existing)", size: "NE corner of the basement (Brad) – ≈50-gal size assumed" };
+  cyl(XB.x0 + 1.3, XB.z0 + 1.3, 0.95, XBF, XBF + 5, M.appl, WH);
+  cyl(XB.x0 + 1.3, XB.z0 + 1.3, 0.22, XBF + 5, XBJ, galv, { ...WH, name: "Water heater – flue / pipes" });
+  const HV = { ...XI, name: "HVAC unit (existing)", size: "hung from the floor framing right under the hall (Brad) – size, spot along the hall and ducts assumed" };
+  const hx0 = XB.x0 + 3.2, hx1 = XB.x0 + 8.2, hy1 = XBJ - 0.3, hy0 = hy1 - 1.7;
+  blk(hx0, hx1, hy0, hy1, HZC - 1.1, HZC + 1.1, galv, HV);
+  for (const x of [hx0 + 0.3, hx1 - 0.3]) for (const z of [HZC - 1.25, HZC + 1.25]) blk(x - 0.04, x + 0.04, hy0 + 0.2, XBJ, z - 0.04, z + 0.04, M.metal, { ...HV, name: "HVAC hanger rod" });
+  for (const x of [hx0 - 1.1, hx1]) blk(x, x + 1.1, hy1 - 1.1, XBJ, HZC - 0.75, HZC + 0.75, galv, { ...HV, name: "HVAC duct (assumed)", size: "supply + return up into the floor – routes assumed" });
+  const PT = { ...XI, name: "Pressure tank (existing)", size: "50 gal, on the north wall straddling the hall's west side (Brad) – ≈22″ × 4′ and blue assumed" };
+  cyl(XB.x0 + 1.05, HZH1 + HPT / 2, 0.92, XBF, XBF + 4.1, tankB, PT);
+  const SH = { ...XI, name: "Shelves (existing, wooden)", size: "in the 2′ strip west of the hall (Brad) – length + shelf count assumed" };
+  const sx0 = XB.x0 + 2.3, sx1 = XB.x0 + 8.3, sz0 = HZH1 + HPT + 0.1, sz1 = XB.z1 - 0.1;
+  for (const x of [sx0, (sx0 + sx1) / 2, sx1 - 0.12]) for (const z of [sz0, sz1 - 0.12]) blk(x, x + 0.12, XBF, XBF + 6, z, z + 0.12, wood, SH);
+  for (const y of [0.4, 2, 3.6, 5.2]) blk(sx0, sx1, XBF + y - 0.08, XBF + y, sz0, sz1, wood, SH);
+  const BPu = { ...XI, name: "Booster pump (existing)", size: "on the shelves, plumbed to the pressure tank (Brad) – spot + size assumed" };
+  blk(sx0 + 0.3, sx0 + 1.5, XBF + 0.4, XBF + 1.25, sz0 + 0.15, sz0 + 0.95, tankB, BPu);
+  blk(XB.x0 + 1.4, sx0 + 0.3, XBF + 0.75, XBF + 0.87, sz0 + 0.45, sz0 + 0.57, pipe, { ...BPu, name: "Pump → tank line" });
+  blk(XB.x0 + 1.15, XB.x0 + 1.27, XBF + 4.1, XBJ, HZH1 + HPT / 2 - 0.06, HZH1 + HPT / 2 + 0.06, pipe, { ...PT, name: "Water line up to the house (route assumed)" });
+}
 // link to the house: level with the house floor and the shop floor (no steps), framed floor over a short crawl space
 const D68 = HF + 6 + 8 * IN;
 const crawl = (x0, x1, z0, z1, nm, sz) => {
@@ -3364,7 +3412,7 @@ patch(PAT, 0.04, M.patio,
 patch([[44 + DX, 58], [72 + DX, 58], [72 + DX, 84], [44 + DX, 84]], 0.03, M.septic, { ...S, name: "Septic field (approx.)", size: "confirm field + repair area with the county", note: "west of the house's north end – keep vehicles and footings off" });
 for (let x = 47 + DX; x <= 69 + DX; x += 5.5) blk(x - 0.75, x + 0.75, 0.03, 0.09, 60, 82, M.trench, { ...S, name: "Septic trench (approx.)", size: "layout assumed" });
 blk(86.8 + DX, 87.2 + DX, 0.02, 0.2, HZ1, 86, M.water, { ...S, name: "Water line (enters at the SW corner)", size: "route assumed", note: "keep trenching clear of it" });
-const KO = { ...S, name: "Basement keep-out (45° from its floor)", size: "no footings, trenching or machine weight", note: "≈6 ft out from the basement walls if it is ≈6 ft deep" };
+const KO = { ...S, name: "Basement keep-out (45° from its floor)", size: "no footings, trenching or machine weight", note: "≈6 ft out from the basement walls if it is ≈6 ft deep – drawn from the earlier guess at its north wall (≈1½′ in from the house's north wall), the cautious line until the real wall is checked" };
 patch([[BS.x0 - BS.d, BS.z0 - BS.d], [BS.x1 + BS.d, BS.z0 - BS.d], [BS.x1 + BS.d, HZ0], [HX0, HZ0], [HX0, HZ1], [BS.x1 + BS.d, HZ1], [BS.x1 + BS.d, BS.z1 + BS.d], [BS.x0 - BS.d, BS.z1 + BS.d]], 0.07, M.keep, KO);
 const wedge = new T.ExtrudeGeometry(new T.Shape([new T.Vector2(BS.x0, -BS.d), new T.Vector2(BS.x0, 0), new T.Vector2(BS.x0 - BS.d, 0)]), { depth: BS.z1 - BS.z0, bevelEnabled: false });
 wedge.translate(0, 0, BS.z0);
@@ -3590,8 +3638,11 @@ if (GARAGE) {
   member(V(AX + 1.6, AT - 1.2, 25), V(-62, AT - 1.6, 25), 0.33, 0.33, Zd, M.water, { ...S, name: "Gravity drain to daylight (6″ solid pipe)", size: "trench + footing drains – needs ≈10 ft of fall to lower ground N / NE; confirm with a level survey", nolist: true });
   // shadows: cut the ground's shadow catcher out over the dig so it doesn't float above the apron
   const hole = [[-PR, ZW0 + BKR], [AX - BKR, ZW0 + BKR], [AX - BKR, ZE0], [AX, ZE0 - DL], [-10.17, ZE0 - DL], [-10.17, ZE0 - TW], [-PR, ZE0 - TW]];
+  lawnHoles.push(hole);
+}
+if (lawnHoles.length) {
   const shp = new T.Shape([new T.Vector2(-200, -200), new T.Vector2(200, -200), new T.Vector2(200, 200), new T.Vector2(-200, 200)]);
-  shp.holes.push(new T.Path(hole.map(([x, z]) => new T.Vector2(x, -z))));
+  for (const h of lawnHoles) shp.holes.push(new T.Path(h.map(([x, z]) => new T.Vector2(x, -z))));
   shadowPlane.geometry.dispose(); shadowPlane.geometry = new T.ShapeGeometry(shp);
 }
 // ---------- master suite (later): west 30 ft of the ground floor, entered from the closet link ----------
@@ -3790,6 +3841,14 @@ label("Courtyard", 37, GR + 1.2, 12, "site");
 label("Septic field (approx.) – keep clear", 58 + DX, GR + 1.2, 71, "site");
 label("Water line in", 87 + DX, GR + 1.2, 78, "site");
 label("Basement keep-out (45°)", 51 + DX, GR + 1.2, 17.6, "site");
+{   // dirt basement labels – only in the Dirt basement view
+  const xl = (t, x, y, z) => { label(t, x, y - HF, z, "house"); sprites[sprites.length - 1].userData.xonly = true; };
+  xl("Dirt basement (existing) – 6½–7′ headroom", XB.x1 - 1.5, XBF + 0.6, 28.2);
+  xl("Water heater", XB.x0 + 1.3, XBF + 5.3, XB.z0 + 1.3);
+  xl("HVAC – hung under the hall", XB.x0 + 8.6, XBJ - 2.55, HZC - 0.4);
+  xl("Shelves + booster pump → 50-gal tank", XB.x0 + 8.8, XBF + 3.1, XB.z1 - 2.4);
+  xl("Stair well up to the back porch", BPW.x0 + 1.2, XBJ - 0.6, BPW.z0 + 1.5);
+}
 label("Drive ramp – up 30″", 15, GR + 3, Z0 - 20, "site");
 if (GARAGE) {
   label("Drive-in garage level (north 20 ft)", -3, GR + 2.2, 44, "bsmt");
@@ -4004,18 +4063,20 @@ let floorMode = ["none", "loft", "full"].includes(new URLSearchParams(window.loc
 let peel = false;   // link view: also peel the roof slopes that hang over the link
 let bview = false;   // Basement view: lift the shop off, make the dirt see-through instead of the basement
 let sview = false;   // Master suite view: a plan cut at 7½ ft, so you look down into the rooms
-const CUT_Y = 7.5, CLIP = [new T.Plane(V(0, -1, 0), CUT_Y)];
+let xview = false;   // Dirt basement view: the house cut off at the floor joists and a section cut just inside the stair well's south wall, looking north into the basement and down the well
+const CUT_Y = 7.5, CLIP = [new T.Plane(V(0, -1, 0), CUT_Y)], XCLIP = [new T.Plane(V(0, -1, 0), XBJ - HF + 0.02), new T.Plane(V(-1, 0, 0), BPW.x1 + 0.02)];
 for (const m of all) if (m.isMesh) m.userData.above = new T.Box3().setFromObject(m).min.y > CUT_Y;
 function applyVis() {
   for (const m of all) {
     const d = m.userData;
-    if (d.gh) { const ghost = d.gh === "bg" ? !bview : bview; d.baseMat = ghost ? M.concG : (d.solid || M.conc); if (m.material !== M.hi) m.material = d.baseMat; }
-    m.visible = !!layerOn[d.layer] && (!d.also || !!layerOn[d.also]) && (!d.fset || d.fset === floorMode) && !(cutBox.checked && (d.cut || (peel && d.peel)))
-      && !(bview && (d.wing || d.deckB)) && !(d.bonly && !bview) && !(d.nofloor && TWO && floorMode !== "none") && !(sview && d.above);
+    if (d.gh) { const ghost = d.gh === "bg" ? !(bview || xview) : bview; d.baseMat = ghost ? M.concG : (d.solid || M.conc); if (m.material !== M.hi) m.material = d.baseMat; }
+    m.visible = (!!layerOn[d.layer] || (xview && !!d.xonly)) && (!d.also || !!layerOn[d.also]) && (!d.fset || d.fset === floorMode) && !(cutBox.checked && (d.cut || (peel && d.peel)))
+      && !(bview && (d.wing || d.deckB)) && !(d.bonly && !bview) && !(d.nofloor && TWO && floorMode !== "none") && !(sview && d.above)
+      && !(d.xonly && !xview) && !(xview && !d.xb && !d.xonly);
   }
-  renderer.clippingPlanes = sview ? CLIP : [];
-  if (HOME) shadowPlane.visible = !bview;
-  sun.castShadow = !sview;   // clip planes don't reach the shadow map, so the full-height studs would stripe the floor
+  renderer.clippingPlanes = sview ? CLIP : xview ? XCLIP : [];
+  if (HOME) shadowPlane.visible = !bview && !xview;
+  sun.castShadow = !sview && !xview;   // clip planes don't reach the shadow map, so the full-height studs would stripe the floor
 }
 const lw = document.getElementById("layers"), layerBox = {};
 for (const l of LAYERS) {
@@ -4058,6 +4119,8 @@ VIEWS["Site"] = [[126, 74, -56], [44, 3, 27]];
 VIEWS["Site top"] = [[45.01, 170, 30], [45, 0, 30]];
 VIEWS["Courtyard"] = [[49.5, 3.2, -8], [35, 4, 36]];
 VIEWS["Basement"] = [[-26, 40, 31], [10, -8, 24]];
+const XKEY = "Dirt basement";   // the existing house's dirt basement + the back porch's stair well: the house cut off at the joists, a section cut through the well
+VIEWS[XKEY] = [[XB.x1 + 24, 6, 33.5], [(XB.x0 + XB.x1) / 2 - 0.5, XBF - HF + 3, 26.6]];   // from the south-southwest, through the section cut
 if (GARAGE) VIEWS["Garage (north)"] = [[-50, 4, -14 + Z0], [0, -6, 24]];
 VIEWS["Master suite"] = BIG ? [[40, 78, 31], [15.5, 0, 29.5]] : [[40, 74, 37], [15.5, 0, 35]];
 VIEWS[LNAME] = [[SPAN + GAP / 2 - 4, 46, 20], [SPAN + GAP / 2 + 1, 0, 35]];
@@ -4077,7 +4140,8 @@ function setView(k) {
   camera.userData.baseFov = k in HVIEWS ? 62 : 40;   // a wider lens for the room views only
   fitFov();
   controls.update();
-  peel = k === LNAME || k === HKEY; bview = k === "Basement"; sview = k === "Master suite";
+  peel = k === LNAME || k === HKEY; bview = k === "Basement"; sview = k === "Master suite"; xview = k === XKEY;
+  if (xview && !layerOn.house) { layerOn.house = true; layerBox.house.checked = true; }
   if (k === HKEY && !layerOn.rooms) { layerOn.rooms = true; layerBox.rooms.checked = true; }
   if (sview && !layerOn.suite) { layerOn.suite = true; layerBox.suite.checked = true; }
   if (k === "Inside" || k === "Upstairs" || k === "Patio" || k === "Courtyard" || k in HVIEWS) cutBox.checked = false;
@@ -4086,7 +4150,7 @@ function setView(k) {
   document.getElementById("tapinfo").style.display = "none";
   applyVis();
 }
-window.__cam = (p, t, pl) => { VIEWS._ = [p, t]; setView("_"); if (pl) { peel = true; cutBox.checked = true; applyVis(); } };
+window.__cam = (p, t, pl) => { VIEWS._ = [p, t]; setView("_"); if (pl === "x") { xview = true; applyVis(); } else if (pl) { peel = true; cutBox.checked = true; applyVis(); } };
 for (const k of Object.keys(VIEWS)) { const b = document.createElement("button"); b.textContent = k; b.onclick = () => setView(k); vb.appendChild(b); }
 setView(HOME ? "Back corner" : "Site");
 if (HOME) {
@@ -4147,7 +4211,7 @@ let frameN = 0;
       const d = lp.copy(s.position).sub(p), dist = d.length();
       if (s.userData.near && dist > s.userData.near) { s.material.opacity = 0; continue; }
       occ.set(p, d.normalize()); occ.far = dist - 0.5;
-      s.material.opacity = occ.intersectObjects(solid, false).some(h => !sview || h.point.y < CUT_Y) ? 0 : 1;   // the plan cut ignores what's clipped away
+      s.material.opacity = occ.intersectObjects(solid, false).some(h => (!sview || h.point.y < CUT_Y) && (!xview || (h.point.y < XBJ - HF && h.point.x < BPW.x1))) ? 0 : 1;   // the plan + section cuts ignore what's clipped away
     }
   }
   if (HOME && HL.mode !== "Day") { const t = performance.now() / 1000;
@@ -4377,7 +4441,7 @@ const planKit = SF => {
     o.push(rect("house", XO0, XO1, ZO, HZ0), `<polyline class="roofline" points="${[[XO0 - 0.75, HZ0 - 1], [XO0 - 0.75, ZO - 1], [XO1 + 0.75, ZO - 1], [XO1 + 0.75, HZ0 - 1]].map(([x, z]) => sp(x, z)).join(" ")}"/>`);
     o.push(rect("door", XO1 - 0.55, XO1 + 0.55, ...BPD));
   }
-  o.push(rect("bsmt", BS.x0, BS.x1, BS.z0, BS.z1));
+  o.push(rect("bsmt", XB.x0, XB.x1, XB.z0, XB.z1));
   for (const r of ROOMS) for (const p of rparts(r)) o.push(rect("room", p.x0, p.x1, p.z0, p.z1));
   for (const z of [HZH0 - HPT / 2, HZH1 + HPT / 2]) o.push(ln("part", HX0, z, BDW[0], z), ln("part", BDW[1], z, BRX + HPT, z));
   o.push(ln("part", BRX + HPT / 2, HZ0, BRX + HPT / 2, HZH0 - HPT / 2), ln("part", BRX + HPT / 2, HZH1 + HPT / 2, BRX + HPT / 2, HZ1));
@@ -4420,11 +4484,11 @@ const planKit = SF => {
   else o.push(lead(32.4, 55.6, 34, LZ1 + 0.2), tx(LINK === "closet" ? "Closet link (new), 8′ × 26′\n2 walk-in closets, level floor" : "Back hall (new), 12′ × 26′\n2 walk-ins, laundry, ½ bath", 31.4, 56.2, { anchor: "end", cls: "acc" }));
   o.push(lead(40.6 + DX, 56.6, 41 + DX, 52.5), tx("Basement keep-out\n45° line – no footings or trenches", 40.4 + DX, 57.2, { anchor: "end", cls: "warn" }));
   o.push(tx("Septic field (approx.)\nconfirm the field and\nrepair area with the county", 58 + DX, 71, { fs: 0.85 }));
-  o.push(tx("Bedroom\n(bsmt below)", 48.5 + DX, 27, { fs: 0.8, cls: "soft" }), tx("Bedroom\n(bsmt below)", 48.5 + DX, 43, { fs: 0.8, cls: "soft" }));
+  o.push(tx("Bedroom", 48.5 + DX, 27, { fs: 0.8, cls: "soft" }), tx("Bedroom", 48.5 + DX, 43, { fs: 0.8, cls: "soft" }), tx("dirt bsmt below", (XB.x0 + XB.x1) / 2 + 2.4, (XB.z0 + HZH0) / 2, { fs: 0.6, cls: "soft" }));
   o.push(tx(LINK === "conn" ? "4′ hall → new door" : "4′ hall → level to the shop", 62 + DX, HZC, { fs: 0.75, rot: -90, cls: "soft" }));
   if (LINK === "conn") o.push(lead(37.3 + DX, 18.6, 43.4 + DX, 33.6), tx("closet comes out", 37.6 + DX, 12, { fs: 0.85, cls: "warn" }));
   else o.push(lead(SPAN + GAP / 2 + 0.6, 11.4, 43.4 + DX, 33.6), tx("closet comes out", SPAN + GAP / 2, 4.6, { fs: 0.85, cls: "warn" }));
-  o.push(tx(`Existing house\n30′ × ≈${Math.round(HLN)}′, one story\ncrawl space`, 76 + DX, HZC, { cls: "lbl" }));
+  o.push(tx(`Existing house\n30′ × ≈${Math.round(HLN)}′, one story\ncrawl space + dirt basement`, 76 + DX, HZC, { cls: "lbl" }));
   o.push(tx("Front porch\n≈30′ × 6′, covered", HX1 + 2.9, HZC - 8, { fs: 0.7, cls: "soft" }));
   o.push(tx("Back porch\n(enclosed)", (BPR.x0 + BPR.x1) / 2 + 1.5, BPR.z0 + 4.2, { fs: 0.55, cls: "soft" }));
   o.push(tx("Courtyard\n(patio idea)", 49 + DX, 11.8, { fs: 0.9 }));
@@ -4463,7 +4527,7 @@ const planKit = SF => {
     o.push(rect("fix", BPR.x1, XO1, ...BPD), ln("swing", BPR.x1, BPD[0], BPR.x1 - r, BPD[0]), `<path class="swing" d="M${sp(BPR.x1 - r, BPD[0])}A${r},${r} 0 0 0 ${sp(BPR.x1, BPD[1])}"/>`);
     o.push(rect("fix", XO1, XO1 + 2, BPD[0] - 0.5, HZ0 - 0.1), ln("part", XO1 + 1, BPD[0] - 0.5, XO1 + 1, HZ0 - 0.1));   // steps to grade (assumed)
     o.push(rect("stp", BPW.x0, BPW.x1, BPW.z0, HZ0), ...[0.85, 1.7].map(d => ln("part", BPW.x0, BPW.z0 + d, BPW.x1, BPW.z0 + d)), rect("fix", BPW.x1, BPW.x1 + 0.24, BPW.z0, HZ0));
-    o.push(tx("stair well ↓\nto crawl door", (BPW.x0 + BPW.x1) / 2, (BPW.z0 + 1.7 + HZ0) / 2, { fs: 0.4, cls: "soft" }));
+    o.push(tx("stair well ↓\nto basement", (BPW.x0 + BPW.x1) / 2, (BPW.z0 + 1.7 + HZ0) / 2, { fs: 0.4, cls: "soft" }));
     o.push(rect("swing", BPR.x1 - 6.6, BPR.x1 - 4.2, HZ0 - 1.95, HZ0 - 0.15), tx("freezer", BPR.x1 - 5.4, HZ0 - 1.05, { fs: 0.36, cls: "soft" }));
     o.push(tx("Back porch\n13′ × 10′\nenclosed", BPR.x0 + 7, BPR.z0 + 3.2, { fs: 0.62, cls: "rlbl" }), tx("one step down\nas is – not in\nthe palette yet", BPR.x0 + 10.6, BPR.z0 + 3.2, { fs: 0.42, cls: "soft" }));
     o.push(dimZ(BPR.z0, HZ0, XO1 + 3, "10′-0″", true));
@@ -4550,6 +4614,8 @@ const planKit = SF => {
     const [a, b] = BDW, r = b - a;
     o.push(ln("swing", b, z, b, z + d * r), `<path class="swing" d="M${sp(b, z + d * r)}A${r},${r} 0 0 ${d > 0 ? 1 : 0} ${sp(a, z)}"/>`);
   }
+  // the dirt basement below (dashed) – reached from the back porch's stair well
+  o.push(rect("bsmt", XB.x0, XB.x1, XB.z0, XB.z1), tx("dirt basement below\n≈10′ × 19′ (dashed)", XB.x0 + 4.9, XB.z0 + 3.8, { fs: 0.45, cls: "soft" }));
   // labels and dimensions
   const hc = (HL0 + HL0 + 40) / 2;
   o.push(tx("Hallway  4′ × 40′", hc, HZC, { fs: 0.95, rot: -90, cls: "rlbl" }));
@@ -4589,10 +4655,13 @@ const planKit = SF => {
   const sw = k => `<span class="swatch" style="background:${PAINT[k].hex}"></span>`;
   const wl = r => r.walls ? `<div class="wl">${r.walls.map(([k, where]) => `<div>${sw(k)}${esc(PAINT[k].name)} – ${esc(where)}</div>`).join("")}${r.was ? `<div class="was">was ${esc(r.was)}</div>` : ""}</div>` : "";
   const cl = r => { const k = r.ck ?? "ceil"; return k ? `<div class="wl">${sw(k)}${esc(PAINT[k].name.replace(/^SW \d+ /, ""))}${k !== "ceil" ? " (drenched)" : ""}</div>` : ""; };
+  const XROW = { name: "Dirt basement (existing, below)", size: "≈10′ × 19′", ceil: "6½–7′ headroom", ck: "",
+    open: "the white louvered door at the bottom of the back porch's stair well, in the house's east foundation",
+    note: "Hand-dug, dirt walls, concrete floor (Brad). Its south wall lines up with the porch's stair-well railing; it runs ≈10′ north from there (Brad's estimate – the north wall isn't pinned down) and from the east wall to 2′ west of the hall (dashed on the plan). In it: the water heater in the NE corner, the HVAC hung right under the hall, and wooden shelves in the 2′ strip west of the hall with a booster pump plumbed to a 50-gal pressure tank on the north wall, straddling the hall's west side. Assumed: its depth below grade (the house floor's height isn't measured), the well's steps (10 steep risers drawn), and the equipment sizes, spots along the hall and colors. The Dirt basement view in the 3D tab cuts the house off at the joists to show it" };
   document.getElementById("rooms-table").innerHTML = `<table><thead><tr><th>Room &amp; wall colors (proposed)</th><th>Inside size</th><th>Ceiling</th><th>Doors &amp; openings</th><th>Notes</th></tr></thead><tbody>`
-    + ROOMS.map(r => `<tr><td class="rm"><span class="rn">${esc(r.name)}</span>${wl(r)}</td><td class="nw">${esc(r.size)}</td><td class="nw">${esc(r.ceil)}${cl(r)}</td><td>${esc(r.open)}</td><td${r.out ? ' class="warnc"' : ""}>${esc(r.note)}</td></tr>`).join("") + "</tbody></table>"
+    + [...ROOMS, XROW].map(r => `<tr><td class="rm"><span class="rn">${esc(r.name)}</span>${wl(r)}</td><td class="nw">${esc(r.size)}</td><td class="nw">${esc(r.ceil)}${cl(r)}</td><td>${esc(r.open)}</td><td${r.out ? ' class="warnc"' : ""}>${esc(r.note)}</td></tr>`).join("") + "</tbody></table>"
     + `<p class="sub" style="margin:6px 0 0">Wall colors are the proposed <b>Graphite, Bronze &amp; Oak</b> palette (Sherwin-Williams); the master's Iron Ore + Peppercorn are existing and stay. Every interior door and its casing: Iron Ore, satin; the three floor-to-ceiling openings (hall→living, kitchen→laundry, master bedroom→bath) have no door, header or casing – the wall color wraps the returns. Baseboards + window trim match each room's walls; ceilings Pure White except the drenched office (Urbane Bronze) and hall bath (Pewter Green) – flat, but matte in the master suite, whose two ceilings read as one plane through the headerless opening. The floors, the kitchen's white cabinets and the hall bath's beige tile stay. The enclosed back porch is drawn as it is – it isn't in the palette yet. Screen colors are approximations – judge real samples on the wall. More: <a href="palette.html" target="_blank" rel="noopener">palette presentation</a> · <a href="house-colors.html" target="_blank" rel="noopener">3D color model with furniture</a>.</p>`;
-  const NEXT = ["the living room's length + the fireplace's size", "the three headerless openings' widths", "the back porch's stair well – how deep, and what's down there", "the porch's window + door sizes"];
+  const NEXT = ["the living room's length + the fireplace's size", "the three headerless openings' widths", "the dirt basement's north wall + depth (then redraw the keep-out)", "the porch's window + door sizes"];
   document.getElementById("rooms-next").innerHTML = `<b>Still open:</b> ${NEXT.map(esc).join(" → ")}.`;
 })();
 // ---------- member list ----------

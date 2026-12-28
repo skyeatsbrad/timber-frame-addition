@@ -126,7 +126,7 @@ ul.notes li { margin-bottom: 6px; }
       <li><b>Assumed dining.</b> The plan has no dining room, so dining is drawn as a 42″ round in the kitchen's open middle (Cityscape, under one pendant). If the office ever becomes the dining room, it keeps its Urbane Bronze drench: dark dining rooms are a classic for a reason.</li>
     </ul>
   </div>
-  <div class="muted small" style="margin-top:10px">Existing finishes, as Brad described them: walnut-colored plank floors everywhere (baths + laundry too); 12×24 matte black marble with white veining on the kitchen floor (drawn in a ⅓ offset – layout not known); a double row of 12×24 white marble down the hall's center with ≈1′ of walnut border each side; white kitchen cabinets (pulls drawn as matte black bars – an idea), with butcher-block counters planned; a bumped-out white shiplap chimney breast centered on the living room's hall wall with a wood mantel, a semi-recessed electric fireplace and a live-edge oak hearth (breast drawn 6′ × 15″, unit 42″, hearth ≈6′ × 15–20″ × 3″ at floor level – none measured); and the hall bath with the door at its north end, vanity across from the door, toilet, then tub/shower at the south end. Master bedroom: 9′ from the bed wall to the south wall and a 3′7″ closet behind the bed wall (measured), so a standard king leaves ≈2′ at the foot; the master bath slid north with it and opens to the bedroom floor-to-ceiling with no header or door (width drawn 2½′ – not measured), and the living room is drawn filling to the front wall (≈19′ – not measured). Still assumed: stainless appliances, no upper cabinets, the shared closet still in place, and the dining spot (a 42″ round in the kitchen – there's no dining room on the plan). Kids' rooms are drawn repainted (Anonymous); today they're navy/grey and off-white/polka dots. The enclosed back porch off the laundry door (13′ × 10′, one step down) is drawn as it is from Brad's photos – white lap siding on the house wall, plywood knee walls under white sash windows, a broken-tile mosaic floor, a railed stair well down to the crawl-space door – and isn't in the palette yet. Furniture is mock – sizes and spots are ideas, not measurements.</div>
+  <div class="muted small" style="margin-top:10px">Existing finishes, as Brad described them: walnut-colored plank floors everywhere (baths + laundry too); 12×24 matte black marble with white veining on the kitchen floor (drawn in a ⅓ offset – layout not known); a double row of 12×24 white marble down the hall's center with ≈1′ of walnut border each side; white kitchen cabinets (pulls drawn as matte black bars – an idea), with butcher-block counters planned; a bumped-out white shiplap chimney breast centered on the living room's hall wall with a wood mantel, a semi-recessed electric fireplace and a live-edge oak hearth (breast drawn 6′ × 15″, unit 42″, hearth ≈6′ × 15–20″ × 3″ at floor level – none measured); and the hall bath with the door at its north end, vanity across from the door, toilet, then tub/shower at the south end. Master bedroom: 9′ from the bed wall to the south wall and a 3′7″ closet behind the bed wall (measured), so a standard king leaves ≈2′ at the foot; the master bath slid north with it and opens to the bedroom floor-to-ceiling with no header or door (width drawn 2½′ – not measured), and the living room is drawn filling to the front wall (≈19′ – not measured). Still assumed: stainless appliances, no upper cabinets, the shared closet still in place, and the dining spot (a 42″ round in the kitchen – there's no dining room on the plan). Kids' rooms are drawn repainted (Anonymous); today they're navy/grey and off-white/polka dots. The enclosed back porch off the laundry door (13′ × 10′, one step down) is drawn as it is from Brad's photos – white lap siding on the house wall, plywood knee walls under white sash windows, a broken-tile mosaic floor, a railed stair well down to the dirt basement (Brad) – and isn't in the palette yet. Furniture is mock – sizes and spots are ideas, not measurements.</div>
 </aside>
 
 <script>
@@ -1901,19 +1901,23 @@ capAll();
     m.position.set((x0 + x1) / 2, (yAt(z0) + yAt(z1)) / 2, (z0 + z1) / 2); m.rotation.x = -Math.atan2(dy, z1 - z0);
     m.castShadow = m.receiveShadow = true; m.userData = { ...info }; scene.add(m); if (info.name) pickable.push(m); return m;
   };
-  // foundation around the stair well, which drops to grade at a crawl-space door in the house foundation
+  // foundation around the stair well, which goes down to the dirt basement's door in the house foundation (Brad)
   const FD = I("Back porch foundation", "floor ≈7″ below the house floor – one step down (Brad)");
   blk(XO0, XO1, GR, BPY - 0.02, ZO, BPW.z0, M.found, FD);
   blk(BPW.x1, XO1, GR, BPY - 0.02, BPW.z0, HZ0, M.found, FD);
   blk(XO0, BPW.x0, GR, BPY - 0.02, BPW.z0, HZ0, M.found, FD);
-  const WL = I("Back porch stair well", "≈4′ × 6′-3″ along the north wall, open at its east end, steps down west to the crawl-space door (photos) – depth + steps assumed");
-  const RS = (BPY - GR) / 3;
-  blk(BPW.x0, BPW.x1, GR, GR + 0.04, BPW.z0, HZ0, conc, WL);
-  blk(BPW.x0, BPW.x1, GR, BPY - RS, BPW.z0, BPW.z0 + 0.85, conc, WL);
-  blk(BPW.x0, BPW.x1, GR, BPY - 2 * RS, BPW.z0 + 0.85, BPW.z0 + 1.7, conc, WL);
-  const CW = I("Crawl-space door", "white louvered door in the house foundation at the bottom of the stair well (photos) – size assumed"), cx = (BPW.x0 + BPW.x1) / 2;
-  blk(cx - 1.2, cx + 1.2, GR + 0.2, BPY - 0.15, HZ0 - 0.05, HZ0, white, CW);
-  for (let y = GR + 0.4; y < BPY - 0.3; y += 0.18) blk(cx - 1, cx + 1, y, y + 0.06, HZ0 - 0.09, HZ0 - 0.05, slat, CW);
+  const XBF = HF - 7.6;   // the dirt basement's floor – 6½–7′ headroom under the joists (Brad); its depth below grade is assumed
+  const WL = I("Back porch stair well", "≈4′ × 6′-3″ along the north wall, open at its east end, steps down west to the dirt basement's door, ≈7′ below the porch floor (Brad) – steps assumed (10 steep risers drawn)");
+  blk(XO0, BPW.x0, XBF - 0.33, GR, BPW.z0 - 0.5, HZ0, conc, WL);
+  blk(BPW.x1, BPW.x1 + 0.5, XBF - 0.33, GR, BPW.z0 - 0.5, HZ0, conc, WL);
+  blk(BPW.x0, BPW.x1, XBF - 0.33, GR, BPW.z0 - 0.5, BPW.z0, conc, WL);
+  blk(XO0, BPW.x1 + 0.5, XBF - 0.33, GR, HZ0, HZ0 + 0.5, M.found, I("House foundation", "goes down to the dirt basement's floor behind the door (assumed)"));
+  const NR = 10, RS = (BPY - XBF) / NR, TR = 7 * IN;
+  for (let i = 1; i < NR; i++) { const y = BPY - i * RS, z0 = BPW.z0 + (i - 1) * TR; blk(BPW.x0, BPW.x1, y - RS, y, z0, z0 + TR, conc, WL); }
+  blk(BPW.x0, BPW.x1, XBF - 0.33, XBF, BPW.z0 + (NR - 1) * TR, HZ0, conc, WL);
+  const CW = I("Basement door", "white louvered door in the house's east foundation at the bottom of the stair well – into the dirt basement (photos + Brad); size assumed"), cx = (BPW.x0 + BPW.x1) / 2;
+  blk(cx - 1.2, cx + 1.2, XBF + 0.1, BPY - 0.15, HZ0 - 0.05, HZ0, white, CW);
+  for (let y = XBF + 0.3; y < BPY - 0.3; y += 0.18) blk(cx - 1, cx + 1, y, y + 0.06, HZ0 - 0.09, HZ0 - 0.05, slat, CW);
   const RL = I("Stair-well railing", "white picket rail with a Z-brace along the well's south side, open at its east end (photos)");
   const RX = BPW.x1 + 0.12, RY1 = BPY + 3, bz0 = BPW.z0 + 0.25, bz1 = HZ0 - 0.25;
   for (const z of [BPW.z0 + 0.1, HZ0 - 0.1]) blk(RX - 0.12, RX + 0.12, BPY, RY1 + 0.1, z - 0.12, z + 0.12, white, RL);
