@@ -93,7 +93,11 @@ ul.notes li { margin-bottom: 6px; }
 table.t { width: 100%; border-collapse: collapse; font-size: 12px; }
 table.t td { padding: 4px 4px; border-top: 1px solid var(--cp-border); vertical-align: top; }
 table.t td:last-child { text-align: right; white-space: nowrap; color: var(--cp-text-muted); }
-#schemeNote { margin-top: 8px; font-size: 12px; color: var(--cp-text-muted); }
+#schemeNote, #extrasNote { margin-top: 8px; font-size: 12px; color: var(--cp-text-muted); }
+#layoutNote { margin-top: 8px; font-size: 12.5px; }
+#layoutNote b { color: var(--cp-accent); }
+#extras label.tg { margin: 0 14px 6px 0; }
+#extras label.tg.off { color: var(--cp-text-soft); text-decoration: line-through; cursor: not-allowed; }
 #info { position: absolute; left: 12px; bottom: 12px; max-width: 440px; background: var(--cp-panel-strong); border: 1px solid var(--cp-border); border-radius: 0.625rem; padding: 8px 10px; font-size: 13px; pointer-events: none; display: none; box-shadow: var(--cp-shadow); }
 #hint { position: absolute; right: 12px; bottom: 12px; font-size: 12px; color: var(--cp-text-muted); background: var(--cp-panel); border-radius: 0.625rem; padding: 4px 8px; }
 #badge { position: absolute; left: 12px; top: 12px; font-size: 12px; background: var(--cp-panel-strong); border: 1px solid var(--cp-border); border-radius: 0.625rem; padding: 4px 10px; }
@@ -122,15 +126,20 @@ table.t td:last-child { text-align: right; white-space: nowrap; color: var(--cp-
 <div id="viewport"><div id="labels"></div><div id="badge"></div><div id="info"></div><div id="hint">drag to orbit · right-drag to pan · scroll to zoom · hover for materials</div></div>
 <aside id="side">
   <h1>Back porch – cozy study + lounge</h1>
-  <div class="muted small">A concept mockup of the enclosed back porch (13′ N–S × 10′ W–E inside, one step down from the laundry). It's separate from the house models. <b>The broken-tile mosaic floor is untouched</b>: same pattern, same size, no rug over it. The walls, windows and ceiling are rebuilt around it: windows across the whole east wall, and an insulated glass door in place of the storm door. Furniture sizes are real; window sizes and finishes are proposals.</div>
+  <div class="muted small">A concept mockup of the enclosed back porch (13′ N–S × 10′ W–E inside, one step down from the laundry). It's separate from the house models. <b>The broken-tile mosaic floor is untouched</b>: same pattern, same size, no rug over it. The walls, windows and ceiling are rebuilt around it: two big windows across the east wall, and an insulated glass door in place of the storm door. The <b>Layout</b> buttons swap whole-room arrangements, and the <b>Extras</b> add pieces on top. Furniture sizes are real; window sizes and finishes are proposals.</div>
   <h2>Controls</h2>
   <div class="row">
     <span>Mode</span><div class="btns" id="modes"></div>
     <span>Walls</span><div class="btns" id="schemes"></div>
     <span>Light</span><div class="btns" id="lights"></div>
-    <span>East wall</span><div class="btns" id="east"></div>
   </div>
   <div id="schemeNote"></div>
+  <h2>Layout</h2>
+  <div class="btns" id="layouts"></div>
+  <div id="layoutNote"></div>
+  <h2>Extras</h2>
+  <div id="extras"></div>
+  <div id="extrasNote"></div>
   <div style="margin-top:10px"><label class="tg"><input type="checkbox" id="tgLabels" checked> Callouts</label> &nbsp; <label class="tg"><input type="checkbox" id="tgCut" checked> Cut the walls at 4′ from above</label></div>
   <h2>Views</h2>
   <div class="btns" id="views"></div>
@@ -138,13 +147,14 @@ table.t td:last-child { text-align: right; white-space: nowrap; color: var(--cp-
   <div class="card" style="padding:8px"><svg id="plan" viewBox="0 0 360 480" aria-label="Porch floor plan"></svg>
     <div class="muted small" style="margin-top:4px">North is up, the house wall is on the left. The shaded zones stay clear: the stair landing, the door swings and the path between them.</div></div>
   <h2>The big moves</h2>
+  <div class="muted small" style="margin-bottom:6px">As drawn in the Daybed nook layout; the other layouts keep the shell, screen, windows, door and finishes.</div>
   <div class="card"><ul class="notes">
     <li><b>Floor-to-ceiling oak slat screen instead of the picket railing.</b> It's the room's architecture: it guards the stair well (gaps under 4″), lets light from the north windows through, and gives the desk a backdrop. The stair entry at the east end stays open, with a 4′ × 3¾′ landing kept clear.</li>
     <li><b>Desk built off the screen.</b> A 66″ × 24″ white-oak slab, carried by the house wall and one black steel leg. You sit facing north, so the east windows light the desk from the side: no glare on the screen and no backlit video calls. That's the one desk spot in the room that does both.</li>
-    <li><b>Window-seat daybed nook along the east wall.</b> A twin mattress (39″ × 75″) on an oak base with two big drawers, under an oak valance with a hidden LED strip. The north end is open, with no partition, and a bolster stands in for an arm. Reading lights are built into the valance, so nothing blocks the glass. The window band runs behind it and gets the morning sun. It's the cozy spot, and it doubles as a guest bed.</li>
+    <li><b>Window-seat daybed nook along the east wall.</b> A twin mattress (39″ × 75″) on an oak base with two big drawers, under an oak valance with a hidden LED strip. The north end is open, with no partition, and a bolster stands in for an arm. Reading lights are built into the valance, so nothing blocks the glass. The two big east windows run behind it and get the morning sun. It's the cozy spot, and it doubles as a guest bed.</li>
     <li><b>One swivel chair does both jobs.</b> Cognac leather on a black swivel base. In Work mode it's at the desk; in Relax mode it turns to face the nook and the windows.</li>
     <li><b>Drenched walls.</b> Walls, trim and the old lap siding on the house wall are all one color (siding painted, not removed), so the small room's corners disappear. The busy mosaic stays the only pattern. A white-oak tongue-and-groove ceiling follows the slope, so the low end reads as intentional, like a cabin.</li>
-    <li><b>A band of black windows across the east wall.</b> Four matching matte-black units (about 34″ × 52″) run the full 13′ in place of the rotted wall of windows, with framing between each pair carried up to the existing beam. The north and south windows share the same 27″ sill and 6′-7″ head, so one line wraps the room. The frames match the house's matte-black hardware. The East wall toggle shows the other version: two big 64″ × 61″ windows.</li>
+    <li><b>Two big black windows across the east wall.</b> Two matte-black 64″ × 61″ units, paired on the wall's center, replace the rotted wall of windows, with framing between them carried up to the existing beam. Their tops line up with the north and south windows (6′-7″), so one head line wraps the room. Their sills drop to about 18″, so you see the yard from the daybed. The frames match the house's matte-black hardware.</li>
     <li><b>A real door instead of the storm door.</b> An insulated, full-glass exterior door in the same opening, Iron Ore inside like every door in the house, with a matte-black lever and deadbolt. It swings out, like the storm door did, so the corner by the laundry door stays clear.</li>
     <li><b>Four-season.</b> Insulated 2×6 walls, a small ductless mini-split on the house wall, and a solid insulated door at the bottom of the stair well in place of the louvered one, so basement air stops coming up.</li>
   </ul></div>
@@ -158,11 +168,8 @@ table.t td:last-child { text-align: right; white-space: nowrap; color: var(--cp-
     <li><b>Wall color.</b> <b>Pewter Green is my pick.</b> Green sits opposite the floor's terracotta on the color wheel, so each makes the other richer. It reads as a library, not a basement, and it's already the laundry's color, so the porch continues the service wing through the laundry door. <b>Urbane Bronze</b> is the coziest, but with the oak ceiling, oak built-ins and terracotta floor it's a lot of warm brown. <b>Iron Ore</b> is the most dramatic and lets the floor carry all the color.</li>
     <li><b>The new door.</b> It's the same size opening, so nothing structural changes. An out-swing exterior door needs non-removable hinge pins. Blinds between the glass are worth the extra cost: privacy for video calls without curtains.</li>
     <li><b>The east-wall framing.</b> That wall is already post-and-beam: a 7′ 4x4 post at each corner and a 4x4 (maybe 4x6) beam across the top. The windows are infill, so no new headers are needed. Frame up to the beam between the windows and tight against each one, so the longest unsupported span is a single window's width. That beam is far too small to span the full 13′ on its own (rough check: a 4x4 is about 5× over and a 4x6 about 2× over), so the old window framing is probably helping hold the roof up now. Before tearing out the old windows, shore the roof with a temporary stud wall just inside, and check the beam for sag and the post bottoms for rot. The new framing between the windows needs solid bearing on the sill or foundation below.</li>
-    <li><b>East wall: 4 windows or 2 big ones</b> (the East wall toggle).
-      <ul>
-        <li><b>4 × 34″ units:</b> a continuous band. The sills match the rest of the room at 27″. With framing on both sides of each window, the beam spans only about 3′, which is easy even for a 4x4.</li>
-        <li><b>2 × 64″ × 61″:</b> bigger, calmer glass with fewer frames, so more view. They're paired on the wall's center with about 12″ of wall at each end, and the post between them lands right where the daybed starts. With the tops in line with the other windows (6′-7″), the sills drop to about 18″. The mattress (20″) hides the bottom inch or two, and the back cushions cover the lower part of the glass. The sills won't line up with the north and south windows (27″). With framing on both sides of each window, the beam's longest span is one 64″ opening (about 5⅓′). Rough check: that works even if it's a 4x4 (about 80% of its limit, with about 3/16″ of sag), and a 4x6 has lots of margin. Leave the normal shim gap above each window so the beam can't press on the frame.</li>
-      </ul></li>
+    <li><b>East wall: two 64″ × 61″ windows (chosen).</b> About 12″ of wall is left at each end, and the post between them lands where the daybed starts. The sills sit at about 18″, so they won't line up with the north and south windows (27″). The mattress (20″) hides the bottom inch or two. With framing on both sides of each window, the beam's longest span is one 64″ opening (about 5⅓′). Rough check: that works even if it's a 4x4 (about 80% of its limit, with about 3/16″ of sag), and a 4x6 has lots of margin. Leave the normal shim gap above each window so the beam can't press on the frame.</li>
+    <li><b>Stairs: the screen stays.</b> A lift-up floor hatch over the stairs would work, but the oak screen keeps the stairs open, and the basement only gets a few visits a year. The basement has only electric equipment (water heater, well, plumbing), with nothing that burns fuel, so the solid insulated basement door is fine.</li>
     <li><b>Reading light.</b> With the partition gone, the reading lights are built into the valance. If you'd rather have a lamp with a shade, a plug-in swing-arm floor lamp at the open end of the daybed works too.</li>
     <li><b>The chest freezer moves out</b>: to the laundry, garage or shop. The dirt basement's steep steps rule it out down there.</li>
     <li><b>Heat + cool.</b> A 9k BTU mini-split (drawn) covers about 130 sq ft easily. A ceiling cassette in the oak would hide it but costs more. An electric baseboard is the cheap option, but it gives no cooling.</li>
@@ -1316,7 +1323,7 @@ const WINE = {
   pair: [[E2X - EP / 2 - E2W, E2X - EP / 2, WHD - E2H, WHD], [E2X + EP / 2, E2X + EP / 2 + E2W, WHD - E2H, WHD]],
 };
 const WIN = {   // new windows: [u0, u1, sill, head]
-  E: WINE.band,
+  E: WINE.pair,
   N: [[BPR.z0 + 0.5, BPR.z0 + 3.2, SILL, WHD], [BPR.z0 + 3.6, BPR.z0 + 6.4, SILL, WHD], [BPR.z0 + 6.8, BPR.z0 + 9.5, SILL, WHD]],
   S: [[BPR.z0 + 0.45, NK.z1 - 0.35, SILL, WHD], [NK.z1 + 0.35, BPD[0] - 0.45, SILL, WHD]],
 };
@@ -1412,7 +1419,7 @@ const SCHEMES = {
   iron: { hex: "#434341", name: "Iron Ore", code: "SW 7069", lrv: "5.6", tag: "most dramatic",
     note: "Iron Ore, drenched: near-black, the same as every door in the house. The floor and the oak carry all the color. Best at night; the darkest by day." },
 };
-let mode = "Work", light = "Day", S = SCHEMES.green, schemeKey = "green", eastKey = Q.get("east") === "pair" ? "pair" : "band";
+let mode = "Work", light = "Day", S = SCHEMES.green, schemeKey = "green", eastKey = "pair";
 const mat = (hex, extra = {}) => new T.MeshStandardMaterial({ color: lin(hex), roughness: 0.85, metalness: 0, ...extra });
 const tmat = (map, extra = {}) => new T.MeshStandardMaterial({ color: 0xffffff, map, roughness: 0.8, ...extra });
 const M = {
@@ -1569,10 +1576,10 @@ const frame = (axis, c, a, b, s, h, mull) => {
   if (axis === "x") skin.push(blk(a, b, s - 0.06, s, c + 0.08, c + 0.42, M.trim, wallInfo()));
   else { const d = c < (BPR.x0 + BPR.x1) / 2 ? 1 : -1, p0 = c + d * 0.08, p1 = c + d * 0.42; skin.push(blk(Math.min(p0, p1), Math.max(p0, p1), s - 0.06, s, a, b, M.trim, wallInfo())); }
 };
-// the east wall in two versions (the East wall toggle): 4 × 34″ in a band, or 2 × 64″ × 61″
+// the east wall: 2 × 64″ × 61″ (the chosen version)
 const WINF2 = I("Window – new, 64″ × 61″", "matte black, low-E – two units paired on the wall's center, tops in line with the other windows (sill ≈18″)");
 const EVER = {};
-for (const [k, ops] of Object.entries(WINE)) {
+for (const [k, ops] of [["pair", WINE.pair]]) {
   const n0 = scene.children.length;
   wallOps("x", ZO + BPT / 2, XO0, XO1, BPY - 0.04, YE, ops.map(o => wo(o, k === "pair" ? WINF2 : WINF)), M.ext, EXTW, BPT);
   sk("x", BPR.z0 + 0.015, BPR.x0, BPR.x1, ops, CY(BPR.z0));
@@ -1613,9 +1620,11 @@ for (let z = BPW.z0 + 0.06; z <= HZ0 - 0.05; z += 4 * IN) blk(SX - 0.0625, SX + 
 blk(SX - 0.12, SX + 0.12, BPY, CY(BPW.z0) - 0.06, BPW.z0 - 0.12, BPW.z0 + 0.12, M.oak, SLI, 4);   // end post at the stair entry
 
 // ---------- desk off the screen ----------
+const grab = n0 => { const g = new T.Group(); for (const o of scene.children.slice(n0)) g.add(o); scene.add(g); return g; };
+const nDesk = scene.children.length;
 const DKI = I("Desk – white-oak slab", "66″ × 24″ × 1¾″, 30″ high – on a cleat at the house wall + one matte black steel plate leg; a cable tray underneath");
 blk(DK.x0, DK.x1, DK.y - 0.15, DK.y, DK.z0, DK.z1, M.oak, DKI, 4);
-blk(DK.x0 + 0.15, DK.x1 - 0.15, BPY, DK.y - 0.15, DK.z0, DK.z0 + 0.08, M.black, DKI);
+const dkLeg = blk(DK.x0 + 0.15, DK.x1 - 0.15, BPY, DK.y - 0.15, DK.z0, DK.z0 + 0.08, M.black, DKI);
 blk(DK.x0 + 0.1, DK.x0 + 0.9, DK.y - 0.45, DK.y - 0.15, DK.z0 + 1.5, DK.z1 - 0.4, M.black, I("Cable tray", "under the desk – power + chargers stay out of sight"));
 const dl = new T.Group(); scene.add(dl);   // desk lamp: matte black, articulated, 3000K
 const DLI = I("Desk lamp", "matte black articulated task lamp, 3000–3500K – on in Work");
@@ -1641,8 +1650,11 @@ relaxOnly.push(cyl(DK.x1 - 0.65, -1.4, DK.y, DK.y + 0.3, 0.13, M.linen, R));
 const PL = I("Plants", "pothos + a snake plant – the porch's light suits them, and green against the oak warms the room");
 cyl(DK.x0 + 0.5, -0.6, DK.y, DK.y + 0.4, 0.25, M.pot, PL);
 for (let k = 0; k < 7; k++) { const s = new T.Mesh(new T.SphereGeometry(0.22, 10, 8), k % 2 ? M.plant : M.plant2); s.position.set(DK.x0 + 0.4 + (k % 3) * 0.12, DK.y + 0.45 - k * 0.12, -0.55 - (k % 2) * 0.18); s.castShadow = true; scene.add(s); }
+const gDeskTop = grab(nDesk); scene.add(dkLeg); dkLeg.userData.h0 = DK.y - 0.15 - BPY;
+const RIG = { screen: { top: gDeskTop, legs: [dkLeg] } };
 
 // ---------- the daybed nook ----------
+const nNook = scene.children.length;
 const NKI = I("Daybed nook – white oak", "twin (39″ × 75″) mattress on a 14″ oak base with two 30″ drawers – under an oak valance with a hidden 2700K LED strip; open at the north end, with a bolster");
 blk(NK.x0, NK.x1, BPY, NKY, NK.z0, NK.z1, M.oak, NKI, 4);
 for (const [a, b] of [[NK.x0 + 0.4, NK.x0 + 3.1], [NK.x0 + 3.3, NK.x1 - 0.4]]) {
@@ -1676,10 +1688,13 @@ const STI = I("Side table", "18″ round, ebonized oak or blackened steel – a 
 cyl(NK.x1 - 0.75, NK.z1 + 0.65, BPY, BPY + 1.75, 0.75, M.black, STI, 28);
 const cnd2 = cyl(NK.x1 - 0.85, NK.z1 + 0.55, BPY + 1.75, BPY + 2.0, 0.1, M.candle, STI); relaxOnly.push(cnd2);
 blk(NK.x1 - 0.9, NK.x1 - 0.35, BPY + 1.75, BPY + 1.85, NK.z1 + 0.6, NK.z1 + 1.0, M.book1, STI);
+const gNook = grab(nNook);
 // a snake plant in the corner by the landing
+const nSnake = scene.children.length;
 const SPX = NK.x0 - 0.6, SPZ = BPR.z0 + 0.5;
 cyl(SPX, SPZ, BPY, BPY + 1.1, 0.38, M.pot, PL, 20);
 for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2, b = new T.Mesh(new T.ConeGeometry(0.09, 2.2 + (k % 3) * 0.4, 6), M.plant2); b.position.set(SPX + Math.cos(a) * 0.15, BPY + 2.2 + (k % 3) * 0.2, SPZ + Math.sin(a) * 0.15); b.rotation.set(Math.sin(a) * 0.15, 0, Math.cos(a) * 0.15); b.castShadow = true; scene.add(b); }
+const gSnake = grab(nSnake);
 
 // ---------- mini-split on the house wall ----------
 blk(18.5, 21.0, 6.35, 7.15, HZ0 - 0.72, HZ0 - 0.03, M.split, I("Ductless mini-split – new", "9k BTU heat pump head; heats + cools ≈130 sq ft. A ceiling cassette in the oak would hide it (costs more)"));
@@ -1706,6 +1721,225 @@ const CHI = I("Swivel barrel chair", "cognac leather, ≈30″ round, on a black
 chair.scale.setScalar(1.0);
 const CHAIR = { Work: [DK.x1 + 1.25, -2.75, 0], Relax: [22.4, -4.6, -Math.PI / 2 + 0.2] };
 
+// ---------- layouts (whole-room arrangements) + extras ----------
+const box = (g, x0, x1, y0, y1, z0, z1, m, info = {}, tile = 0) => blk(x0, x1, y0, y1, z0, z1, m, info, tile, g);
+const rod = (g, x, z, y0, y1, r, m, info = {}) => cyl(x, z, y0, y1, r, m, info, 10, g);
+const tilt = (m, rx = 0, rz = 0) => { m.rotation.x = rx; m.rotation.z = rz; return m; };
+const ball = (g, x, y, z, r, m, info) => { const s = new T.Mesh(new T.SphereGeometry(r, 14, 10), m); s.position.set(x, y, z); s.castShadow = true; s.userData = info || {}; g.add(s); if (info) pickable.push(s); return s; };
+const RATTAN = mat("#2b2824", { roughness: 0.9, side: T.DoubleSide }), DOME = mat("#1c1c1e", { roughness: 0.5, metalness: 0.35, side: T.DoubleSide });
+const lampHeads = [lampHead];
+const LAY = {};
+const mkLay = (k, build) => { const g = new T.Group(); scene.add(g); LAY[k] = g; build(g); };
+const deskRig = (g, x0, x1, z0, z1, y, info) => {   // a desk whose top can rise (sit-stand): the top + its gear in rig.top, legs scale
+  const top = new T.Group(); g.add(top);
+  box(top, x0, x1, y - 0.15, y, z0, z1, M.oak, info, 4);
+  const legs = [];
+  for (const x of [x0 + 0.25, x1 - 0.35]) { const L = box(g, x, x + 0.1, BPY, y - 0.15, z0 + 0.15, z1 - 0.15, M.black, info); L.userData.h0 = y - 0.15 - BPY; legs.push(L); }
+  return { top, legs };
+};
+const books = (g, x0, x1, y, z0, z1, info, gap = 9) => {
+  const ms = [M.book1, M.book2, M.book3, M.book4]; let x = x0 + 0.05, k = 0;
+  while (x < x1 - 0.2) { const w = 0.08 + ((k * 7) % 5) * 0.025, h = 0.55 + ((k * 3) % 4) * 0.07; box(g, x, x + w, y, y + h, z0, z1, ms[k % 4], info); x += w + 0.01; k++; if (k % gap === gap - 1) x += 0.3; }
+};
+
+// 1 · Daybed nook = the base model above (desk off the screen + the nook)
+// 2 · Window desk: a 54″ desk under the east windows, the daybed moves to the south wall
+mkLay("desk2", g => {
+  const WDI = I("Window desk – white oak", "54″ × 23″, 30″ high, facing the east windows – the bottom ≈12″ of glass sits behind it (18″ sills)");
+  const y = BPY + 2.5, z0 = BPR.z0 + 0.2, z1 = BPR.z0 + 2.1;
+  RIG.window = deskRig(g, 16.2, 20.7, z0, z1, y, WDI);
+  const t = RIG.window.top, LI = I("Desk lamp", "matte black articulated task lamp, 3000–3500K");
+  cyl(16.55, -9.3, y, y + 0.05, 0.26, M.black, LI, 20, t); box(t, 16.52, 16.58, y, y + 1.5, -9.33, -9.27, M.black, LI); box(t, 16.52, 17.5, y + 1.44, y + 1.5, -9.33, -9.27, M.black, LI);
+  lampHeads.push(cyl(17.5, -9.3, y + 1.1, y + 1.4, 0.2, M.black, LI, 20, t));
+  const W2 = I("Work setup", "a laptop on a stand – no monitor, so nothing blocks the view");
+  const wk = new T.Group(); t.add(wk); workOnly.push(wk);
+  box(wk, 18.0, 19.1, y, y + 0.35, -9.4, -8.8, M.black, W2); box(wk, 18.0, 19.1, y + 0.35, y + 0.39, -9.45, -8.75, M.frame, W2);
+  box(wk, 18.0, 19.1, y + 0.39, y + 1.1, -9.5, -9.45, M.screen, W2); box(wk, 18.1, 19.0, y, y + 0.04, -8.45, -8.05, M.black, W2);
+  const rx = new T.Group(); t.add(rx); relaxOnly.push(rx);
+  { let yy = y; for (const [h, m] of [[0.2, M.book1], [0.16, M.book3], [0.18, M.book2]]) { box(rx, 18.3, 19.2, yy, yy + h, -9.3, -8.7, m, R); yy += h; } }
+  cyl(20.2, -8.9, y, y + 0.4, 0.22, M.pot, PL, 18, t); for (let k = 0; k < 6; k++) ball(t, 20.15 + (k % 3) * 0.1, y + 0.45 - k * 0.1, -8.75 - (k % 2) * 0.15, 0.2, k % 2 ? M.plant : M.plant2);
+  // the daybed, freestanding on the south wall
+  const DBI = I("Daybed – on the south wall", "the same twin (39″ × 75″) on an oak base with drawers, bouclé cover – no valance here; the south windows' 27″ sills clear the back cushions");
+  const D = { x0: BPR.x1 - 0.02 - 3.3, x1: BPR.x1 - 0.02, z0: BPR.z0 + 0.02, z1: BPR.z0 + 6.32 };
+  box(g, D.x0, D.x1, BPY, NKY, D.z0, D.z1, M.oak, DBI, 4);
+  for (const z of [-8.3, -5.6]) box(g, D.x0 - 0.05, D.x0, NKY - 0.38, NKY - 0.32, z - 0.3, z + 0.3, M.black, DBI);
+  box(g, D.x0 + 0.04, D.x1 - 0.04, NKY, NKT, D.z0 + 0.06, D.z1 - 0.06, M.boucle, DBI, 2);
+  for (let k = 0; k < 3; k++) { const a = D.z0 + 0.2 + k * 2.03; tilt(box(g, D.x1 - 0.65, D.x1 - 0.2, NKT, NKT + 1.25, a, a + 1.95, k === 1 ? M.linen : M.oat, DBI), 0, -0.12); }
+  for (const [z, m] of [[-8.6, M.leather], [-7.6, M.olive], [-5.4, M.slateBlue]]) tilt(box(g, D.x1 - 1.0, D.x1 - 0.7, NKT + 0.05, NKT + 0.85, z - 0.4, z + 0.4, m, DBI), 0, -0.25);
+  const bo = new T.Mesh(new T.CylinderGeometry(0.34, 0.34, 2.5, 24), M.oat); bo.rotation.z = Math.PI / 2; bo.position.set(D.x0 + 1.75, NKT + 0.34, D.z1 - 0.45); bo.castShadow = true; bo.userData = DBI; g.add(bo); pickable.push(bo);
+  box(g, D.x0 + 0.3, D.x1 - 0.7, NKT, NKT + 0.08, D.z0 + 0.4, D.z0 + 2.6, M.wool, TH, 2); box(g, D.x0 - 0.02, D.x0 + 0.06, NKT - 0.9, NKT + 0.08, D.z0 + 0.4, D.z0 + 2.6, M.wool, TH, 2);
+});
+// 3 · Lounge chairs: two low chairs + a long ottoman facing the east windows (no daybed)
+mkLay("lounge", g => {
+  const LCI = I("Lounge chairs – oak + bouclé", "two low 26″-wide chairs with deep seats, facing the east windows");
+  for (const x of [20.75, 23.75]) {
+    const c = new T.Group(); c.position.set(x, BPY, -7.15); c.rotation.y = -Math.PI / 2; c.scale.z = 0.93; g.add(c);
+    for (const a of [-1.2, 1.05]) for (const b of [-1.1, 0.95]) box(c, a, a + 0.15, 0, 0.5, b, b + 0.15, M.oak, LCI);
+    box(c, -1.25, 1.25, 0.5, 0.72, -1.15, 1.15, M.oak, LCI, 4);
+    box(c, -1.25, 0.95, 0.72, 1.3, -0.98, 0.98, M.boucle, LCI, 2);
+    tilt(box(c, 0.78, 1.2, 0.85, 2.75, -0.98, 0.98, M.boucle, LCI, 2), 0, -0.2);
+    for (const [p0, p1] of [[-1.15, -0.98], [0.98, 1.15]]) box(c, -1.25, 1.25, 0.72, 1.75, p0, p1, M.oak, LCI, 4);
+    tilt(box(c, 0.35, 0.65, 1.3, 2.05, -0.45, 0.45, x < 22 ? M.olive : M.leather, LCI), 0, -0.25);
+  }
+  const OTI = I("Ottoman", "48″ × 13″ cognac leather bench ottoman on black legs – feet up toward the glass, or a third seat");
+  box(g, 19.8, 23.7, BPY, BPY + 0.18, -9.75, -8.85, M.black, OTI); box(g, 19.75, 23.75, BPY + 0.18, BPY + 1.35, -9.85, -8.75, M.leather, OTI);
+  box(g, 21.05, 22.45, BPY + 1.35, BPY + 1.41, -9.6, -9.0, M.oak, OTI); cyl(21.45, -9.3, BPY + 1.41, BPY + 1.75, 0.13, M.linen, OTI, 16, g);
+  const DTI = I("Drink table", "18″ high, 8″ blackened steel – between the chairs");
+  cyl(22.25, -6.85, BPY, BPY + 1.8, 0.33, M.black, DTI, 24, g);
+  relaxOnly.push(cyl(22.25, -6.85, BPY + 1.8, BPY + 2.05, 0.1, M.candle, DTI, 16, g));
+  box(g, 21.55, 21.85, BPY + 1.75, BPY + 1.85, -7.45, -6.9, M.wool, TH);
+});
+// 4 · Fold-away office: a drop-front oak secretary on the house wall (the screen desk goes)
+mkLay("cloffice", g => {
+  const CFI = I("Fold-away office – white-oak secretary", "34″ wide × 14″ deep × 6′ tall on the house wall: drawers below, a drop-front desk (34″ × 35″ open, 30″ high) with the monitor, chargers + paper inside – it closes flat after work");
+  const a = 17.0, b = 19.8, zb = -1.2, zf = -0.03;
+  box(g, a, b, BPY, BPY + 2.4, zb, zf, M.oak, CFI, 4);
+  for (const y of [BPY + 0.8, BPY + 1.6]) box(g, a + 0.05, b - 0.05, y - 0.02, y, zb - 0.01, zb, M.black, CFI);
+  for (const y of [BPY + 0.45, BPY + 1.25, BPY + 2.05]) box(g, (a + b) / 2 - 0.35, (a + b) / 2 + 0.35, y, y + 0.05, zb - 0.06, zb, M.black, CFI);
+  for (const x of [a, b - 0.08]) box(g, x, x + 0.08, BPY + 2.4, BPY + 6.0, zb, zf, M.oak, CFI, 4);
+  box(g, a, b, BPY + 5.92, BPY + 6.0, zb, zf, M.oak, CFI, 4);
+  box(g, a + 0.08, b - 0.08, BPY + 2.4, BPY + 5.92, -0.12, zf, M.oak, CFI, 4);
+  box(g, a + 0.08, b - 0.08, BPY + 4.55, BPY + 4.62, zb + 0.05, -0.12, M.oak, CFI, 4);
+  box(g, a + 0.05, b - 0.05, BPY + 4.2, BPY + 4.55, zb - 0.06, zb, M.oak, CFI, 4);
+  books(g, a + 0.1, b - 0.7, BPY + 4.62, -0.95, -0.2, CFI, 99);
+  cyl(b - 0.4, -0.6, BPY + 4.62, BPY + 4.95, 0.2, M.pot, PL, 16, g); for (let k = 0; k < 5; k++) ball(g, b - 0.45 + (k % 2) * 0.1, BPY + 5.0 - k * 0.12, -0.7 - (k % 2) * 0.15, 0.17, k % 2 ? M.plant : M.plant2);
+  const open = new T.Group(); g.add(open); workOnly.push(open);
+  box(open, a + 0.05, b - 0.05, BPY + 2.38, BPY + 2.5, -2.95, zb, M.oak, CFI, 4);
+  for (const x of [a + 0.15, b - 0.25]) box(open, x, x + 0.1, BPY + 2.3, BPY + 2.38, -2.3, zb, M.black, CFI);
+  box(open, a + 0.45, b - 0.45, BPY + 2.8, BPY + 4.1, -0.2, -0.14, M.screen, CFI);
+  box(open, 17.85, 18.95, BPY + 2.5, BPY + 2.54, -2.2, -1.75, M.black, CFI);
+  box(open, a + 0.1, b - 0.1, BPY + 4.14, BPY + 4.2, -1.0, -0.9, M.led, CFI);
+  const shut = new T.Group(); g.add(shut); relaxOnly.push(shut);
+  box(shut, a + 0.05, b - 0.05, BPY + 2.45, BPY + 4.2, zb - 0.06, zb, M.oak, CFI, 4);
+  box(shut, (a + b) / 2 - 0.3, (a + b) / 2 + 0.3, BPY + 4.0, BPY + 4.05, zb - 0.11, zb - 0.06, M.black, CFI);
+});
+// 5 · Window bench: an L-shaped bench + a round pedestal table
+mkLay("bench", g => {
+  const BI = I("L-shaped window bench – white oak", "18″ deep, 18″ seat height, drawers under – under the east windows and along the south wall; oatmeal cushions");
+  const e = { x0: 18.6, x1: BPR.x1 - 0.02, z0: BPR.z0 + 0.02, z1: BPR.z0 + 1.55 }, sw = { x0: BPR.x1 - 1.55, x1: BPR.x1 - 0.02, z0: BPR.z0 + 1.55, z1: -5.3 };
+  for (const r of [e, sw]) { box(g, r.x0, r.x1, BPY, BPY + 1.25, r.z0, r.z1, M.oak, BI, 4); box(g, r.x0 + 0.03, r.x1 - 0.03, BPY + 1.25, BPY + 1.5, r.z0 + 0.03, r.z1 - 0.03, M.boucle, BI, 2); }
+  for (let k = 0; k < 3; k++) { const a = e.x0 + 0.15 + k * 1.9; tilt(box(g, a, a + 1.8, BPY + 1.5, BPY + 2.6, e.z0 + 0.05, e.z0 + 0.5, k === 1 ? M.linen : M.oat, BI), -0.12); }
+  for (let k = 0; k < 2; k++) { const a = sw.z0 + 0.1 + k * 1.55; tilt(box(g, sw.x1 - 0.65, sw.x1 - 0.2, BPY + 1.5, BPY + 2.6, a, a + 1.45, M.oat, BI), 0, -0.12); }
+  tilt(box(g, 19.3, 20.0, BPY + 1.55, BPY + 2.3, -9.35, -9.05, M.olive, BI), -0.25); tilt(box(g, 23.0, 23.7, BPY + 1.55, BPY + 2.3, -9.35, -9.05, M.leather, BI), -0.25);
+  tilt(box(g, 24.25, 24.55, BPY + 1.55, BPY + 2.3, -7.2, -6.5, M.slateBlue, BI), 0, -0.25);
+  for (const x of [20.0, 22.6]) box(g, x - 0.3, x + 0.3, BPY + 0.75, BPY + 0.8, e.z1, e.z1 + 0.05, M.black, BI);
+  box(g, sw.x0 - 0.05, sw.x0, BPY + 0.75, BPY + 0.8, -7.1, -6.5, M.black, BI);
+  const TBI = I("Round pedestal table", "36″ white-oak top on a black pedestal – meals, games, a second work spot"), tx = 21.6, tz = -6.9;
+  cyl(tx, tz, BPY, BPY + 0.06, 0.9, M.black, TBI, 28, g); cyl(tx, tz, BPY + 0.06, BPY + 2.35, 0.15, M.black, TBI, 16, g); cyl(tx, tz, BPY + 2.35, BPY + 2.5, 1.5, M.oak, TBI, 40, g);
+  cyl(tx - 0.45, tz + 0.35, BPY + 2.5, BPY + 2.85, 0.17, M.pot, PL, 16, g); for (let k = 0; k < 5; k++) ball(g, tx - 0.45 + (k % 2) * 0.1, BPY + 2.95 + (k % 3) * 0.1, tz + 0.35 - (k % 2) * 0.12, 0.17, k % 2 ? M.plant : M.plant2);
+  relaxOnly.push(cyl(tx + 0.35, tz - 0.25, BPY + 2.5, BPY + 2.8, 0.1, M.candle, TBI, 16, g));
+  const PDI = I("Pendant over the table", "matte black dome, 2700K, dimmable – hangs ≈29″ over the top");
+  ceilings.push(rod(g, tx, tz, BPY + 5.3, CY(tz) - 0.06, 0.02, M.black, PDI));
+  const dm = new T.Mesh(new T.ConeGeometry(0.75, 0.5, 28, 1, true), DOME); dm.position.set(tx, BPY + 5.1, tz); dm.userData = PDI; g.add(dm); pickable.push(dm); ceilings.push(dm);
+  ceilings.push(ball(g, tx, BPY + 4.95, tz, 0.13, M.shade, PDI));
+});
+// 7 · Swing daybed: a hanging daybed on 4 ropes
+mkLay("swing", g => {
+  const SWI = I("Hanging daybed – white oak", "≈34″ × 80″ frame for a 30″ × 75″ cot mattress, on 4 ropes to eye bolts in the ceiling framing – a 4-point hang barely swings; keep ≈6″ off the walls");
+  const s = { x0: 17.75, x1: 24.42, z0: -9.45, z1: -6.6 }, y0 = BPY + 1.0;
+  box(g, s.x0, s.x1, y0, y0 + 0.3, s.z0, s.z1, M.oak, SWI, 4);
+  box(g, s.x0 + 0.12, s.x1 - 0.12, y0 + 0.3, y0 + 0.75, s.z0 + 0.12, s.z1 - 0.06, M.boucle, SWI, 2);
+  box(g, s.x0, s.x1, y0 + 0.3, y0 + 1.7, s.z0, s.z0 + 0.12, M.oak, SWI, 4);
+  for (const x of [s.x0, s.x1 - 0.12]) box(g, x, x + 0.12, y0 + 0.3, y0 + 1.25, s.z0, s.z1, M.oak, SWI, 4);
+  for (let k = 0; k < 3; k++) { const a = s.x0 + 0.3 + k * 2.0; tilt(box(g, a, a + 1.9, y0 + 0.75, y0 + 1.9, s.z0 + 0.14, s.z0 + 0.6, k === 1 ? M.linen : M.oat, SWI), -0.12); }
+  for (const [x, m] of [[s.x0 + 1.1, M.leather], [s.x0 + 2.0, M.olive], [s.x1 - 1.4, M.slateBlue]]) tilt(box(g, x - 0.4, x + 0.4, y0 + 0.8, y0 + 1.6, s.z0 + 0.65, s.z0 + 0.95, m, SWI), -0.25);
+  box(g, s.x1 - 2.4, s.x1 - 0.3, y0 + 0.75, y0 + 0.83, s.z0 + 1.0, s.z1 - 0.05, M.wool, TH, 2); box(g, s.x1 - 2.4, s.x1 - 0.3, y0 - 0.2, y0 + 0.83, s.z1 - 0.06, s.z1 + 0.02, M.wool, TH, 2);
+  for (const [x, z] of [[s.x0 + 0.06, s.z0 + 0.06], [s.x1 - 0.06, s.z0 + 0.06], [s.x0 + 0.06, s.z1 - 0.06], [s.x1 - 0.06, s.z1 - 0.06]]) rod(g, x, z, y0, CY(z) - 0.06, 0.04, M.oat, SWI);
+});
+
+const CW = CHAIR.Work, NREAD = [NK.x0 + 0.95, NKT + 2.6, NK.z0 + 1.5], NCND = [NK.x1 - 0.85, BPY + 2.3, NK.z1 + 0.55];
+const LAYOUTS = {
+  base: { name: "Daybed nook", rig: "screen", nook: 1, snake: 1, chair: { Work: CW, Relax: CHAIR.Relax }, egg: [22.15, -4.8, -1.37], tree: [24.15, -4.3], wall: [18.25, 21.05], read: NREAD, candle: NCND, strip: 1,
+    note: "<b>Daybed nook</b> (the model as first drawn): a twin daybed under the east windows, the desk off the screen, one swivel chair. <b>+</b> The best nap and guest-bed spot, and the desk light comes from the side. <b>−</b> One seat besides the bed. Built-ins ≈$1.5–3k." },
+  desk2: { name: "Window desk", rig: "window", nook: 0, snake: 0, chair: { Work: [18.45, -7.2, -Math.PI / 2], Relax: [18.0, -2.9, -2.48] }, egg: [18.0, -2.9, -2.3], tree: [16.75, -0.75], wall: [17.5, 21.05], read: [23.2, NKT + 2.6, -8.0], candle: null,
+    path: [[22.9, -0.6], [20.9, -3.0], [18.8, -4.6], [16.8, -5.6], [14.6, -7.4]],
+    note: "<b>Window desk</b>: a 54″ oak desk under the east windows, facing out. The daybed moves to the south wall (freestanding, no valance), and the screen side opens up. <b>+</b> The view while you work, and your face is lit by daylight on calls. <b>−</b> You look into the glass, so the screen fights the glare (blinds help), and the desk covers the bottom ≈12″ of glass. About the same cost as the nook." },
+  lounge: { name: "Lounge chairs", rig: "screen", nook: 0, snake: 1, chair: { Work: CW, Relax: [CW[0], CW[1], -0.9] }, egg: null, tree: [24.3, -9.35], wall: [18.25, 21.05], read: [22.2, BPY + 4.6, -7.1], candle: [22.25, BPY + 2.2, -6.85],
+    path: [[22.9, -0.6], [21.2, -2.4], [20.5, -4.3], [18.9, -5.75], [17.3, -6.9], [14.6, -7.6]],
+    note: "<b>Lounge chairs</b>: two low oak-and-bouclé chairs plus a long leather ottoman facing the east windows, like a small sitting room. The desk stays. <b>+</b> Seats two (three with the ottoman), feet up, the best view. <b>−</b> No place to lie down and no guest bed, and the walk to the basement stairs narrows to ≈19″ between the desk and the chairs. Chairs + ottoman ≈$1.2–3k, and it skips the nook build." },
+  cloffice: { name: "Fold-away office", rig: "fold", nook: 1, snake: 1, chair: { Work: [18.4, -3.75, Math.PI / 2], Relax: CHAIR.Relax }, egg: [22.15, -4.8, -1.37], tree: [24.15, -4.3], wall: [19.9, 21.05], read: NREAD, candle: NCND, strip: 1,
+    note: "<b>Fold-away office</b>: a 34″ oak secretary on the house wall. The front drops into a desk in Work and closes flat in Relax, with the monitor, chargers and paper inside. The screen desk goes, so the room reads as a lounge. <b>+</b> Work disappears after hours, and the floor along the screen opens up. <b>−</b> A smaller desk (34″ × 35″), and you face the wall. ≈$700–2,000 built, or an IKEA hack." },
+  bench: { name: "Window bench", rig: "screen", nook: 0, snake: 1, chair: { Work: CW, Relax: [CW[0], CW[1], -2.0] }, egg: null, tree: null, wall: [18.25, 21.05], read: [21.6, BPY + 4.7, -6.9], candle: [21.95, BPY + 3.0, -7.15],
+    path: [[22.9, -0.6], [21.6, -3.0], [20.0, -4.6], [18.6, -6.2], [16.8, -7.0], [14.6, -7.6]],
+    note: "<b>Window bench</b>: an L-shaped oak bench under the east windows and along the south wall (drawers under), a 36″ round pedestal table and a pendant. The desk stays. <b>+</b> Seats 4–5 for breakfast, games or a second work spot, plus storage. <b>−</b> You can stretch out, but it's not a bed. ≈$1–2.5k." },
+  swing: { name: "Swing daybed", rig: "screen", nook: 0, snake: 0, chair: { Work: CW, Relax: [21.7, -4.35, -1.22] }, egg: null, tree: [24.2, -4.3], wall: [18.25, 21.05], read: [21.0, BPY + 4.0, -8.0], candle: null,
+    path: [[22.9, -0.6], [21.3, -2.7], [19.6, -4.6], [18.5, -5.9], [17.3, -6.4], [14.8, -7.4]],
+    note: "<b>Swing daybed</b>: a hanging oak daybed on 4 ropes, in the nook's spot. The desk stays. <b>+</b> The most relaxing spot in the house, and it reads as a treehouse. <b>−</b> The ceiling needs rated eye bolts into the rafters or blocking (plan it before the oak ceiling goes up). Only ≈6″ to the walls, so it barely swings. It takes a 30″ cot mattress, not a twin, and it's no guest bed. ≈$800–2,500." },
+};
+let layout = LAYOUTS[Q.get("layout")] ? Q.get("layout") : "base";
+const XT = { egg: 0, books: 0, coffee: 0, plants: 0, stand: 0 };
+for (const k of (Q.get("x") || "").split(",")) if (k in XT) XT[k] = 1;
+const XNAME = { egg: "Egg chair", books: "Bookshelves", coffee: "Coffee bar", plants: "Plants", stand: "Sit-stand desk" };
+const XNOTE = {
+  egg: "<b>Egg chair</b>: black rattan, hung from a rafter (it needs a rated eye bolt, ≈300 lb+); the swivel chair stays at the desk. ≈$300–900.",
+  books: "<b>Bookshelves</b>: open oak shelves on the house wall, 12″ deep, up to just under the mini-split. ≈$300–900.",
+  coffee: "<b>Coffee bar</b>: a 15″-deep oak cabinet with a black top at 36″ and floating shelves for mugs. With the bookshelves too, books go on the shelves above it. It needs a 20A outlet; water comes from the laundry. ≈$400–1,200.",
+  plants: "<b>Plants</b>: a potted olive tree where there's room, plus two hanging pothos by the north windows (over the stairs, so water them with a pitcher). ≈$150–400.",
+  stand: "<b>Sit-stand desk</b>: a motorized two-column base under the same oak top. Work mode shows it raised to standing height (42″). ≈$300–700.",
+};
+const XNOTE_SIDE = "<b>Coffee bar</b>: here it's a 16″ × 22″ oak sideboard against the screen (the secretary takes the house wall), black top at 36″. It needs a 20A outlet; water comes from the laundry. ≈$400–1,000.";
+const XWHY = { egg: "no room for its ≈3′ swing", stand: "the fold-away desk is fixed" };
+const xOK = k => { const L = LAYOUTS[layout]; return k === "egg" ? !!L.egg : k === "stand" ? L.rig !== "fold" : true; };
+const gX = new T.Group(); scene.add(gX);
+function eggX(g, x, z, ry) {
+  const EGI = I("Hanging egg chair", "black rattan shell, ≈35″ wide, oatmeal cushion – on a rated eye bolt into a rafter; the ceiling is ≈7′-8″ here");
+  const yc = BPY + 2.4, c = new T.Group(); c.position.set(x, yc, z); c.rotation.y = ry; g.add(c);
+  const sh = new T.Mesh(new T.SphereGeometry(1.45, 32, 20, Math.PI * 0.25, Math.PI * 1.5, 0.12, Math.PI * 0.86), RATTAN); sh.scale.y = 1.25; sh.castShadow = sh.receiveShadow = true; sh.userData = EGI; c.add(sh); pickable.push(sh);
+  cyl(0, 0, -0.7, -0.35, 1.25, M.boucle, EGI, 28, c);
+  tilt(box(c, 0.55, 0.95, -0.35, 1.05, -0.65, 0.65, M.oat, EGI), 0, -0.15);
+  tilt(box(c, 0.2, 0.5, -0.35, 0.35, -0.35, 0.35, M.leather, EGI), 0, -0.25);
+  rod(g, x, z, yc + 1.45 * 1.25 - 0.15, CY(z) - 0.04, 0.035, M.black, EGI);
+}
+function plantsX(g, tree) {
+  const PLX = I("Plants", "a potted olive tree + two hanging pothos by the north windows (over the stairs – water them with a pitcher)");
+  if (tree) {
+    const [x, z] = tree; cyl(x, z, BPY, BPY + 1.3, 0.55, M.pot, PLX, 24, g); rod(g, x, z, BPY + 1.3, BPY + 4.6, 0.06, M.trunk, PLX);
+    for (const [dx, dy, dz, r] of [[0, 4.9, 0, 0.7], [0.35, 5.35, 0.2, 0.5], [-0.35, 5.25, -0.25, 0.55], [0.1, 5.8, -0.1, 0.45], [-0.2, 4.6, 0.4, 0.45]]) ball(g, x + dx, BPY + dy, z + dz, r, M.tree, PLX);
+  }
+  for (const z of [-1.85, -4.5]) {
+    const x = 12.6, y = BPY + 5.0; rod(g, x, z, y + 0.5, CY(z) - 0.05, 0.015, M.black, PLX); cyl(x, z, y, y + 0.5, 0.33, M.pot, PLX, 20, g);
+    for (let k = 0; k < 8; k++) ball(g, x + Math.cos(k) * 0.3, y + 0.4 - k * 0.2, z + Math.sin(k) * 0.3, 0.2, k % 2 ? M.plant : M.plant2);
+  }
+}
+function houseWall(g, a, b, bk, cf) {   // bookshelves and/or the coffee bar on the house wall between the desk/secretary and the laundry door casing
+  const BKI = I("Bookshelf wall – white oak", "12″-deep open shelves on the house wall, up to just under the mini-split");
+  const CBI = I("Coffee + tea bar", "15″-deep oak cabinet, black quartz top at 36″, floating shelves – a 20A outlet for the machine + kettle; water from the laundry");
+  const top = 6.2;   // just under the mini-split
+  if (cf) {
+    box(g, a, b, BPY, BPY + 2.9, -1.25, -0.03, M.oak, CBI, 4);
+    box(g, a - 0.03, b + 0.03, BPY + 2.9, BPY + 3.0, -1.3, -0.03, M.black, CBI);
+    for (let x = a + 0.1; x < b - 0.4; x += 1.4) box(g, x + 0.5, x + 0.56, BPY + 2.2, BPY + 2.7, -1.3, -1.25, M.black, CBI);
+    box(g, a + 0.2, a + 1.0, BPY + 3.0, BPY + 4.15, -1.0, -0.2, M.black, CBI);
+    cyl(a + 1.45, -0.6, BPY + 3.0, BPY + 3.65, 0.2, M.black, CBI, 18, g);
+    for (let k = 0; k < 3 && a + 2.0 + k * 0.4 < b - 0.1; k++) cyl(a + 2.0 + k * 0.4, -0.45, BPY + 3.0, BPY + 3.55, 0.15, M.white, CBI, 16, g);
+    if (!bk) for (const y of [BPY + 4.6, BPY + 5.55]) {
+      box(g, a, b, y - 0.08, y, -0.85, -0.03, M.oak, CBI, 4);
+      for (let x = a + 0.25; x < b - 0.2; x += 0.42) cyl(x, -0.45, y, y + 0.33, 0.13, (Math.round(x * 10) % 3) ? M.white : M.book4, CBI, 14, g);
+    }
+  }
+  if (bk) {
+    const y0 = cf ? BPY + 4.4 : BPY, ys = cf ? [BPY + 4.4, BPY + 5.2, BPY + 6.0] : [BPY + 0.25, BPY + 1.45, BPY + 2.65, BPY + 3.85, BPY + 5.05];
+    for (const x of [a, b - 0.08]) box(g, x, x + 0.08, y0, top, -1.0, -0.03, M.oak, BKI, 4);
+    box(g, a, b, top - 0.08, top, -1.0, -0.03, M.oak, BKI, 4);
+    if (!cf) box(g, a, b, BPY, BPY + 0.25, -1.0, -0.03, M.oak, BKI, 4);
+    for (const y of ys) { box(g, a + 0.08, b - 0.08, y - 0.07, y, -1.0, -0.03, M.oak, BKI, 4); books(g, a + 0.08, b - 0.08, y, -0.85, -0.15, BKI); }
+  }
+}
+function sideboard(g) {   // fold-away layout: the coffee bar moves to a low cabinet along the screen
+  const CBI = I("Coffee + tea bar – sideboard", "16″ × 22″ oak cabinet with a black top at 36″, along the screen (the house wall is the office) – a 20A outlet; water from the laundry");
+  const x0 = 16.2, x1 = 17.45, z0 = -6.1, z1 = -4.3;
+  box(g, x0, x1, BPY, BPY + 2.9, z0, z1, M.oak, CBI, 4); box(g, x0 - 0.02, x1 + 0.03, BPY + 2.9, BPY + 3.0, z0 - 0.03, z1 + 0.03, M.black, CBI);
+  box(g, x0 + 0.2, x0 + 0.95, BPY + 3.0, BPY + 4.1, z0 + 0.15, z0 + 0.95, M.black, CBI); cyl(16.8, -4.75, BPY + 3.0, BPY + 3.6, 0.19, M.black, CBI, 18, g);
+}
+function buildExtras() {
+  for (const o of [...gX.children]) { o.traverse(m => { let i = pickable.indexOf(m); if (i >= 0) pickable.splice(i, 1); i = ceilings.indexOf(m); if (i >= 0) ceilings.splice(i, 1); if (m.geometry) m.geometry.dispose(); }); gX.remove(o); }
+  const L = LAYOUTS[layout];
+  if (XT.egg && L.egg) eggX(gX, ...L.egg);
+  if (XT.plants) plantsX(gX, L.tree);
+  if (layout === "cloffice") { if (XT.books) houseWall(gX, ...L.wall, true, false); if (XT.coffee) sideboard(gX); }
+  else if (XT.books || XT.coffee) houseWall(gX, ...L.wall, !!XT.books, !!XT.coffee);
+}
+
 // ---------- lights ----------
 const PTS = {};
 const pt = (k, x, y, z, d, c) => { const l = new T.PointLight(c, 0, d, 2); l.position.set(x, y, z); scene.add(l); PTS[k] = l; return l; };
@@ -1725,6 +1959,19 @@ function apply() {
   const L = eve ? (work ? { ceil: 1.1, strip: 0.5, read: 0.35, desk: 1.3, candle: 0, steps: 0.4, screen: 0.5 }
                        : { ceil: 0, strip: 0.75, read: 0.8, desk: 0, candle: 0.5, steps: 0.3, screen: 0 })
                : { ceil: 0, strip: 0, read: 0, desk: work ? 0.5 : 0, candle: 0, steps: 0, screen: 0 };
+  const LY = LAYOUTS[layout];
+  for (const [k, g] of Object.entries(LAY)) g.visible = k === layout;
+  gNook.visible = !!LY.nook; gSnake.visible = !!LY.snake;
+  gDeskTop.visible = dkLeg.visible = LY.rig === "screen";
+  buildExtras();
+  const raise = XT.stand && xOK("stand") && work ? 1.0 : 0;
+  for (const r of Object.values(RIG)) { r.top.position.y = 0; for (const lg of r.legs) { lg.scale.y = 1; lg.position.y = BPY + lg.userData.h0 / 2; } }
+  if (raise) { const r = RIG[LY.rig]; r.top.position.y = raise; for (const lg of r.legs) { const h = lg.userData.h0; lg.scale.y = (h + raise) / h; lg.position.y = BPY + (h + raise) / 2; } }
+  if (!LY.strip) L.strip = 0;
+  if (LY.read) PTS.read.position.set(...LY.read); else L.read = 0;
+  if (LY.candle) PTS.candle.position.set(...LY.candle); else L.candle = 0;
+  const dp = { screen: [[DK.x0 + 0.6, DK.y + 1.0, -3.9], [DK.x0 + 1.4, DK.y + 1.3, mz]], window: [[17.3, BPY + 3.9, -9.0], [18.5, BPY + 3.3, -8.7]], fold: [[18.4, BPY + 4.0, -0.9], [18.4, BPY + 3.4, -0.6]] }[LY.rig];
+  PTS.desk.position.set(dp[0][0], dp[0][1] + raise, dp[0][2]); PTS.screen.position.set(dp[1][0], dp[1][1] + raise, dp[1][2]);
   for (const [k, l] of Object.entries(PTS)) l.intensity = L[k] || 0;
   PTS.strip.color.set(work ? K27 : K22); PTS.read.color.set(work ? K27 : K22); PTS.ceil.color.set(K30);
   M.led.emissiveIntensity = eve ? (work ? 1.0 : 0.7) : 0.05;
@@ -1733,14 +1980,23 @@ function apply() {
   M.shade.emissiveIntensity = eve ? (work ? 0.5 : 1.1) : 0;
   M.candle.emissiveIntensity = eve && !work ? 1.4 : 0;
   M.screen.emissiveIntensity = work ? (eve ? 0.5 : 0.15) : 0;
-  lampHead.material = work ? LAMPON : M.black; LAMPON.emissiveIntensity = eve ? 0.6 : 0.2;
+  for (const h of lampHeads) h.material = work ? LAMPON : M.black; LAMPON.emissiveIntensity = eve ? 0.6 : 0.2;
   renderer.toneMappingExposure = eve ? 1.35 : 1.0;
   for (const o of workOnly) o.visible = work;
   for (const o of relaxOnly) o.visible = !work;
   for (const [k, ms] of Object.entries(EVER)) for (const m of ms) m.visible = k === eastKey;
   WIN.E = WINE[eastKey]; drawPlan();
   document.querySelectorAll("#east button").forEach(b => b.classList.toggle("active", b.dataset.k === eastKey));
-  const [cx, cz, ry] = CHAIR[mode]; chair.position.set(cx, 0, cz); chair.rotation.y = ry;
+  let [cx, cz, ry] = LY.chair[mode];
+  if (!work && XT.egg && LY.egg) { [cx, cz, ry] = LY.chair.Work; ry -= 0.8; }
+  if (raise) { cx += Math.cos(ry) * 0.9; cz -= Math.sin(ry) * 0.9; }
+  chair.position.set(cx, 0, cz); chair.rotation.y = ry;
+  document.querySelectorAll("#layouts button").forEach(b => b.classList.toggle("active", b.dataset.k === layout));
+  document.getElementById("layoutNote").innerHTML = LY.note;
+  for (const [k, cb] of Object.entries(XCB)) { const ok = xOK(k); cb.checked = !!XT[k]; cb.disabled = !ok; cb.parentElement.classList.toggle("off", !ok); cb.parentElement.title = ok ? "" : XWHY[k]; }
+  const xs = Object.keys(XT).filter(k => XT[k]);
+  document.getElementById("extrasNote").innerHTML = xs.length ? xs.map(k => xOK(k) ? (k === "coffee" && layout === "cloffice" ? XNOTE_SIDE : XNOTE[k]) : `<b>${XNAME[k]}</b>: not in this layout (${XWHY[k]}).`).join("<br>") : "Add pieces on top of any layout. Each one's notes and cost show here.";
+  setLabels();
   const c = lin(S.hex); for (const m of [M.paint, M.trim, M.trimH, M.lap]) m.color.copy(c);
   for (const m of skin) m.userData = m.userData.name && m.userData.name.startsWith("Walls") ? wallInfo() : m.userData;
   for (const m of lapMeshes) m.userData = LAPI();
@@ -1748,14 +2004,16 @@ function apply() {
   document.querySelectorAll("#lights button").forEach(b => b.classList.toggle("active", b.dataset.k === light));
   document.querySelectorAll("#schemes button").forEach(b => b.classList.toggle("active", b.dataset.k === schemeKey));
   document.getElementById("schemeNote").textContent = S.note;
-  document.getElementById("badge").textContent = `${mode} · ${S.name} ${S.code} · ${light}`;
+  document.getElementById("badge").textContent = `${LY.name} · ${mode} · ${S.name} ${S.code} · ${light}`;
   renderPal();
 }
 const mkBtns = (id, items, onClick) => { const el = document.getElementById(id); for (const [k, label] of items) { const b = document.createElement("button"); b.dataset.k = k; b.textContent = label; b.onclick = () => onClick(k); el.appendChild(b); } };
 mkBtns("modes", [["Relax", "Relax"], ["Work", "Work"]], k => { mode = k; apply(); });
 mkBtns("schemes", Object.entries(SCHEMES).map(([k, s]) => [k, s.name]), k => { schemeKey = k; S = SCHEMES[k]; apply(); });
 mkBtns("lights", [["Day", "Day"], ["Evening", "Evening"]], k => { light = k; apply(); });
-mkBtns("east", [["band", "4 windows"], ["pair", "2 × 64″ × 61″"]], k => { eastKey = k; apply(); });
+mkBtns("layouts", Object.entries(LAYOUTS).map(([k, l]) => [k, l.name]), k => { layout = k; apply(); });
+const XCB = {};
+for (const [k, n] of Object.entries(XNAME)) { const l = document.createElement("label"); l.className = "tg"; l.innerHTML = `<input type="checkbox"> ${n}`; const cb = l.firstChild; cb.onchange = () => { XT[k] = cb.checked ? 1 : 0; apply(); }; document.getElementById("extras").appendChild(l); XCB[k] = cb; }
 
 // ---------- side panel: materials, lighting, budget, plan ----------
 function renderPal() {
@@ -1776,7 +2034,7 @@ document.getElementById("lighting").innerHTML = [
   ["Desk task lamp", "3000–3500K"], ["Stair step lights, motion sensor", "2700K"], ["Candles, Relax only", "≈1800K"],
 ].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
 document.getElementById("budget").innerHTML = [
-  ["Windows – 7–9 new black units (either east-wall version)", "$4,000–9,000"], ["Insulated full-glass back door + hardware", "$700–1,800"], ["Insulation, drywall, paint", "$800–1,500"],
+  ["Windows – 7 new black units (2 big east + 3 north + 2 south)", "$4,000–8,500"], ["Insulated full-glass back door + hardware", "$700–1,800"], ["Insulation, drywall, paint", "$800–1,500"],
   ["Oak T&G ceiling (≈130 sq ft)", "$600–1,500"], ["Slat screen + desk (white oak)", "$600–1,200"], ["Daybed nook + twin mattress + cushions", "$900–2,000"],
   ["Mini-split, 9k BTU DIY kit", "$1,300–2,000"], ["Lighting + electrical", "$400–1,000"], ["Chair, side table, textiles, plants", "$800–2,000"], ["East-wall framing between the windows + temporary shoring", "$150–400"],
   ["<b>All in</b>", "<b>≈$10k–22k</b>"],
@@ -1792,15 +2050,39 @@ function drawPlan() {
   for (let i = 0; i < NR; i++) { const z = BPW.z0 + i * TR; g += `<line class="step" x1="${X(z)}" y1="${Y(BPW.x0)}" x2="${X(z)}" y2="${Y(BPW.x1)}"/>`; }
   g += r("clear", BPW.x0 + 0.05, BPW.x1, BPR.z0 + 0.05, BPW.z0 - 0.05);
   g += r("clear", 21.0, BPR.x1 - 0.05, -3.4, -0.05);
-  g += `<path class="path" d="M${X(-0.6)},${Y(22.9)} C${X(-1.8)},${Y(21.4)} ${X(-3.4)},${Y(20.6)} ${X(-4.6)},${Y(20.4)} S${X(-7.3)},${Y(18.6)} ${X(-7.8)},${Y(17.0)} L${X(-8.1)},${Y(14.2)}"/>`;
+  const LY = LAYOUTS[layout];
+  g += LY.path ? `<path class="path" d="M${LY.path.map(([x, z]) => `${X(z)},${Y(x)}`).join(" L")}"/>`
+    : `<path class="path" d="M${X(-0.6)},${Y(22.9)} C${X(-1.8)},${Y(21.4)} ${X(-3.4)},${Y(20.6)} ${X(-4.6)},${Y(20.4)} S${X(-7.3)},${Y(18.6)} ${X(-7.8)},${Y(17.0)} L${X(-8.1)},${Y(14.2)}"/>`;
   g += `<path class="path" d="M${X(-0.6)},${Y(23.6)} L${X(-1.6)},${Y(24.6)}"/>`;
   for (let z = BPW.z0 + 0.06; z <= HZ0 - 0.05; z += 4 * IN) g += `<line class="slat" x1="${X(z)}" y1="${Y(SX - 0.06)}" x2="${X(z)}" y2="${Y(SX + 0.06)}"/>`;
-  g += r("fx", DK.x0, DK.x1, DK.z0, DK.z1);
-  g += r("fx", NK.x0, NK.x1, NK.z0, NK.z1);
-  g += `<rect class="fx" x="${X(NK.z1 + 0.2)}" y="${Y(NK.x0 + 0.25)}" width="${(NK.z1 - NK.z0 - 0.4) * s}" height="${(NK.x1 - NK.x0 - 0.5) * s}" rx="5"/>`;
-  g += `<circle class="fx" cx="${X(NK.z1 + 0.65)}" cy="${Y(NK.x1 - 0.75)}" r="${0.75 * s}"/>`;
-  const [wcx, wcz] = CHAIR.Work, [rcx, rcz] = CHAIR.Relax;
-  g += `<circle class="fx" cx="${X(wcz)}" cy="${Y(wcx)}" r="${1.1 * s}"/><circle class="clear" cx="${X(rcz)}" cy="${Y(rcx)}" r="${1.1 * s}"/>`;
+  const c = (cls, x, z, rad) => `<circle class="${cls}" cx="${X(z)}" cy="${Y(x)}" r="${rad * s}"/>`;
+  const mt = (x0, x1, z0, z1) => `<rect class="fx" x="${X(z1)}" y="${Y(x0)}" width="${(z1 - z0) * s}" height="${(x1 - x0) * s}" rx="5"/>`;
+  let ft = "";
+  const vt = (x, z, txt) => `<text class="m" transform="translate(${X(z)},${Y(x)}) rotate(-90)" text-anchor="middle">${txt}</text>`;
+  if (LY.rig === "screen") { g += r("fx", DK.x0, DK.x1, DK.z0, DK.z1); ft += t("", 17.25, -3.0, XT.stand ? "sit-stand desk" : "desk 66″ × 24″"); }
+  if (LY.nook) { g += r("fx", NK.x0, NK.x1, NK.z0, NK.z1) + mt(NK.x0 + 0.25, NK.x1 - 0.25, NK.z0 + 0.2, NK.z1 - 0.2) + c("fx", NK.x1 - 0.75, NK.z1 + 0.65, 0.75); ft += t("", 21.5, -8.3, "daybed nook") + t("m", 22.1, -8.3, "twin 39″ × 75″"); }
+  if (layout === "desk2") { g += r("fx", 16.2, 20.7, -9.8, -7.9) + r("fx", 21.58, 24.88, -9.98, -3.68) + mt(21.8, 24.6, -9.8, -3.85);
+    ft += vt(18.45, -8.75, "window desk 54″") + t("", 22.9, -6.8, "daybed") + t("m", 23.5, -6.8, "twin, on the south wall"); }
+  if (layout === "lounge") { for (const x of [20.75, 23.75]) g += r("fx", x - 1.07, x + 1.07, -8.4, -5.9); g += r("fx", 19.75, 23.75, -9.85, -8.75) + c("fx", 22.25, -6.85, 0.33);
+    ft += t("", 20.85, -7.15, "lounge") + t("", 23.85, -7.15, "lounge") + vt(21.75, -9.2, "ottoman 48″"); }
+  if (layout === "cloffice") { g += r("fx", 17.0, 19.8, -1.2, -0.03) + `<rect class="swing" x="${X(-1.2)}" y="${Y(17.05)}" width="${1.75 * s}" height="${2.7 * s}"/>`;
+    ft += t("", 18.0, -1.35, "fold-away", "start") + t("m", 18.45, -1.35, "desk opens", "start"); }
+  if (layout === "bench") { g += r("fx", 18.6, 24.88, -9.98, -8.45) + r("fx", 23.33, 24.88, -8.45, -5.3) + c("fx", 21.6, -6.9, 1.5);
+    ft += vt(21.6, -9.2, "L window bench") + t("", 21.7, -6.9, "36″ table"); }
+  if (layout === "swing") { g += r("fx", 17.75, 24.42, -9.45, -6.6) + mt(17.9, 24.3, -9.3, -6.7); for (const [x, z] of [[17.85, -9.35], [24.32, -9.35], [17.85, -6.7], [24.32, -6.7]]) g += c("fx", x, z, 0.1);
+    ft += t("", 21.0, -8.0, "swing daybed") + t("m", 21.6, -8.0, "4 ropes to the rafters"); }
+  // extras
+  if (XT.egg && LY.egg) { g += c("fx", LY.egg[0], LY.egg[1], 1.45); ft += t("", LY.egg[0] + 0.15, LY.egg[1], "egg chair"); }
+  if (XT.plants) { if (LY.tree) { g += c("fx", ...LY.tree, 0.55); ft += t("m", LY.tree[0] + 0.12, LY.tree[1], "tree"); } for (const z of [-1.85, -4.5]) g += c("fx", 12.6, z, 0.33); }
+  if (XT.books || XT.coffee) {
+    const [a, b] = LY.wall, cf = XT.coffee && layout !== "cloffice";
+    if (XT.books || cf) { g += r("fx", a, b, cf ? -1.25 : -1.0, -0.03); ft += `<text class="m" transform="translate(${X(-0.62)},${(Y(a) + Y(b)) / 2}) rotate(-90)" text-anchor="middle">${cf && XT.books ? "coffee + books" : cf ? "coffee bar" : "books"}</text>`; }
+    if (XT.coffee && layout === "cloffice") { g += r("fx", 16.2, 17.45, -6.1, -4.3); ft += t("m", 16.95, -5.2, "coffee"); }
+  }
+  // the swivel chair: Work (solid) + Relax (dashed)
+  const [wcx, wcz] = LY.chair.Work, [rcx, rcz] = LY.chair.Relax, eggOn = XT.egg && LY.egg;
+  g += c("fx", wcx, wcz, 1.1); ft += t("", wcx + 0.35, wcz, "Work");
+  if (!eggOn && (rcx !== wcx || rcz !== wcz)) { g += c("clear", rcx, rcz, 1.1); ft += t("a", rcx + 0.35, rcz, "Relax"); }
   const T6 = BPT * s, dw = (BPD[1] - BPD[0]) * s, Yw = Y(BPR.x1) + T6;   // back door: swings out, hinged on the house side
   g += `<path class="swing" d="M${X(BPD[1])},${Yw} L${X(BPD[1])},${Yw + dw} A${dw},${dw} 0 0 0 ${X(BPD[0])},${Yw}"/>`;
   // walls + openings
@@ -1817,38 +2099,49 @@ function drawPlan() {
   // text
   g += t("m", 13.0, -3.0, "stair well ↓ to the dirt basement");
   g += t("a", 13.6, -8.1, "landing"); g += t("a", 14.3, -8.1, "keep clear");
-  g += t("", 17.25, -3.0, "desk 66″ × 24″"); g += t("m", 15.65, -3.0, "oak slat screen");
-  g += t("", 21.5, -8.3, "daybed nook"); g += t("m", 22.1, -8.3, "twin 39″ × 75″");
+  g += t("m", 15.65, -3.0, "oak slat screen");
   g += t("m", 22.95, -0.25, "laundry door", "start");
   g += t("m", 24.45, -1.75, "back door");
-  g += t("a", 22.75, -4.6, "Relax"); g += t("", 19.7, -2.75, "Work");
+  g += ft;
   // dimensions + compass
   g += `<line class="dim" x1="${X(HZ0)}" y1="${oy - 22}" x2="${X(BPR.z0)}" y2="${oy - 22}"/>` + `<text class="m" x="${(X(HZ0) + X(BPR.z0)) / 2}" y="${oy - 25}" text-anchor="middle">10′-0″ inside</text>`;
   g += `<text class="m" transform="translate(${X(HZ0) - 14},${(Y(BPR.x0) + Y(BPR.x1)) / 2}) rotate(-90)" text-anchor="middle">house wall (laundry) · 13′-0″ inside</text>`;
   g += `<text x="${X(BPR.z0) + 26}" y="${oy - 18}" text-anchor="middle">N ↑</text>`;
-  g += `<text class="m" transform="translate(${X(BPR.z0) + T6 + 11},${(Y(BPR.x0) + Y(BPR.x1)) / 2}) rotate(90)" text-anchor="middle">east wall · ${eastKey === "pair" ? "2 windows, 64″ × 61″" : "4 windows, ≈34″ × 52″"}</text>`;
+  g += `<text class="m" transform="translate(${X(BPR.z0) + T6 + 11},${(Y(BPR.x0) + Y(BPR.x1)) / 2}) rotate(90)" text-anchor="middle">east wall · 2 windows, 64″ × 61″</text>`;
   g += `<text class="m" x="180" y="${Yw + dw + 16}" text-anchor="middle">--- path: laundry door → landing, laundry door → back door</text>`;
   document.getElementById("plan").innerHTML = g;
 }
 
 // ---------- callouts ----------
-const LBL = [
-  ["Daybed nook", "twin, oak, LED valance", (NK.x0 + NK.x1) / 2, VAL + 0.4, NK.z0 + 1.6],
-  ["Desk", "66″ white oak, off the screen", (DK.x0 + DK.x1) / 2, DK.y + 0.3, -3.2],
-  ["Oak slat screen", "guards the stair well", SX, BPY + 5.2, -4.6],
-  ["Landing", "keep clear", (BPW.x0 + BPW.x1) / 2, BPY + 0.4, -8.1],
-  ["Mosaic floor", "unchanged", 22.5, BPY + 0.1, -4.7],
-].map(([tt, sb, x, y, z]) => { const d = document.createElement("div"); d.className = "lbl"; d.innerHTML = `${tt}<span>${sb}</span>`; document.getElementById("labels").appendChild(d); return { d, p: new T.Vector3(x, y, z) }; });
+let LBL = [];
+const DKL = ["Desk", "66″ white oak, off the screen", (DK.x0 + DK.x1) / 2, DK.y + 0.3, -3.2], NKL = ["Daybed nook", "twin, oak, LED valance", (NK.x0 + NK.x1) / 2, VAL + 0.4, NK.z0 + 1.6];
+const LLBL = {
+  base: [NKL, DKL],
+  desk2: [["Window desk", "54″ oak, facing the glass", 18.45, BPY + 3.2, -8.9], ["Daybed", "on the south wall", 23.2, BPY + 2.9, -6.9]],
+  lounge: [["Lounge chairs", "two 26″ chairs + a long ottoman", 22.25, BPY + 3.3, -7.4], DKL],
+  cloffice: [["Fold-away office", "drop-front oak secretary", 18.4, BPY + 6.4, -0.7], NKL],
+  bench: [["Window bench", "L-shaped, drawers under", 23.6, BPY + 2.7, -9.1], ["Round table", "36″, pendant over", 21.6, BPY + 3.0, -6.9], DKL],
+  swing: [["Swing daybed", "4 ropes to the rafters", 21.1, BPY + 3.4, -8.0], DKL],
+};
+function setLabels() {
+  const host = document.getElementById("labels"); host.innerHTML = "";
+  const LY = LAYOUTS[layout], items = [["Oak slat screen", "guards the stair well", SX, BPY + 5.2, -4.6], ["Landing", "keep clear", (BPW.x0 + BPW.x1) / 2, BPY + 0.4, -8.1], ["Mosaic floor", "unchanged", 20.3, BPY + 0.1, -5.0], ...LLBL[layout]];
+  if (XT.egg && LY.egg) items.push(["Egg chair", "hangs from a rafter", LY.egg[0], BPY + 4.6, LY.egg[1]]);
+  if (XT.books || (XT.coffee && layout !== "cloffice")) items.push([XT.books && XT.coffee && layout !== "cloffice" ? "Coffee bar + books" : XT.books ? "Bookshelves" : "Coffee bar", "on the house wall", (LY.wall[0] + LY.wall[1]) / 2, BPY + 4.8, -0.5]);
+  if (XT.coffee && layout === "cloffice") items.push(["Coffee bar", "sideboard on the screen", 16.8, BPY + 3.4, -5.2]);
+  LBL = items.map(([tt, sb, x, y, z]) => { const d = document.createElement("div"); d.className = "lbl"; d.innerHTML = `${tt}<span>${sb}</span>`; host.appendChild(d); return { d, p: new T.Vector3(x, y, z) }; });
+}
 const tgL = document.getElementById("tgLabels"), tgCut = document.getElementById("tgCut");
 
 // ---------- views ----------
 const VIEWS = {
   "Dollhouse": [[33, 27, -23], [18.4, -0.8, -4.8], 38],
   "From the laundry door": [[23.0, 5.0, -0.35], [18.2, 2.1, -9.4], 62],
-  "Daybed nook": [[18.9, 5.0, -3.6], [22.6, 2.0, -9.2], 62],
+  "Lounge corner": [[18.9, 5.0, -3.6], [22.6, 2.0, -9.2], 62],
   "Desk": [[24.2, 4.8, -4.6], [16.5, 2.4, -2.4], 60],
   "Screen + landing": [[12.25, 5.1, -9.55], [18.6, 0.6, -2.6], 68],
   "East windows": [[19.4, 4.6, -0.45], [18.3, 2.3, -10], 76],
+  "House wall": [[22.6, 4.0, -9.3], [19.0, 2.6, 0], 64],
   "Plan": [[18.4, 46, -5.0], [18.39, 0, -5.0], 26],   // north up, the house on the left – same as the drawn plan
 };
 mkBtns("views", Object.keys(VIEWS).map(k => [k, k]), k => setView(k));
@@ -1857,7 +2150,7 @@ function setView(k) {
   document.querySelectorAll("#views button").forEach(b => b.classList.toggle("active", b.dataset.k === k));
 }
 window.__cam = (p, t, fov = 40) => { camera.position.set(...p); controls.target.set(...t); camera.fov = fov; camera.updateProjectionMatrix(); controls.update(); };
-window.__set = (o = {}) => { if (o.east) eastKey = o.east; if (o.mode) mode = o.mode; if (o.light) light = o.light; if (o.scheme) { schemeKey = o.scheme; S = SCHEMES[o.scheme]; } if (o.view) setView(o.view); apply(); };
+window.__set = (o = {}) => { if (o.layout) layout = o.layout; if (o.extras) for (const k in XT) XT[k] = o.extras.includes(k) ? 1 : 0; if (o.mode) mode = o.mode; if (o.light) light = o.light; if (o.scheme) { schemeKey = o.scheme; S = SCHEMES[o.scheme]; } if (o.view) setView(o.view); apply(); };
 
 // ---------- hover ----------
 const ray = new T.Raycaster(), mouse = new T.Vector2(), info = document.getElementById("info");
