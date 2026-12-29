@@ -128,6 +128,7 @@ table.t td:last-child { text-align: right; white-space: nowrap; color: var(--cp-
     <span>Mode</span><div class="btns" id="modes"></div>
     <span>Walls</span><div class="btns" id="schemes"></div>
     <span>Light</span><div class="btns" id="lights"></div>
+    <span>East wall</span><div class="btns" id="east"></div>
   </div>
   <div id="schemeNote"></div>
   <div style="margin-top:10px"><label class="tg"><input type="checkbox" id="tgLabels" checked> Callouts</label> &nbsp; <label class="tg"><input type="checkbox" id="tgCut" checked> Cut the walls at 4′ from above</label></div>
@@ -143,7 +144,7 @@ table.t td:last-child { text-align: right; white-space: nowrap; color: var(--cp-
     <li><b>Window-seat daybed nook along the east wall.</b> A twin mattress (39″ × 75″) on an oak base with two big drawers, under an oak valance with a hidden LED strip. The north end is open, with no partition, and a bolster stands in for an arm. Reading lights are built into the valance, so nothing blocks the glass. The window band runs behind it and gets the morning sun. It's the cozy spot, and it doubles as a guest bed.</li>
     <li><b>One swivel chair does both jobs.</b> Cognac leather on a black swivel base. In Work mode it's at the desk; in Relax mode it turns to face the nook and the windows.</li>
     <li><b>Drenched walls.</b> Walls, trim and the old lap siding on the house wall are all one color (siding painted, not removed), so the small room's corners disappear. The busy mosaic stays the only pattern. A white-oak tongue-and-groove ceiling follows the slope, so the low end reads as intentional, like a cabin.</li>
-    <li><b>A band of black windows across the east wall.</b> Four matching matte-black units (about 34″ × 52″) run the full 13′, with slim posts between them, in place of the rotted wall of windows. The north and south windows share the same 27″ sill and 6′-7″ head, so one line wraps the room. The frames match the house's matte-black hardware.</li>
+    <li><b>A band of black windows across the east wall.</b> Four matching matte-black units (about 34″ × 52″) run the full 13′, with slim posts between them, in place of the rotted wall of windows. The north and south windows share the same 27″ sill and 6′-7″ head, so one line wraps the room. The frames match the house's matte-black hardware. The East wall toggle shows the other version: two big 64″ × 61″ windows.</li>
     <li><b>A real door instead of the storm door.</b> An insulated, full-glass exterior door in the same opening, Iron Ore inside like every door in the house, with a matte-black lever and deadbolt. It swings out, like the storm door did, so the corner by the laundry door stays clear.</li>
     <li><b>Four-season.</b> Insulated 2×6 walls, a small ductless mini-split on the house wall, and a solid insulated door at the bottom of the stair well in place of the louvered one, so basement air stops coming up.</li>
   </ul></div>
@@ -157,6 +158,11 @@ table.t td:last-child { text-align: right; white-space: nowrap; color: var(--cp-
     <li><b>Wall color.</b> <b>Pewter Green is my pick.</b> Green sits opposite the floor's terracotta on the color wheel, so each makes the other richer. It reads as a library, not a basement, and it's already the laundry's color, so the porch continues the service wing through the laundry door. <b>Urbane Bronze</b> is the coziest, but with the oak ceiling, oak built-ins and terracotta floor it's a lot of warm brown. <b>Iron Ore</b> is the most dramatic and lets the floor carry all the color.</li>
     <li><b>The new door.</b> It's the same size opening, so nothing structural changes. An out-swing exterior door needs non-removable hinge pins. Blinds between the glass are worth the extra cost: privacy for video calls without curtains.</li>
     <li><b>The east-wall framing.</b> That wall is the low eave, so there's very little room for a header above the windows. The posts between the units keep each header span short. Have the framer or lumberyard size them.</li>
+    <li><b>East wall: 4 windows or 2 big ones</b> (the East wall toggle).
+      <ul>
+        <li><b>4 × 34″ units:</b> a continuous band. The sills match the rest of the room at 27″, and the short header spans are easy to fit in the low wall.</li>
+        <li><b>2 × 64″ × 61″:</b> bigger, calmer glass with fewer frames, so more view. They're paired on the wall's center with about 12″ of wall at each end, and the post between them lands right where the daybed starts. With the tops in line with the other windows (6′-7″), the sills drop to about 18″. The mattress (20″) hides the bottom inch or two, and the back cushions cover the lower part of the glass. The sills won't line up with the north and south windows (27″). The 64″ spans need a deeper header, which is tight in that low wall, so get it sized before ordering.</li>
+      </ul></li>
     <li><b>Reading light.</b> With the partition gone, the reading lights are built into the valance. If you'd rather have a lamp with a shade, a plug-in swing-arm floor lamp at the open end of the daybed works too.</li>
     <li><b>The chest freezer moves out</b>: to the laundry, garage or shop. The dirt basement's steep steps rule it out down there.</li>
     <li><b>Heat + cool.</b> A 9k BTU mini-split (drawn) covers about 130 sq ft easily. A ceiling cassette in the oak would hide it but costs more. An electric baseboard is the cheap option, but it gives no cooling.</li>
@@ -1304,8 +1310,13 @@ const NK = { x0: 18.55, x1: BPR.x1 - 0.02, z0: BPR.z0, z1: BPR.z0 + 3.35 };   //
 const NKY = BPY + 14 * IN, NKT = NKY + 6 * IN, VAL = BPY + 6.6;               // base, mattress top, valance underside
 const WHD = BPY + 6.6, SILL = BPY + 2.25;   // one head + one sill line around the room
 const EB = [BPR.x0 + 0.35, BPR.x1 - 0.35], EP = 0.33, EW = (EB[1] - EB[0] - 3 * EP) / 4;   // east wall: 4 equal units (≈34″) with 4″ posts between
+const E2W = 64 * IN, E2H = 61 * IN, E2X = (BPR.x0 + BPR.x1) / 2;   // the other version: two 64″ × 61″ units paired on the wall's center, tops in line
+const WINE = {
+  band: [0, 1, 2, 3].map(i => [EB[0] + i * (EW + EP), EB[0] + i * (EW + EP) + EW, SILL, WHD]),
+  pair: [[E2X - EP / 2 - E2W, E2X - EP / 2, WHD - E2H, WHD], [E2X + EP / 2, E2X + EP / 2 + E2W, WHD - E2H, WHD]],
+};
 const WIN = {   // new windows: [u0, u1, sill, head]
-  E: [0, 1, 2, 3].map(i => [EB[0] + i * (EW + EP), EB[0] + i * (EW + EP) + EW, SILL, WHD]),
+  E: WINE.band,
   N: [[BPR.z0 + 0.5, BPR.z0 + 3.2, SILL, WHD], [BPR.z0 + 3.6, BPR.z0 + 6.4, SILL, WHD], [BPR.z0 + 6.8, BPR.z0 + 9.5, SILL, WHD]],
   S: [[BPR.z0 + 0.45, NK.z1 - 0.35, SILL, WHD], [NK.z1 + 0.35, BPD[0] - 0.45, SILL, WHD]],
 };
@@ -1401,7 +1412,7 @@ const SCHEMES = {
   iron: { hex: "#434341", name: "Iron Ore", code: "SW 7069", lrv: "5.6", tag: "most dramatic",
     note: "Iron Ore, drenched: near-black, the same as every door in the house. The floor and the oak carry all the color. Best at night; the darkest by day." },
 };
-let mode = "Work", light = "Day", S = SCHEMES.green, schemeKey = "green";
+let mode = "Work", light = "Day", S = SCHEMES.green, schemeKey = "green", eastKey = Q.get("east") === "pair" ? "pair" : "band";
 const mat = (hex, extra = {}) => new T.MeshStandardMaterial({ color: lin(hex), roughness: 0.85, metalness: 0, ...extra });
 const tmat = (map, extra = {}) => new T.MeshStandardMaterial({ color: 0xffffff, map, roughness: 0.8, ...extra });
 const M = {
@@ -1503,9 +1514,8 @@ blk(BPR.x0, BPW.x1, BPY - 0.02, BPY, BPR.z0, BPW.z0, M.mosaic, MF, 5);
 
 // ---------- rebuilt walls + new black windows ----------
 const WINF = I("Window – new", "matte black fiberglass casement / picture unit, low-E – sizes are a proposal");
-const wo = ([a, b, s, h]) => [a, b, s, h, { mat: M.glass, info: WINF }];
+const wo = ([a, b, s, h], info = WINF) => [a, b, s, h, { mat: M.glass, info }];
 const EXTW = I("Rebuilt exterior wall", "insulated 2×6, sheathing + siding outside (exterior finish not designed here)");
-wallOps("x", ZO + BPT / 2, XO0, XO1, BPY - 0.04, YE, WIN.E.map(wo), M.ext, EXTW, BPT);
 wallOps("z", XO0 + BPT / 2, ZO, HZ0, BPY - 0.04, YE, WIN.N.map(wo), M.ext, EXTW, BPT);
 wallOps("z", XO1 - BPT / 2, ZO, HZ0, BPY - 0.04, YE, [...WIN.S.map(wo), [...BPD, BPY - 0.04, BPY + DH - HF + 0.05, null]], M.ext, EXTW, BPT);
 for (const xs of [XO0, BPR.x1]) {   // gable infill on the north + south walls up to the sloped ceiling
@@ -1522,7 +1532,6 @@ const sk = (axis, c, u0, u1, ops, yTop) => {
   wallOps(axis, c, u0, u1, BPY, yTop, ops.map(([a, b, s, h]) => [a, b, s, h, null]), M.paint, wallInfo(), 0.03);
   skin.push(...pickable.slice(before));
 };
-sk("x", BPR.z0 + 0.015, BPR.x0, BPR.x1, WIN.E, CY(BPR.z0));
 for (const [x, dir] of [[BPR.x0, 1], [BPR.x1, -1]]) {
   const ops = x === BPR.x0 ? WIN.N : [...WIN.S, [...BPD, BPY, BPY + DH - HF]];
   sk("z", x + dir * 0.015, BPR.z0, HZ0, ops, CY(BPR.z0));
@@ -1560,7 +1569,16 @@ const frame = (axis, c, a, b, s, h, mull) => {
   if (axis === "x") skin.push(blk(a, b, s - 0.06, s, c + 0.08, c + 0.42, M.trim, wallInfo()));
   else { const d = c < (BPR.x0 + BPR.x1) / 2 ? 1 : -1, p0 = c + d * 0.08, p1 = c + d * 0.42; skin.push(blk(Math.min(p0, p1), Math.max(p0, p1), s - 0.06, s, a, b, M.trim, wallInfo())); }
 };
-for (const w of WIN.E) frame("x", ZO + BPT / 2, ...w, 1);
+// the east wall in two versions (the East wall toggle): 4 × 34″ in a band, or 2 × 64″ × 61″
+const WINF2 = I("Window – new, 64″ × 61″", "matte black, low-E – two units paired on the wall's center, tops in line with the other windows (sill ≈18″)");
+const EVER = {};
+for (const [k, ops] of Object.entries(WINE)) {
+  const n0 = scene.children.length;
+  wallOps("x", ZO + BPT / 2, XO0, XO1, BPY - 0.04, YE, ops.map(o => wo(o, k === "pair" ? WINF2 : WINF)), M.ext, EXTW, BPT);
+  sk("x", BPR.z0 + 0.015, BPR.x0, BPR.x1, ops, CY(BPR.z0));
+  for (const w of ops) frame("x", ZO + BPT / 2, ...w, 1);
+  EVER[k] = scene.children.slice(n0);
+}
 for (const w of WIN.N) frame("z", XO0 + BPT / 2, ...w, 1);
 frame("z", XO1 - BPT / 2, ...WIN.S[0], 1); frame("z", XO1 - BPT / 2, ...WIN.S[1], 1);
 // new back door (replaces the storm door): insulated fiberglass, full glass, Iron Ore, matte black lever + deadbolt, swings out
@@ -1719,6 +1737,9 @@ function apply() {
   renderer.toneMappingExposure = eve ? 1.35 : 1.0;
   for (const o of workOnly) o.visible = work;
   for (const o of relaxOnly) o.visible = !work;
+  for (const [k, ms] of Object.entries(EVER)) for (const m of ms) m.visible = k === eastKey;
+  WIN.E = WINE[eastKey]; drawPlan();
+  document.querySelectorAll("#east button").forEach(b => b.classList.toggle("active", b.dataset.k === eastKey));
   const [cx, cz, ry] = CHAIR[mode]; chair.position.set(cx, 0, cz); chair.rotation.y = ry;
   const c = lin(S.hex); for (const m of [M.paint, M.trim, M.trimH, M.lap]) m.color.copy(c);
   for (const m of skin) m.userData = m.userData.name && m.userData.name.startsWith("Walls") ? wallInfo() : m.userData;
@@ -1734,6 +1755,7 @@ const mkBtns = (id, items, onClick) => { const el = document.getElementById(id);
 mkBtns("modes", [["Relax", "Relax"], ["Work", "Work"]], k => { mode = k; apply(); });
 mkBtns("schemes", Object.entries(SCHEMES).map(([k, s]) => [k, s.name]), k => { schemeKey = k; S = SCHEMES[k]; apply(); });
 mkBtns("lights", [["Day", "Day"], ["Evening", "Evening"]], k => { light = k; apply(); });
+mkBtns("east", [["band", "4 windows"], ["pair", "2 × 64″ × 61″"]], k => { eastKey = k; apply(); });
 
 // ---------- side panel: materials, lighting, budget, plan ----------
 function renderPal() {
@@ -1754,13 +1776,13 @@ document.getElementById("lighting").innerHTML = [
   ["Desk task lamp", "3000–3500K"], ["Stair step lights, motion sensor", "2700K"], ["Candles, Relax only", "≈1800K"],
 ].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
 document.getElementById("budget").innerHTML = [
-  ["Windows – 9 new black units (4 across the east wall)", "$4,000–9,000"], ["Insulated full-glass back door + hardware", "$700–1,800"], ["Insulation, drywall, paint", "$800–1,500"],
+  ["Windows – 7–9 new black units (either east-wall version)", "$4,000–9,000"], ["Insulated full-glass back door + hardware", "$700–1,800"], ["Insulation, drywall, paint", "$800–1,500"],
   ["Oak T&G ceiling (≈130 sq ft)", "$600–1,500"], ["Slat screen + desk (white oak)", "$600–1,200"], ["Daybed nook + twin mattress + cushions", "$900–2,000"],
   ["Mini-split, 9k BTU DIY kit", "$1,300–2,000"], ["Lighting + electrical", "$400–1,000"], ["Chair, side table, textiles, plants", "$800–2,000"],
   ["<b>All in</b>", "<b>≈$10k–22k</b>"],
 ].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
 // plan (north up, house wall on the left): px = (−z) · s + ox, py = (x − x0) · s + oy
-{
+function drawPlan() {
   const s = 26, ox = 50, oy = 34, X = z => ox + (HZ0 - z) * s, Y = x => oy + (x - BPR.x0) * s;
   const r = (cls, x0, x1, z0, z1, extra = "") => `<rect class="${cls}" x="${X(Math.max(z0, z1))}" y="${Y(Math.min(x0, x1))}" width="${Math.abs(z1 - z0) * s}" height="${Math.abs(x1 - x0) * s}" ${extra}/>`;
   const t = (cls, x, z, txt, anchor = "middle") => `<text class="${cls}" x="${X(z)}" y="${Y(x)}" text-anchor="${anchor}">${txt}</text>`;
@@ -1804,6 +1826,7 @@ document.getElementById("budget").innerHTML = [
   g += `<line class="dim" x1="${X(HZ0)}" y1="${oy - 22}" x2="${X(BPR.z0)}" y2="${oy - 22}"/>` + `<text class="m" x="${(X(HZ0) + X(BPR.z0)) / 2}" y="${oy - 25}" text-anchor="middle">10′-0″ inside</text>`;
   g += `<text class="m" transform="translate(${X(HZ0) - 14},${(Y(BPR.x0) + Y(BPR.x1)) / 2}) rotate(-90)" text-anchor="middle">house wall (laundry) · 13′-0″ inside</text>`;
   g += `<text x="${X(BPR.z0) + 26}" y="${oy - 18}" text-anchor="middle">N ↑</text>`;
+  g += `<text class="m" transform="translate(${X(BPR.z0) + T6 + 11},${(Y(BPR.x0) + Y(BPR.x1)) / 2}) rotate(90)" text-anchor="middle">east wall · ${eastKey === "pair" ? "2 windows, 64″ × 61″" : "4 windows, ≈34″ × 52″"}</text>`;
   g += `<text class="m" x="180" y="${Yw + dw + 16}" text-anchor="middle">--- path: laundry door → landing, laundry door → back door</text>`;
   document.getElementById("plan").innerHTML = g;
 }
@@ -1834,7 +1857,7 @@ function setView(k) {
   document.querySelectorAll("#views button").forEach(b => b.classList.toggle("active", b.dataset.k === k));
 }
 window.__cam = (p, t, fov = 40) => { camera.position.set(...p); controls.target.set(...t); camera.fov = fov; camera.updateProjectionMatrix(); controls.update(); };
-window.__set = (o = {}) => { if (o.mode) mode = o.mode; if (o.light) light = o.light; if (o.scheme) { schemeKey = o.scheme; S = SCHEMES[o.scheme]; } if (o.view) setView(o.view); apply(); };
+window.__set = (o = {}) => { if (o.east) eastKey = o.east; if (o.mode) mode = o.mode; if (o.light) light = o.light; if (o.scheme) { schemeKey = o.scheme; S = SCHEMES[o.scheme]; } if (o.view) setView(o.view); apply(); };
 
 // ---------- hover ----------
 const ray = new T.Raycaster(), mouse = new T.Vector2(), info = document.getElementById("info");
