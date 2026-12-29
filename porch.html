@@ -93,7 +93,9 @@ ul.notes li { margin-bottom: 6px; }
 table.t { width: 100%; border-collapse: collapse; font-size: 12px; }
 table.t td { padding: 4px 4px; border-top: 1px solid var(--cp-border); vertical-align: top; }
 table.t td:last-child { text-align: right; white-space: nowrap; color: var(--cp-text-muted); }
-#schemeNote, #extrasNote { margin-top: 8px; font-size: 12px; color: var(--cp-text-muted); }
+#schemeNote, #extrasNote, #privNote { margin-top: 8px; font-size: 12px; color: var(--cp-text-muted); }
+#privNote b { color: var(--cp-text); }
+#privNote a { color: var(--cp-accent); }
 #layoutNote { margin-top: 8px; font-size: 12.5px; }
 #layoutNote b { color: var(--cp-accent); }
 #extras label.tg { margin: 0 14px 6px 0; }
@@ -126,7 +128,7 @@ table.t td:last-child { text-align: right; white-space: nowrap; color: var(--cp-
 <div id="viewport"><div id="labels"></div><div id="badge"></div><div id="info"></div><div id="hint">drag to orbit · right-drag to pan · scroll to zoom · hover for materials</div></div>
 <aside id="side">
   <h1>Back porch – cozy study + lounge</h1>
-  <div class="muted small">A concept mockup of the enclosed back porch (13′ N–S × 10′ W–E inside, one step down from the laundry). It's separate from the house models. <b>The broken-tile mosaic floor is untouched</b>: same pattern, same size, no rug over it. The walls, windows and ceiling are rebuilt around it: two big windows across the east wall, and an insulated glass door in place of the storm door. The <b>Layout</b> buttons swap whole-room arrangements, and the <b>Extras</b> add pieces on top. Furniture sizes are real; window sizes and finishes are proposals.</div>
+  <div class="muted small">A concept mockup of the enclosed back porch (13′ N–S × 10′ W–E inside, one step down from the laundry). It's separate from the house models. <b>The broken-tile mosaic floor is untouched</b>: same pattern, same size, no rug over it. The walls, windows and ceiling are rebuilt around it: two big windows across the east wall, and an insulated glass door in place of the storm door. The <b>Layout</b> buttons swap whole-room arrangements, the <b>Extras</b> add pieces on top, and <b>Night privacy</b> tries shades, smart film and yard lights. Furniture sizes are real; window sizes and finishes are proposals.</div>
   <h2>Controls</h2>
   <div class="row">
     <span>Mode</span><div class="btns" id="modes"></div>
@@ -140,6 +142,13 @@ table.t td:last-child { text-align: right; white-space: nowrap; color: var(--cp-
   <h2>Extras</h2>
   <div id="extras"></div>
   <div id="extrasNote"></div>
+  <h2>Night privacy</h2>
+  <div class="row">
+    <span>Shades</span><div class="btns" id="shades"></div>
+    <span>Film</span><div class="btns" id="film"></div>
+    <span>Yard</span><div class="btns" id="yard"></div>
+  </div>
+  <div id="privNote"></div>
   <div style="margin-top:10px"><label class="tg"><input type="checkbox" id="tgLabels" checked> Callouts</label> &nbsp; <label class="tg"><input type="checkbox" id="tgCut" checked> Cut the walls at 4′ from above</label></div>
   <h2>Views</h2>
   <div class="btns" id="views"></div>
@@ -170,7 +179,8 @@ table.t td:last-child { text-align: right; white-space: nowrap; color: var(--cp-
     <li><b>The east-wall framing.</b> That wall is already post-and-beam: a 7′ 4x4 post at each corner and a 4x4 (maybe 4x6) beam across the top. The windows are infill, so no new headers are needed. Frame up to the beam between the windows and tight against each one, so the longest unsupported span is a single window's width. That beam is far too small to span the full 13′ on its own (rough check: a 4x4 is about 5× over and a 4x6 about 2× over), so the old window framing is probably helping hold the roof up now. Before tearing out the old windows, shore the roof with a temporary stud wall just inside, and check the beam for sag and the post bottoms for rot. The new framing between the windows needs solid bearing on the sill or foundation below.</li>
     <li><b>East wall: two 64″ × 61″ windows (chosen).</b> About 12″ of wall is left at each end, and the post between them lands where the daybed starts. The sills sit at about 18″, so they won't line up with the north and south windows (27″). The mattress (20″) hides the bottom inch or two. With framing on both sides of each window, the beam's longest span is one 64″ opening (about 5⅓′). Rough check: that works even if it's a 4x4 (about 80% of its limit, with about 3/16″ of sag), and a 4x6 has lots of margin. Leave the normal shim gap above each window so the beam can't press on the frame.</li>
     <li><b>Stairs: the screen stays.</b> A lift-up floor hatch over the stairs would work, but the oak screen keeps the stairs open, and the basement only gets a few visits a year. The basement has only electric equipment (water heater, well, plumbing), with nothing that burns fuel, so the solid insulated basement door is fine.</li>
-    <li><b>Reading light + the glow strip (no valance).</b> The ceiling stays open over the daybed. Two 3″ recessed gimbals, one over each end, tilt to aim at a book; use IC-rated, airtight ones since they sit in an insulated ceiling. The glow strip is an aluminum LED channel with a frosted lens, recessed into the oak about 4″ off the east wall for the full 13′, with its driver in an accessible spot. Rough it in before the ceiling boards go up. At night, dim it low or close the blinds, or the glass will mirror the strip.</li>
+    <li><b>Reading light + the glow strip (no valance).</b> The ceiling stays open over the daybed. Two 3″ recessed gimbals, one over each end, tilt to aim at a book; use IC-rated, airtight ones since they sit in an insulated ceiling. The glow strip is an aluminum LED channel with a frosted lens, recessed into the oak about 4″ off the east wall for the full 13′, with its driver in an accessible spot. Rough it in before the ceiling boards go up. At night, dim it low or lower the shades, or the glass will mirror the strip.</li>
+    <li><b>Night privacy</b> (try the <b>Night privacy</b> toggles in Evening, from the yard). After dark the lit room is a stage from outside and a black mirror from inside. One-way mirror film doesn't help, because it flips at night. The three picks: <b>top-down/bottom-up cellular shades</b> (my pick: room-darkening, inside-mounted on all 7 windows; ≈$700–1,800, or ≈$1.5–3k motorized, e.g. SmartWings on Home Assistant, set to drop to Top-down at sunset), <b>smart film</b> on the east pair (frosted at a switch, ≈$2–5k, the splurge), and <b>warm yard uplights</b> (≈$150–500, so you see out instead of your reflection). The back door's between-glass blinds cover the door. Other ways to get there: linen drapes on a ceiling track (soft, but they stack over the window wall), woven-wood Roman shades with a privacy liner, between-glass blinds in the new windows too, frosted film on just the bottom 3–4′, an exterior cedar slat screen, an evergreen hedge, or keeping the inside light low (the glow strip dimmed) so the room isn't a lit box.</li>
     <li><b>The chest freezer moves out</b>: to the laundry, garage or shop. The dirt basement's steep steps rule it out down there.</li>
     <li><b>Heat + cool.</b> A 9k BTU mini-split (drawn) covers about 130 sq ft easily. A ceiling cassette in the oak would hide it but costs more. An electric baseboard is the cheap option, but it gives no cooling.</li>
     <li><b>The floor stays cold-ish.</b> It's tile over the foundation, so in winter add slippers, not a rug, or a heated mat under the desk.</li>
@@ -1408,6 +1418,13 @@ const TEX = {
     }
     noise(g, rnd, w, h, 2500, 0.22, ["#ffffff", "#3a2a20"]);
   }),
+  // cellular shade fabric: ≈1½″ cells (8 per foot) – white, so it multiplies the fabric color
+  cell: ctex(256, 256, (g, rnd, w, h) => {
+    const n = 8, b = h / n;
+    for (let i = 0; i < n; i++) { const gr = g.createLinearGradient(0, i * b, 0, (i + 1) * b); gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.75, "#eeeeee"); gr.addColorStop(1, "#bdbdbd"); g.fillStyle = gr; g.fillRect(0, i * b, w, b); }
+  }),
+  // between-glass blind slats, 1″ apart
+  slat: ctex(128, 256, (g, rnd, w, h) => { const n = 12, b = h / n; g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h); g.fillStyle = "#b0b0b0"; for (let i = 1; i <= n; i++) g.fillRect(0, i * b - 2, w, 2); }),
 };
 
 // ---------- wall schemes ----------
@@ -1420,6 +1437,7 @@ const SCHEMES = {
     note: "Iron Ore, drenched: near-black, the same as every door in the house. The floor and the oak carry all the color. Best at night; the darkest by day." },
 };
 let mode = "Work", light = "Day", S = SCHEMES.green, schemeKey = "green", eastKey = "pair";
+let shades = ["open", "topdown", "closed"].includes(Q.get("shades")) ? Q.get("shades") : "open", film = Q.get("film") === "frosted" ? "frosted" : "clear", yard = Q.get("yard") === "on" ? "on" : "off";
 const mat = (hex, extra = {}) => new T.MeshStandardMaterial({ color: lin(hex), roughness: 0.85, metalness: 0, ...extra });
 const tmat = (map, extra = {}) => new T.MeshStandardMaterial({ color: 0xffffff, map, roughness: 0.8, ...extra });
 const M = {
@@ -1439,11 +1457,14 @@ const M = {
   candle: mat("#efe7da", { roughness: 1, emissive: lin("#ff9a40"), emissiveIntensity: 0 }),
   book1: mat("#7a3a26"), book2: mat("#c9bda9"), book3: mat("#3d4a3f"), book4: mat("#2b2b2d"),
   tree: mat("#55703f", { roughness: 1 }), trunk: mat("#5b4636", { roughness: 1 }), white: mat("#f1eee6"),
+  cell: tmat(TEX.cell, { color: lin("#d6ccba"), roughness: 1 }), rail: mat("#cbc1af", { roughness: 0.6 }), blind: tmat(TEX.slat, { color: lin("#e4ded2"), roughness: 0.8 }),
+  frost: mat("#eef1f2", { roughness: 0.9, transparent: true, opacity: 0.93, depthWrite: false, emissive: lin("#ffffff"), emissiveIntensity: 0 }),
+  uplens: mat("#fff0d8", { roughness: 1, emissive: lin("#ffbf73"), emissiveIntensity: 0 }),
 };
 // the house wall + laundry door keep their own materials so the cutaway (porch walls clipped at 4 ft from above) leaves them standing
 Object.assign(M, { house: mat("#8d8a83"), houseCap: mat("#2a2a2c"), trimH: mat("#5e6259", { roughness: 0.6 }), glassH: M.glass.clone(), xdoor: M.door.clone() });
 const CUT = new T.Plane(new T.Vector3(0, -1, 0), 1e6);
-for (const m of [M.ext, M.paint, M.trim, M.cap, M.frame, M.glass, M.xdoor]) { m.clippingPlanes = [CUT]; m.clipShadows = true; m.side = T.DoubleSide; }
+for (const m of [M.ext, M.paint, M.trim, M.cap, M.frame, M.glass, M.xdoor, M.cell, M.rail, M.blind, M.frost]) { m.clippingPlanes = [CUT]; m.clipShadows = true; m.side = T.DoubleSide; }
 const uvScale = (m, ft) => {   // keep textures life-size on every box face
   const g = m.geometry, p = g.parameters, uv = g.attributes.uv;
   const sz = [[p.depth, p.height], [p.depth, p.height], [p.width, p.depth], [p.width, p.depth], [p.width, p.height], [p.width, p.height]];
@@ -1492,7 +1513,8 @@ const wallInfo = () => I("Walls, trim + baseboard – drenched", `${S.name} · $
 for (const [x0, x1, z0, z1] of [[-30, 70, -60, ZO], [-30, 70, HZ0 + 0.6, 40], [-30, XO0, ZO, HZ0], [XO1, 70, ZO, HZ0]]) blk(x0, x1, GR - 0.3, GR, z0, z1, M.grass, {}, 12);
 blk(-2, 40, GR, 8.6, HZ0, HZ0 + 1.2, M.house);                                   // the house's east wall beyond the porch (exterior)
 blk(-2, 40, 8.6, 8.8, HZ0 - 0.6, HZ0 + 1.2, M.houseCap);
-for (const [x, z, r, h] of [[2, -26, 4, 13], [16, -34, 5.5, 16], [30, -27, 4.5, 12], [44, -18, 4, 11], [-6, -16, 3.5, 10], [24, -46, 6, 18]]) {
+const TREES = [[2, -26, 4, 13], [16, -34, 5.5, 16], [30, -27, 4.5, 12], [44, -18, 4, 11], [-6, -16, 3.5, 10], [24, -46, 6, 18]];   // [x, z, canopy radius, height]
+for (const [x, z, r, h] of TREES) {
   cyl(x, z, GR, GR + h * 0.45, 0.45, M.trunk);
   const s = new T.Mesh(new T.SphereGeometry(r, 18, 12), M.tree); s.position.set(x, GR + h * 0.62, z); s.castShadow = true; scene.add(s);
 }
@@ -1601,6 +1623,30 @@ blk(dx + 0.07, dx + 0.22, BPY + 3.0, BPY + 3.07, BPD[0] + 0.15, BPD[0] + 0.6, M.
 blk(dx - 0.12, dx - 0.07, BPY + 3.55, BPY + 3.75, BPD[0] + 0.18, BPD[0] + 0.32, M.black, SD);   // deadbolt
 
 for (const [i, h] of [[0, 2 / 3], [1, 1 / 3]]) blk(XO1 + i, XO1 + i + 1, GR, GR + (BPY - GR) * h, BPD[0] - 0.5, HZ0 - 0.1, M.found);
+
+// ---------- night privacy: top-down/bottom-up cellular shades (inside mount) on all 7 windows, the door's between-glass blinds, smart film on the east pair ----------
+const SHI = I("Cellular shade – top-down/bottom-up", "room-darkening double cell, linen, inside mount (the 2×6 walls leave a deep enough recess) – drop the top rail for sky + privacy, or close it all; ≈$100–250 a window, motorized ≈$250–450");
+const SHY = BPY + 4.75;   // top-down: the top rail sits ≈4′-9″ off the floor – above a seated or reclining head
+const SHG = { open: new T.Group(), topdown: new T.Group(), closed: new T.Group() };
+for (const g of Object.values(SHG)) scene.add(g);
+const shadeAt = (axis, p0, p1, a, b, s, h) => {   // p0..p1: the fabric's depth, just inside the glass
+  const bx = (y0, y1, m, d, g) => axis === "x" ? blk(a + 0.02, b - 0.02, y0, y1, p0 - d, p1 + d, m, SHI, m === M.cell ? 1 : 0, g)
+                                               : blk(p0 - d, p1 + d, y0, y1, a + 0.02, b - 0.02, m, SHI, m === M.cell ? 1 : 0, g);
+  const hr = h - 0.12;
+  for (const [k, yT, yB] of [["open", hr, hr - 0.27], ["topdown", SHY, s + 0.05], ["closed", hr, s + 0.05]]) {
+    bx(hr, h, M.rail, 0.02, SHG[k]);              // headrail
+    bx(yT - 0.05, yT, M.rail, 0.01, SHG[k]);      // top rail
+    bx(yB, yT - 0.05, M.cell, 0, SHG[k]);         // fabric
+    bx(yB - 0.05, yB, M.rail, 0.01, SHG[k]);      // bottom rail
+  }
+};
+for (const w of WINE.pair) shadeAt("x", BPR.z0 - 0.06, BPR.z0 - 0.02, ...w);
+for (const w of WIN.N) shadeAt("z", BPR.x0 - 0.06, BPR.x0 - 0.02, ...w);
+for (const w of WIN.S) shadeAt("z", BPR.x1 + 0.02, BPR.x1 + 0.06, ...w);
+const doorBlind = blk(dx - 0.008, dx + 0.008, BPY + 0.9, dTop - st - 0.05, BPD[0] + st + 0.05, BPD[1] - st - 0.05, M.blind,
+  I("Back door – blinds between the glass", "lift + tilt blinds sealed inside the door's glass: no cords, nothing to dust – tilted shut at night (≈$150–300 more on the door)"), 1);
+const eastGlass = EVER.pair.filter(m => m.material === M.glass);
+const FILMI = I("Smart film (PDLC) – frosted", "switchable privacy film on the two east windows: frosted or clear at a switch (or Home Assistant) – light still comes through, shapes don't; ≈$2–5k for the pair");
 
 // ---------- ceiling: white-oak tongue + groove following the slope ----------
 const CLI = I("Ceiling – white-oak tongue + groove", "5¼″ boards, matte clear finish, following the slope (≈8′ → ≈7′-3″); 4 slim 2700K wafer lights + an LED glow strip along the east edge");
@@ -1957,6 +2003,23 @@ pt("candle", NK.x1 - 0.85, BPY + 2.3, NK.z1 + 0.55, 4, 0xff9a40);
 pt("steps", bcx, BPY - 2.5, -3, 8, K27);
 pt("screen", DK.x0 + 1.4, DK.y + 1.3, mz, 4, 0x9fb4d0);
 const LAMPON = mat("#1c1c1e", { emissive: lin("#ffe5c8"), emissiveIntensity: 0.2 });
+const PNOTE = {
+  open: "<b>Shades open</b>: stacked in the window heads (≈3″), so the view is untouched. At night with the lights on, anyone in the yard sees the whole room.",
+  topdown: "<b>Top-down</b>: the top rail drops to ≈4′-9″ off the floor and the bottom rail stays on the sill. Sitting or lying down you're below the line and still see sky and treetops; from the yard they see the lit ceiling, not you. The back door's between-glass blinds tilt shut.",
+  closed: "<b>Closed</b>: room-darkening fabric on all 7 windows, and the door's between-glass blinds tilted shut. From the yard, just a faint glow at the edges. Cellular shades also insulate the glass, so the room holds its heat on winter nights.",
+  frosted: "<b>Smart film on</b>: the east pair turns frosted at a switch (or from Home Assistant at sunset). It glows like a paper lantern from outside, but no shapes come through, and daylight still gets in. ≈$2–5k for the pair; the north + south windows still rely on the shades.",
+  yard: "<b>Yard uplights</b>: three warm uplights wash the nearest east-yard trees. With light outside, the glass stops turning into a black mirror, so you see the yard, and the room is no longer the only bright thing out there. They don't hide you on their own, so pair them with Top-down. ≈$150–500 for a low-voltage kit.",
+};
+// yard uplights: a warm spot at the drip line of the three nearest east-yard trees, on the porch side, aimed into the canopy (evening only)
+const UPI = I("Yard uplight", "low-voltage LED spike light at the tree's drip line, 2700K, ≈5 W, on a dusk timer – washes the canopy so the yard isn't a black mirror at night; ≈$150–500 for a 3–4 light kit");
+const UPS = [];
+for (const [x, z, r, h] of TREES.slice(0, 3)) {
+  const fx = x + (E2X - x) * 0.15, fz = z + r + 1.2, cy = GR + h * 0.62;
+  cyl(fx, fz, GR, GR + 0.32, 0.15, M.black, UPI, 16);
+  cyl(fx, fz, GR + 0.32, GR + 0.34, 0.11, M.uplens, UPI, 16);
+  const sp = new T.SpotLight(K27, 0, h * 1.8, 0.5, 0.55, 2);
+  sp.position.set(fx, GR + 0.4, fz); sp.target.position.set(x, cy, z); scene.add(sp, sp.target); UPS.push(sp);
+}
 function apply() {
   const eve = light === "Evening", work = mode === "Work";
   hemi.intensity = eve ? 0.06 : 0.75; sun.intensity = eve ? 0 : 1.05; sun.castShadow = !eve;
@@ -1986,10 +2049,20 @@ function apply() {
   M.candle.emissiveIntensity = eve && !work ? 1.4 : 0;
   M.screen.emissiveIntensity = work ? (eve ? 0.5 : 0.15) : 0;
   for (const h of lampHeads) h.material = work ? LAMPON : M.black; LAMPON.emissiveIntensity = eve ? 0.6 : 0.2;
-  renderer.toneMappingExposure = eve ? 1.35 : 1.0;
   for (const o of workOnly) o.visible = work;
   for (const o of relaxOnly) o.visible = !work;
   for (const [k, ms] of Object.entries(EVER)) for (const m of ms) m.visible = k === eastKey;
+  for (const [k, g] of Object.entries(SHG)) g.visible = k === shades;
+  doorBlind.visible = shades !== "open";
+  const frosted = film === "frosted";
+  for (const m of eastGlass) { m.material = frosted ? M.frost : M.glass; m.userData = frosted ? FILMI : WINF2; }
+  M.frost.emissive.copy(lin(eve ? "#ffd2a0" : "#ffffff")); M.frost.emissiveIntensity = eve ? (work ? 0.3 : 0.22) : 0.3;
+  const up = eve && yard === "on";
+  for (const s of UPS) s.intensity = up ? 4 : 0;
+  M.uplens.emissiveIntensity = up ? 1.6 : 0;
+  for (const [id, v] of [["shades", shades], ["film", film], ["yard", yard]]) document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle("active", b.dataset.k === v));
+  document.getElementById("privNote").innerHTML = [PNOTE[shades], frosted && PNOTE.frosted, yard === "on" && PNOTE.yard + (eve ? "" : " They're on a dusk timer, so switch Light to <b>Evening</b> to see them."),
+    `<a href="#" id="pYard">See it at night from the yard →</a>`].filter(Boolean).join("<br>");
   WIN.E = WINE[eastKey]; drawPlan();
   document.querySelectorAll("#east button").forEach(b => b.classList.toggle("active", b.dataset.k === eastKey));
   let [cx, cz, ry] = LY.chair[mode];
@@ -2009,7 +2082,8 @@ function apply() {
   document.querySelectorAll("#lights button").forEach(b => b.classList.toggle("active", b.dataset.k === light));
   document.querySelectorAll("#schemes button").forEach(b => b.classList.toggle("active", b.dataset.k === schemeKey));
   document.getElementById("schemeNote").textContent = S.note;
-  document.getElementById("badge").textContent = `${LY.name} · ${mode} · ${S.name} ${S.code} · ${light}`;
+  const priv = [shades !== "open" && `shades ${shades === "topdown" ? "top-down" : "closed"}`, frosted && "film frosted", yard === "on" && "yard lights"].filter(Boolean);
+  document.getElementById("badge").textContent = `${LY.name} · ${mode} · ${S.name} ${S.code} · ${light}${priv.length ? " · " + priv.join(" · ") : ""}`;
   renderPal();
 }
 const mkBtns = (id, items, onClick) => { const el = document.getElementById(id); for (const [k, label] of items) { const b = document.createElement("button"); b.dataset.k = k; b.textContent = label; b.onclick = () => onClick(k); el.appendChild(b); } };
@@ -2017,6 +2091,9 @@ mkBtns("modes", [["Relax", "Relax"], ["Work", "Work"]], k => { mode = k; apply()
 mkBtns("schemes", Object.entries(SCHEMES).map(([k, s]) => [k, s.name]), k => { schemeKey = k; S = SCHEMES[k]; apply(); });
 mkBtns("lights", [["Day", "Day"], ["Evening", "Evening"]], k => { light = k; apply(); });
 mkBtns("layouts", Object.entries(LAYOUTS).map(([k, l]) => [k, l.name]), k => { layout = k; apply(); });
+mkBtns("shades", [["open", "Open"], ["topdown", "Top-down"], ["closed", "Closed"]], k => { shades = k; apply(); });
+mkBtns("film", [["clear", "Clear"], ["frosted", "Frosted (east pair)"]], k => { film = k; apply(); });
+mkBtns("yard", [["off", "Off"], ["on", "Uplights"]], k => { yard = k; apply(); });
 const XCB = {};
 for (const [k, n] of Object.entries(XNAME)) { const l = document.createElement("label"); l.className = "tg"; l.innerHTML = `<input type="checkbox"> ${n}`; const cb = l.firstChild; cb.onchange = () => { XT[k] = cb.checked ? 1 : 0; apply(); }; document.getElementById("extras").appendChild(l); XCB[k] = cb; }
 
@@ -2036,13 +2113,15 @@ function renderPal() {
 }
 document.getElementById("lighting").innerHTML = [
   ["LED glow strip, recessed along the east edge of the ceiling", "2700K → 2200K"], ["2 gimbal reading lights over the daybed", "2700K"], ["4 ceiling wafers, dimmed", "2700–3000K"],
-  ["Desk task lamp", "3000–3500K"], ["Stair step lights, motion sensor", "2700K"], ["Candles, Relax only", "≈1800K"],
+  ["Desk task lamp", "3000–3500K"], ["Stair step lights, motion sensor", "2700K"], ["Candles, Relax only", "≈1800K"], ["Yard uplights on 3 east-yard trees, dusk timer", "2700K"],
 ].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
 document.getElementById("budget").innerHTML = [
   ["Windows – 7 new black units (2 big east + 3 north + 2 south)", "$4,000–8,500"], ["Insulated full-glass back door + hardware", "$700–1,800"], ["Insulation, drywall, paint", "$800–1,500"],
   ["Oak T&G ceiling (≈130 sq ft)", "$600–1,500"], ["Slat screen + desk (white oak)", "$600–1,200"], ["Daybed nook + twin mattress + cushions", "$900–2,000"],
   ["Mini-split, 9k BTU DIY kit", "$1,300–2,000"], ["Lighting + electrical (incl. the 13′ glow strip + gimbals)", "$500–1,200"], ["Chair, side table, textiles, plants", "$800–2,000"], ["East-wall framing between the windows + temporary shoring", "$150–400"],
-  ["<b>All in</b>", "<b>≈$10k–22k</b>"],
+  ["Cellular shades, top-down/bottom-up, room-darkening – 7 windows (motorized: $1,500–3,000)", "$700–1,800"], ["Yard uplights, low-voltage kit (3–4 lights + timer)", "$150–500"],
+  ["<b>All in</b>", "<b>≈$11k–24k</b>"],
+  ["Optional: smart film on the east pair (not in the total)", "$2,000–5,000"],
 ].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
 // plan (north up, house wall on the left): px = (−z) · s + ox, py = (x − x0) · s + oy
 function drawPlan() {
@@ -2147,6 +2226,7 @@ const VIEWS = {
   "Screen + landing": [[12.25, 5.1, -9.55], [18.6, 0.6, -2.6], 68],
   "East windows": [[19.4, 4.6, -0.45], [18.3, 2.3, -10], 76],
   "House wall": [[22.6, 4.0, -9.3], [19.0, 2.6, 0], 64],
+  "From the yard": [[19.0, 3.2, -29.5], [18.4, 2.2, -9], 44],   // standing in the yard ≈20′ out, eye height
   "Plan": [[18.4, 46, -5.0], [18.39, 0, -5.0], 26],   // north up, the house on the left – same as the drawn plan
 };
 mkBtns("views", Object.keys(VIEWS).map(k => [k, k]), k => setView(k));
@@ -2155,7 +2235,8 @@ function setView(k) {
   document.querySelectorAll("#views button").forEach(b => b.classList.toggle("active", b.dataset.k === k));
 }
 window.__cam = (p, t, fov = 40) => { camera.position.set(...p); controls.target.set(...t); camera.fov = fov; camera.updateProjectionMatrix(); controls.update(); };
-window.__set = (o = {}) => { if (o.layout) layout = o.layout; if (o.extras) for (const k in XT) XT[k] = o.extras.includes(k) ? 1 : 0; if (o.mode) mode = o.mode; if (o.light) light = o.light; if (o.scheme) { schemeKey = o.scheme; S = SCHEMES[o.scheme]; } if (o.view) setView(o.view); apply(); };
+window.__set = (o = {}) => { if (o.layout) layout = o.layout; if (o.extras) for (const k in XT) XT[k] = o.extras.includes(k) ? 1 : 0; if (o.mode) mode = o.mode; if (o.light) light = o.light; if (o.scheme) { schemeKey = o.scheme; S = SCHEMES[o.scheme]; } if (o.shades) shades = o.shades; if (o.film) film = o.film; if (o.yard) yard = o.yard; if (o.view) setView(o.view); apply(); };
+document.getElementById("privNote").addEventListener("click", e => { if (e.target.id !== "pYard") return; e.preventDefault(); light = "Evening"; apply(); setView("From the yard"); });
 
 // ---------- hover ----------
 const ray = new T.Raycaster(), mouse = new T.Vector2(), info = document.getElementById("info");
@@ -2188,12 +2269,14 @@ function tick() {
   controls.update();
   const p = camera.position;
   const inside = p.x > BPR.x0 - 0.3 && p.x < BPR.x1 + 0.3 && p.z > BPR.z0 - 0.3 && p.z < HZ0 + 0.3 && p.y < CY(Math.min(p.z, HZ0));
-  for (const c of ceilings) c.visible = inside;
-  CUT.constant = tgCut.checked && !inside && p.y > BPY + 9 ? BPY + 4.2 : 1e6;
+  const low = p.y < BPY + 9;   // eye-level outside (the yard view): keep the ceiling as the roof, no cutaway, no callouts
+  for (const c of ceilings) c.visible = inside || low;
+  CUT.constant = tgCut.checked && !inside && !low ? BPY + 4.2 : 1e6;
+  renderer.toneMappingExposure = light === "Evening" ? (low && !inside ? 1.9 : 1.35) : 1.0;   // outside at night your eyes adapt to the dark, so a lit window reads brighter
   const w = vp.clientWidth, h = vp.clientHeight;
   for (const l of LBL) {
     v3.copy(l.p).project(camera);
-    const show = tgL.checked && !inside && v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
+    const show = tgL.checked && !inside && !low && v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
     l.d.style.display = show ? "block" : "none";
     if (show) { l.d.style.left = `${(v3.x + 1) / 2 * w}px`; l.d.style.top = `${(1 - v3.y) / 2 * h}px`; }
   }
