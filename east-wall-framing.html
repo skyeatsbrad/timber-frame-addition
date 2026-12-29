@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back porch · east wall framing</title>
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font: 15px/1.5 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 16px 16px 48px; }
+h1 { font-size: 1.5rem; margin: 6px 0 4px; }
+h2 { font-size: 1.1rem; margin: 0 0 8px; }
+h3 { font-size: .95rem; margin: 14px 0 6px; }
+a { color: var(--cp-link); }
+.sub, .muted { color: var(--cp-text-muted); }
+.small { font-size: .86rem; }
+.card { background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; padding: 16px; margin: 14px 0; box-shadow: 0 0 2px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.14); }
+.inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px 16px; }
+.field label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+.field input, .field select { width: 100%; padding: 8px 10px; border-radius: .625rem; border: 1px solid var(--cp-border-strong); background: var(--cp-surface-soft); color: var(--cp-text); font: inherit; }
+.field input:focus, .field select:focus { outline: 2px solid var(--cp-accent); outline-offset: 1px; }
+.field input.bad { border-color: var(--cp-danger); outline-color: var(--cp-danger); }
+.field .hint { font-size: .8rem; color: var(--cp-text-muted); margin-top: 3px; }
+.two { display: flex; gap: 8px; align-items: center; }
+.two span { color: var(--cp-text-muted); }
+.btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+button { font: inherit; font-size: .88rem; padding: 6px 12px; border-radius: .625rem; border: 1px solid var(--cp-border-strong); background: var(--cp-surface-soft); color: var(--cp-text); cursor: pointer; }
+button:hover { border-color: var(--cp-accent); color: var(--cp-accent); }
+.banner { margin-top: 12px; padding: 10px 12px; border-radius: .625rem; background: var(--cp-accent-soft); border: 1px solid var(--cp-highlight); }
+.banner.warn { background: color-mix(in srgb, var(--cp-warning) 14%, var(--cp-surface)); border-color: var(--cp-warning); }
+.banner.err { background: color-mix(in srgb, var(--cp-danger) 12%, var(--cp-surface)); border-color: var(--cp-danger); }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+svg.dwg { display: block; width: 100%; min-width: 780px; height: auto; }
+.swipe { display: none; margin: 0 0 6px; }
+@media (max-width: 820px) { .swipe { display: block; } }
+@media (max-width: 600px) {
+  #cuts, #cuts tbody, #shop, #shop tbody { display: block; }
+  #cuts tr, #shop tr { display: grid; column-gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--cp-border); }
+  #cuts tr { grid-template-columns: 24px 1fr auto auto; }
+  #shop tr { grid-template-columns: 1fr auto; }
+  #cuts td, #cuts th, #shop td, #shop th { border: 0; padding: 2px 0; }
+  #cuts td:last-child, #shop td:last-child { grid-column: 2 / -1; color: var(--cp-text-muted); font-size: .85rem; }
+  #shop td:last-child { grid-column: 1 / -1; }
+  #cuts th:last-child, #shop th:last-child, #shop td:empty { display: none; }
+}
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--cp-border); vertical-align: top; }
+th { color: var(--cp-text-muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
+td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.grp td { font-weight: 700; color: var(--cp-accent); border-bottom: 1px solid var(--cp-border-strong); padding-top: 14px; }
+.tagc { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--cp-accent); color: var(--cp-accent-fg); font-weight: 700; font-size: .75rem; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@media (max-width: 880px) { .grid2 { grid-template-columns: 1fr; } }
+ol, ul { padding-left: 22px; margin: 6px 0; }
+li { margin: 5px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .84rem; margin-top: 10px; color: var(--cp-text-muted); }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; border: 1px solid var(--cp-border-strong); }
+.sw.pt { background: color-mix(in srgb, var(--cp-success) 40%, var(--cp-surface)); }
+.sw.new { background: color-mix(in srgb, var(--cp-warning) 32%, var(--cp-surface)); }
+.sw.old { background: repeating-linear-gradient(45deg, var(--cp-surface-soft) 0 3px, var(--cp-border-strong) 3px 4px); }
+.sw.ro { border: 2px dashed var(--cp-accent); background: var(--cp-accent-soft); }
+.sw.anc { background: var(--cp-danger); border-radius: 50%; width: 10px; height: 10px; vertical-align: 0; }
+/* drawing */
+.m-pt { fill: color-mix(in srgb, var(--cp-success) 30%, var(--cp-surface)); stroke: var(--cp-text); stroke-width: .2; }
+.m-post { fill: color-mix(in srgb, var(--cp-success) 48%, var(--cp-surface)); stroke: var(--cp-text); stroke-width: .2; }
+.m-new { fill: color-mix(in srgb, var(--cp-warning) 32%, var(--cp-surface)); stroke: var(--cp-text); stroke-width: .2; }
+.m-extra { fill: color-mix(in srgb, var(--cp-warning) 60%, var(--cp-surface)); stroke: var(--cp-text); stroke-width: .2; }
+.m-oldbg { fill: var(--cp-surface-soft); }
+.m-old { fill: url(#hatch); stroke: var(--cp-text-muted); stroke-width: .2; }
+.m-slab { fill: url(#hatch2); }
+.hl { stroke: var(--cp-border-strong); stroke-width: .28; }
+.ro { fill: none; stroke: var(--cp-accent); stroke-width: .35; stroke-dasharray: 1.6 1; }
+.glass { fill: var(--cp-accent-soft); stroke: var(--cp-accent); stroke-width: .12; }
+.dim { stroke: var(--cp-text-muted); stroke-width: .16; fill: none; }
+.tick { stroke: var(--cp-text); stroke-width: .3; }
+.lead { stroke: var(--cp-accent); stroke-width: .2; }
+svg text { font-family: "Segoe UI", Aptos, Calibri, -apple-system, sans-serif; }
+.dimt { font-size: 2.6px; fill: var(--cp-text); }
+.lbl { font-size: 2.3px; fill: var(--cp-text); }
+.lbl.m { fill: var(--cp-text-muted); }
+.lbl.big { font-size: 3.1px; font-weight: 600; }
+.lbl.acc { fill: var(--cp-accent); font-weight: 600; }
+.tag circle { fill: var(--cp-accent); }
+.tag text { fill: var(--cp-accent-fg); font-size: 2.3px; font-weight: 700; }
+.anc { fill: var(--cp-danger); }
+.sheet { fill: color-mix(in srgb, var(--cp-warning) 14%, var(--cp-surface)); stroke: var(--cp-text); stroke-width: .4; }
+.cut { fill: var(--cp-surface); stroke: var(--cp-accent); stroke-dasharray: 1.6 1; stroke-width: .3; }
+.ghost { fill: none; stroke: var(--cp-border-strong); stroke-width: .18; stroke-dasharray: .8 .6; }
+.joint { stroke: var(--cp-accent); stroke-width: .5; }
+body.stale main > section.card:not(.noprint-inputs), body.stale main > .grid2 { opacity: .3; filter: grayscale(1); pointer-events: none; }
+@media print {
+  body { background: none; font-size: 12px; }
+  .card { box-shadow: none; break-inside: avoid; }
+  .noprint { display: none !important; }
+  svg.dwg { min-width: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Back porch · east wall framing</h1>
+  <p class="sub">Two 64″ × 61″ windows, centered between the 4x4 corner posts, under the existing beam. The beam is the header: studs go tight to each window and up to the beam, so it never spans more than one window. Type in your real measurements and the drawing, layout, cut list and shopping list all update. See it in the <a href="porch.html?east=pair" target="_blank" rel="noopener">porch mockup</a>.</p>
+
+  <section class="card noprint-inputs">
+    <h2>Measure first</h2>
+    <div class="inputs">
+      <div class="field"><label for="in-L">Clear between the posts</label><input id="in-L" inputmode="decimal" autocomplete="off"><div class="hint">Inside face to inside face, along the wall. Inches, or like <i>13′</i> or <i>155 3/4</i>. Check top and bottom; use the smaller.</div></div>
+      <div class="field"><label for="in-H">Slab to the underside of the beam</label><input id="in-H" inputmode="decimal" autocomplete="off"><div class="hint">At both posts and the middle; use the smallest. You'll still cut each stud to its own spot.</div></div>
+      <div class="field"><label for="in-beam">Beam size</label><select id="in-beam"><option value="4x4">4x4 (3½″ tall)</option><option value="4x6">4x6 (5½″ tall)</option></select><div class="hint">Measure it once the old wall is open.</div></div>
+      <div class="field"><label for="in-ww">Window size (width × height)</label><div class="two"><input id="in-ww" inputmode="decimal" autocomplete="off"><span>×</span><input id="in-wh" inputmode="decimal" autocomplete="off"></div><div class="hint">Off the window's label or install sheet.</div></div>
+      <div class="field"><label for="in-is">That size is the…</label><select id="in-is"><option value="unit">The window (RO is ½″ bigger)</option><option value="ro">The rough opening</option></select><div class="hint">Most labels list both. The rough opening (RO) is the framed hole.</div></div>
+      <div class="field"><label for="in-head">Window height</label><select id="in-head"><option value="filler">2x4 filler above (6′-7″ head)</option><option value="tight">Tight to the top plate (3½″ higher)</option></select><div class="hint">The filler lines the tops up with the other porch windows (6′-7″ with an 84″ beam).</div></div>
+      <div class="field"><label for="in-center">Between the windows</label><select id="in-center"><option value="3">3 studs (4½″)</option><option value="2">2 studs (3″)</option></select><div class="hint">3 gives each window's nailing fin room and a solid trim joint.</div></div>
+    </div>
+    <div class="btns noprint"><button id="reset" type="button">Reset to the plan's numbers</button><button id="print" type="button">Print / save as PDF</button></div>
+    <div id="banner" class="banner"></div>
+  </section>
+
+  <section class="card">
+    <h2>Framing, seen from inside (north on the left)</h2>
+    <p class="sub small" style="margin-top:-4px">The studs, packs and openings are mirror-symmetric, so it frames the same from either side. The cripples and anchors are laid out from the north end.</p>
+    <p class="small muted swipe">↔ Drag sideways to see the whole wall, or pinch to zoom.</p>
+    <div class="scroll" id="elev"></div>
+    <div class="legend"><span><i class="sw pt"></i>Pressure-treated (PT)</span><span><i class="sw new"></i>New 2x4</span><span><i class="sw old"></i>Existing beam</span><span><i class="sw ro"></i>Rough opening + window</span><span><i class="sw anc"></i>Concrete anchor</span><span><span class="tagc">D</span> tags match the cut list</span></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card"><h2>Plate layout</h2><p class="sub small" style="margin-top:-4px">Lay the plates side by side and mark both at once. Measure from each plate's north end. The bottom plate runs under the posts; the top plate fits between them.</p><div class="scroll"><table id="layout"></table></div></section>
+    <section class="card"><h2>Heights above the slab</h2><div class="scroll"><table id="heights"></table></div><div id="beamcheck" class="small muted" style="margin-top:10px"></div></section>
+  </div>
+
+  <section class="card"><h2>Cut list</h2><div class="scroll"><table id="cuts"></table></div><p class="small muted" id="cutnote"></p></section>
+
+  <section class="card"><h2>Shopping list</h2><div class="scroll"><table id="shop"></table></div></section>
+
+  <section class="card">
+    <h2>Sheathing, seen from outside (north on the right)</h2>
+    <p class="small muted swipe">↔ Drag sideways to see the whole wall.</p>
+    <div class="scroll" id="sheath"></div>
+    <p class="small" id="sheathnote"></p>
+  </section>
+
+  <section class="card"><h2>Order of work</h2><ol id="steps"></ol></section>
+
+  <div class="grid2">
+    <section class="card"><h2>Before you sheathe it</h2><ul id="rough"></ul></section>
+    <section class="card"><h2>Notes</h2><ul id="notes"></ul></section>
+  </div>
+</main>
+
+<script>
+const DEF = { L: "156", H: "84", beam: "4x4", ww: "64", wh: "61", is: "unit", head: "filler", center: "3" };
+const S = { ...DEF };
+const QS = new URLSearchParams(location.search);
+for (const k in DEF) if (QS.has(k)) S[k] = QS.get(k);
+const $ = (id) => document.getElementById(id);
+
+// ---------- formatting ----------
+const FR = ["", "¹⁄₁₆", "⅛", "³⁄₁₆", "¼", "⁵⁄₁₆", "⅜", "⁷⁄₁₆", "½", "⁹⁄₁₆", "⅝", "¹¹⁄₁₆", "¾", "¹³⁄₁₆", "⅞", "¹⁵⁄₁₆"];
+function fr(v, unit = "″") {
+  const neg = v < -1e-6, n = Math.round(Math.abs(v) * 16), w = Math.floor(n / 16), r = n % 16;
+  return (neg ? "−" : "") + (w || !r ? w : "") + FR[r] + unit;
+}
+function ftin(v) { const n = Math.round(v * 16) / 16, ft = Math.floor(n / 12); return `${ft}′-${fr(n - ft * 12)}`; }
+const both = (v) => (v >= 12 ? `${fr(v)} (${ftin(v)})` : fr(v));
+const rng = (a, b) => `${fr(a, "")} – ${fr(b)}`;
+function parseLen(s) {
+  s = String(s ?? "").trim().replace(/["″]|inches|inch|in\b/gi, "").replace(/[-–]/g, " ");
+  if (!s) return NaN;
+  let ft = 0;
+  const m = s.match(/^\s*(\d+(?:\.\d+)?)\s*['′]\s*(.*)$/);
+  if (m) { ft = +m[1]; s = m[2]; }
+  let inch = 0;
+  for (const t of s.trim().split(/\s+/).filter(Boolean)) {
+    const f = t.match(/^(\d+)\/(\d+)$/);
+    if (f && +f[2]) inch += +f[1] / +f[2];
+    else if (/^\d+(\.\d+)?$/.test(t)) inch += +t;
+    else return NaN;
+  }
+  return ft * 12 + inch;
+}
+
+// ---------- geometry (inches; x from the north end of the bottom plate, y up from the slab) ----------
+function calc() {
+  const P = 3.5, T = 1.5, D = 3;
+  const L = parseLen(S.L), Hb = parseLen(S.H), ww = parseLen(S.ww), wh = parseLen(S.wh);
+  const bad = { L: !(L >= 60 && L <= 360), H: !(Hb >= 60 && Hb <= 110), ww: !(ww >= 12 && ww <= 160), wh: !(wh >= 12 && wh <= 100) };
+  if (Object.values(bad).some(Boolean)) return { bad };
+  const nC = +S.center, C = nC * 1.5, bd = S.beam === "4x6" ? 5.5 : 3.5;
+  const unit = S.is === "unit";
+  const W = unit ? ww + 0.5 : ww, Hr = unit ? wh + 0.5 : wh, uW = W - 0.5, uH = Hr - 0.5;
+  const plate = L + 2 * P, end = (L - 2 * W - C) / 2, gap = end - D;
+  const fill = S.head === "filler" ? 3.5 : 0;
+  const tpB = Hb - T, roTop = tpB - fill, roBot = roTop - Hr, sillBot = roBot - 3, crip = sillBot - T;
+  const stud = Hb - 2 * T, post = Hb - T;
+  const errs = [];
+  if (gap < 0) errs.push(`The windows don't fit: two openings plus the studs need ${both(2 * W + C + 2 * D)} between the posts, and you have ${both(L)}.`);
+  if (crip < 3) errs.push(`The windows are too tall for this height: the cripples under the sills would be ${fr(crip)}. Pick “tight to the top plate”, or check the measurements.`);
+  if (errs.length) return { bad, errs };
+
+  const ro = [[P + end, P + end + W]];
+  ro.push([ro[0][1] + C, ro[0][1] + C + W]);
+  const full = [];   // [x1, x2, kind] full-height studs, bottom plate to top plate
+  full.push([ro[0][0] - 3, ro[0][0] - 1.5, "D"], [ro[0][0] - 1.5, ro[0][0], "D"]);
+  for (let i = 0; i < nC; i++) full.push([ro[0][1] + 1.5 * i, ro[0][1] + 1.5 * (i + 1), "E"]);
+  full.push([ro[1][1], ro[1][1] + 1.5, "D"], [ro[1][1] + 1.5, ro[1][1] + 3, "D"]);
+  const posts = [[0, P], [plate - P, plate]];
+  // end bays wider than a normal stud bay get studs on the 16″ layout
+  for (const [a, b] of [[P, ro[0][0] - 3], [ro[1][1] + 3, plate - P]]) {
+    if (b - a <= 14.5) continue;
+    for (let c = 16 * Math.ceil(a / 16); c < b; c += 16) if (c - 0.75 >= a + 1.5 && c + 0.75 <= b - 1.5) full.push([c - 0.75, c + 0.75, "S"]);
+  }
+  // cripples: one tight to each end of every sill, plus the 16″ layout from the north end
+  let crips = [];
+  for (const [a, b] of ro) {
+    crips.push([a, a + 1.5], [b - 1.5, b]);
+    for (let c = 16 * Math.ceil(a / 16); c < b; c += 16) if (c - 0.75 >= a + 2.5 && c + 0.75 <= b - 2.5) crips.push([c - 0.75, c + 0.75]);
+  }
+  // sheathing: 4′ sheets from the north end; every vertical joint has to land on framing
+  const joints = [];
+  for (let j = 48; j < plate - 0.75; j += 48) joints.push(j);
+  const covers = (j, arr) => arr.some(([a, b]) => j >= a + 0.375 && j <= b - 0.375);
+  for (const j of joints) {
+    const r = ro.find(([a, b]) => j > a && j < b);
+    if (r) { if (!covers(j, crips)) { crips = crips.filter(([a, b]) => b < j - 2.25 || a > j + 2.25 || a === r[0] || b === r[1]); crips.push([j - 0.75, j + 0.75]); } }
+    else if (!covers(j, [...full, ...posts])) full.push([j - 0.75, j + 0.75, "X"]);
+  }
+  full.sort((p, q) => p[0] - q[0]); crips.sort((p, q) => p[0] - q[0]);
+  // anchors: within ~8″ of each end, no more than ~4′ apart, nudged into open spots on the plate
+  const onPlate = [...posts, ...full, ...crips];
+  const nA = Math.max(2, Math.ceil((plate - 16) / 48) + 1), anchors = [];
+  const free = (x) => onPlate.every(([a, b]) => x + 1.25 <= a || x - 1.25 >= b);
+  for (let i = 0; i < nA; i++) {
+    const x0 = 8 + ((plate - 16) * i) / (nA - 1);
+    let best = x0;
+    for (let d = 0; d <= 20; d += 0.25) { if (free(x0 + d)) { best = x0 + d; break; } if (free(x0 - d)) { best = x0 - d; break; } }
+    anchors.push(Math.round(best * 4) / 4);
+  }
+  return { ok: true, P, T, L, Hb, bd, W, Hr, uW, uH, unit, nC, C, plate, end, gap, fill, tpB, roTop, roBot, sillBot, crip, stud, post, ro, full, crips, posts, joints, anchors };
+}
+
+// ---------- svg helpers (plan coords: y up; svg y = -y) ----------
+const DEFS = `<defs>
+  <pattern id="hatch" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" class="hl"/></pattern>
+  <pattern id="hatch2" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="1.6" class="hl"/></pattern>
+</defs>`;
+const r2 = (v) => +v.toFixed(3);
+function R(x1, y1, x2, y2, cls, title) {
+  const x = Math.min(x1, x2), w = Math.abs(x2 - x1), yt = Math.max(y1, y2), h = Math.abs(y2 - y1);
+  return `<rect x="${r2(x)}" y="${r2(-yt)}" width="${r2(w)}" height="${r2(h)}" class="${cls}">${title ? `<title>${title}</title>` : ""}</rect>`;
+}
+function Tx(x, y, s, cls = "lbl", rot = 0, anchor = "middle") {
+  return `<text x="${r2(x)}" y="${r2(-y)}" class="${cls}" text-anchor="${anchor}" dominant-baseline="central"${rot ? ` transform="rotate(${rot} ${r2(x)} ${r2(-y)})"` : ""}>${s}</text>`;
+}
+const Ln = (x1, y1, x2, y2, cls) => `<line x1="${r2(x1)}" y1="${r2(-y1)}" x2="${r2(x2)}" y2="${r2(-y2)}" class="${cls}"/>`;
+const tag = (x, y, t) => `<g class="tag"><circle cx="${r2(x)}" cy="${r2(-y)}" r="2.1"/>${Tx(x, y, t, "")}</g>`;
+const uniq = (a) => [...new Set(a.map((v) => r2(v)))].sort((p, q) => p - q);
+const tw = (s, fs) => s.replace(/[¹²³⁵⁷⁹⁄₁₂₃₅₆₇₉]/g, "").length * fs * 0.55;
+function hDim(o, xs, y, from, labels) {
+  xs = uniq(xs);
+  const dir = Math.sign(y - from) || -1;
+  o.push(Ln(xs[0], y, xs.at(-1), y, "dim"));
+  for (const x of xs) { o.push(Ln(x, from, x, y + dir * 1.2, "dim")); o.push(Ln(x - 0.9, y - 0.9, x + 0.9, y + 0.9, "tick")); }
+  for (let i = 0; i < xs.length - 1; i++) {
+    const a = xs[i], b = xs[i + 1], t = labels?.[i] ?? fr(b - a);
+    o.push(Tx((a + b) / 2, b - a > tw(t, 2.6) + 1 ? y + 1.8 : y - 2.3, t, "dimt"));
+  }
+}
+function vDim(o, ys, x, from, labels, side = 1) {
+  ys = uniq(ys);
+  const dir = Math.sign(x - from) || 1;
+  o.push(Ln(x, ys[0], x, ys.at(-1), "dim"));
+  for (const y of ys) { o.push(Ln(from, y, x + dir * 1.2, y, "dim")); o.push(Ln(x - 0.9, y - 0.9, x + 0.9, y + 0.9, "tick")); }
+  for (let i = 0; i < ys.length - 1; i++) {
+    const a = ys[i], b = ys[i + 1], t = labels?.[i] ?? fr(b - a);
+    if (b - a > tw(t, 2.6) + 1) o.push(Tx(x - side * 1.8, (a + b) / 2, t, "dimt", -90));
+    else o.push(Tx(x + side * 1.6, (a + b) / 2, t, "dimt", 0, side > 0 ? "start" : "end"));
+  }
+}
+
+// ---------- framing elevation ----------
+function elevation(g) {
+  const { P, T, plate, Hb, bd, ro, full, crips, fill, roTop, roBot, sillBot, tpB, W, Hr, uW, uH, stud, post, crip, anchors, nC } = g;
+  const top = Hb + bd, ML = 30, MR = 17, MT = 14, MB = 27;
+  const o = [`<svg class="dwg" viewBox="${-ML} ${-(top + MT)} ${plate + ML + MR} ${top + MT + MB}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="East wall framing elevation, seen from inside">`, DEFS];
+  o.push(R(-5, -3.5, plate + 5, 0, "m-slab", "existing slab and tile"), Ln(-5, 0, plate + 5, 0, "tick"));
+  o.push(R(0, Hb, plate, top, "m-oldbg"), R(0, Hb, plate, top, "m-old", `existing ${S.beam} beam`));
+  o.push(Tx(plate / 2, Hb + bd / 2, `existing ${S.beam} beam · the header over both windows`, "lbl"));
+  o.push(R(0, 0, plate, T, "m-pt", `PT 2x4 bottom plate, ${both(plate)}`));
+  for (const [a, b] of g.posts) {
+    o.push(R(a, T, b, Hb, "m-post", `PT 4x4 post, ${fr(post)}`));
+    o.push(Tx((a + b) / 2, (T + Hb) / 2 - 14, `PT 4x4 post · ${fr(post)}`, "lbl", -90));
+  }
+  o.push(R(P, tpB, plate - P, Hb, "m-new", `2x4 top plate, ${both(g.L)}, screwed up into the beam`));
+  for (const [a, b, k] of full) o.push(R(a, T, b, tpB, k === "X" || k === "S" ? "m-extra" : "m-new", `stud, ${fr(stud)}`));
+  const grpLbl = (a, b, t) => o.push(Tx((a + b) / 2, (T + tpB) / 2 - 14, t, "lbl", -90));
+  grpLbl(ro[0][0] - 3, ro[0][0], `2 studs · ${fr(stud)}`);
+  grpLbl(ro[0][1], ro[1][0], `${nC} studs · ${fr(stud)}`);
+  grpLbl(ro[1][1], ro[1][1] + 3, `2 studs · ${fr(stud)}`);
+  for (const [a, b, k] of full) if (k === "X" || k === "S") grpLbl(a, b, `stud · ${fr(stud)}`);
+  ro.forEach(([a, b], i) => {
+    if (fill) { o.push(R(a, roTop, b, tpB, "m-new", `2x4 on edge, ${fr(W)}`)); o.push(Tx((a + b) / 2, (roTop + tpB) / 2, "2x4 on edge (filler)", "lbl")); }
+    o.push(R(a, sillBot, b, sillBot + 1.5, "m-new", `rough sill, ${fr(W)}`), R(a, sillBot + 1.5, b, roBot, "m-new", `rough sill, ${fr(W)}`));
+    o.push(Tx((a + b) / 2, sillBot + 1.5, "double 2x4 rough sill", "lbl"));
+    o.push(R(a, roBot, b, roTop, "ro", `rough opening ${fr(W)} × ${fr(Hr)}`));
+    o.push(R(a + (W - uW) / 2, roBot + 0.125, b - (W - uW) / 2, roBot + 0.125 + uH, "glass", `window ${fr(uW)} × ${fr(uH)}`));
+    const cx = (a + b) / 2, cy = (roBot + roTop) / 2;
+    o.push(Tx(cx, cy + 9, `Window ${i + 1}`, "lbl big"));
+    o.push(Tx(cx, cy + 4, `rough opening ${fr(W)} × ${fr(Hr)}`, "lbl acc"));
+    o.push(Tx(cx, cy, `window ${fr(uW)} × ${fr(uH)}`, "lbl m"));
+    o.push(Tx(cx, cy - 5, `the beam spans this (${fr(W)})`, "lbl m"));
+    o.push(Tx(cx, cy - 8.5, `sit it on the sill, ½″ gap at the head`, "lbl m"));
+  });
+  for (const [a, b] of crips) { o.push(R(a, T, b, sillBot, "m-new", `cripple, ${fr(crip)}`)); o.push(Tx((a + b) / 2, (T + sillBot) / 2, fr(crip), "lbl", -90)); }
+  for (const x of anchors) o.push(`<circle cx="${r2(x)}" cy="${r2(-0.75)}" r=".75" class="anc"><title>concrete anchor at ${fr(x)}</title></circle>`);
+  // tags
+  const bay = g.gap > 6 ? P + g.gap / 2 : -9;
+  o.push(Ln(bay, 6, bay, 1.1, "lead"), tag(bay, 8, "B"));
+  o.push(Ln(bay, Hb - 6.5, bay, Hb - 1.1, "lead"), tag(bay, Hb - 8.5, "C"));
+  o.push(tag(P / 2, Hb - 8.5, "A"), tag(plate - P / 2, Hb - 8.5, "A"));
+  o.push(tag(ro[0][0] - 1.5, roTop - 8, "D"), tag(ro[1][1] + 1.5, roTop - 8, "D"), tag((ro[0][1] + ro[1][0]) / 2, roTop - 8, "E"));
+  ro.forEach(([a, b]) => {
+    if (fill) o.push(tag(a + 6, (roTop + tpB) / 2, "F"));
+    o.push(tag(a + 6, sillBot + 1.5, "G"));
+  });
+  const c1 = crips.find(([a]) => a > ro[0][0] + 4) || crips[0];
+  o.push(tag((c1[0] + c1[1]) / 2, T + (sillBot - T) * 0.72, "H"));
+  // dimensions
+  const chain = [0, P, ...(g.gap > 0.01 ? [ro[0][0] - 3] : []), ro[0][0], ro[0][1], ro[1][0], ro[1][1], ...(g.gap > 0.01 ? [ro[1][1] + 3] : []), plate - P, plate];
+  hDim(o, chain, -9, -3.5);
+  hDim(o, [0, plate], -19, -9.5, [`bottom plate ${both(plate)}`]);
+  hDim(o, [P, plate - P], top + 5, top, [`clear between the posts ${both(g.L)}`]);
+  o.push(Tx(0, top + 10.5, "◀ NORTH", "lbl acc", 0, "start"), Tx(plate, top + 10.5, "SOUTH ▶", "lbl acc", 0, "end"));
+  vDim(o, [0, T, sillBot, roBot, roTop, Hb, top], plate + 7, plate, null, 1);
+  vDim(o, [0, roBot], -7, 0, [`sill ${fr(roBot)}`], -1);
+  vDim(o, [0, roTop], -15, 0, [`RO top ${fr(roTop)} (${ftin(roTop)})`], -1);
+  vDim(o, [0, Hb], -23, 0, [`beam ${fr(Hb)} (${ftin(Hb)})`], -1);
+  o.push("</svg>");
+  return o.join("");
+}
+
+// ---------- sheathing (outside view: north on the right) ----------
+function sheathing(g) {
+  const { P, T, plate, Hb, bd, ro, full, crips, fill, roTop, roBot, sillBot, tpB, joints } = g;
+  const top = Hb + bd, X = (x) => plate - x, ML = 12, MR = 14, MT = 12, MB = 18;
+  const o = [`<svg class="dwg" viewBox="${-ML} ${-(top + MT)} ${plate + ML + MR} ${top + MT + MB}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sheathing layout, seen from outside">`, DEFS];
+  o.push(R(-5, -3.5, plate + 5, 0, "m-slab"), Ln(-5, 0, plate + 5, 0, "tick"));
+  const edges = [0, ...joints, plate];
+  for (let i = 0; i < edges.length - 1; i++) o.push(R(X(edges[i + 1]), 0, X(edges[i]), top, "sheet", `sheet ${i + 1}`));
+  const gh = (a, b, y1, y2) => o.push(R(X(b), y1, X(a), y2, "ghost"));
+  gh(0, plate, 0, T); gh(0, plate, Hb, top); gh(P, plate - P, tpB, Hb);
+  for (const [a, b] of g.posts) gh(a, b, T, Hb);
+  for (const [a, b] of full) gh(a, b, T, tpB);
+  for (const [a, b] of crips) gh(a, b, T, sillBot);
+  for (const [a, b] of ro) { gh(a, b, sillBot, roBot); if (fill) gh(a, b, roTop, tpB); }
+  for (const [a, b] of ro) {
+    o.push(R(X(b), roBot, X(a), roTop, "cut", "cut out after nailing"));
+    o.push(Tx(X((a + b) / 2), (roBot + roTop) / 2 + 2.5, "cut out after nailing", "lbl acc"), Tx(X((a + b) / 2), (roBot + roTop) / 2 - 2, `${fr(b - a)} × ${fr(roTop - roBot)}`, "lbl m"));
+  }
+  for (const j of joints) {
+    const r = ro.find(([a, b]) => j > a && j < b);
+    if (r) o.push(Ln(X(j), 0, X(j), roBot, "joint"), Ln(X(j), roTop, X(j), top, "joint"));
+    else o.push(Ln(X(j), 0, X(j), top, "joint"));
+  }
+  for (let i = 0; i < edges.length - 1; i++) {
+    const a = edges[i], b = edges[i + 1], cx = X((a + b) / 2);
+    o.push(tag(cx, Math.min(sillBot * 0.62, 11), String(i + 1)));
+    o.push(Tx(cx, Math.min(sillBot * 0.62, 11) - 4.2, `${fr(b - a)} × ${fr(top)}`, "lbl"));
+  }
+  hDim(o, edges.map(X), -9, -3.5);
+  vDim(o, [0, top], plate + 7, plate, [`${fr(top)} slab to beam top`], 1);
+  o.push(Tx(0, top + 7, "◀ SOUTH", "lbl acc", 0, "start"), Tx(plate, top + 7, "NORTH ▶", "lbl acc", 0, "end"));
+  o.push("</svg>");
+  return o.join("");
+}
+
+// ---------- tables ----------
+const row = (cells, cls = "") => `<tr${cls ? ` class="${cls}"` : ""}>${cells.map((c) => (typeof c === "object" ? `<td class="${c.c}">${c.t}</td>` : `<td>${c}</td>`)).join("")}</tr>`;
+const N = (t) => ({ c: "n", t });
+const TG = (t) => (t ? `<span class="tagc">${t}</span>` : "");
+
+function tables(g) {
+  const { P, plate, ro, full, crips, anchors, stud, post, crip, W, Hr, fill, nC } = g;
+  // layout
+  const L = [];
+  const seg = (t, name, a, b, onTop = true) => L.push(row([TG(t), name, N(rng(a, b)), N(onTop ? rng(a - P, b - P) : "—")]));
+  L.push(`<tr><th></th><th>Mark</th><th style="text-align:right">Bottom plate</th><th style="text-align:right">Top plate</th></tr>`);
+  seg("A", "North post", 0, P, false);
+  for (const [a, b, k] of full) if ((k === "X" || k === "S") && b <= ro[0][0]) seg("", "Stud (extra)", a, b);
+  seg("D", "2 studs", ro[0][0] - 3, ro[0][0]);
+  seg("", "<b>Window 1 opening</b>", ro[0][0], ro[0][1]);
+  seg("E", `${nC} studs (the wall's center is ${fr(plate / 2)} / ${fr(plate / 2 - P)})`, ro[0][1], ro[1][0]);
+  seg("", "<b>Window 2 opening</b>", ro[1][0], ro[1][1]);
+  seg("D", "2 studs", ro[1][1], ro[1][1] + 3);
+  for (const [a, b, k] of full) if ((k === "X" || k === "S") && a >= ro[1][1]) seg("", "Stud (extra)", a, b);
+  seg("A", "South post", plate - P, plate, false);
+  L.push(row([TG("H"), "Cripples (bottom plate only)", { c: "", t: crips.map(([a, b]) => rng(a, b)).join(", ") }, N("—")]));
+  L.push(row([`<i class="sw anc"></i>`, "Anchors (centers, in open spots)", { c: "", t: anchors.map((x) => fr(x)).join(", ") }, N("—")]));
+  $("layout").innerHTML = L.join("");
+
+  // heights
+  const H = [`<tr><th>Piece</th><th style="text-align:right">From</th><th style="text-align:right">To</th><th style="text-align:right">Size</th></tr>`];
+  const h = (name, a, b) => H.push(row([name, N(fr(a)), N(both(b)), N(fr(b - a))]));
+  h("Bottom plate (PT)", 0, 1.5);
+  h("Cripples", 1.5, g.sillBot);
+  h("Rough sill (2 flat 2x4s)", g.sillBot, g.roBot);
+  h("<b>Window opening</b>", g.roBot, g.roTop);
+  if (fill) h("Filler (2x4 on edge)", g.roTop, g.tpB);
+  h("Top plate", g.tpB, g.Hb);
+  h(`Existing beam (${S.beam})`, g.Hb, g.Hb + g.bd);
+  H.push(row(["Studs (plate to plate)", N(""), N(""), N(fr(stud))]), row(["Posts (bottom plate to beam)", N(""), N(""), N(fr(post))]));
+  $("heights").innerHTML = H.join("");
+  const u = (S.beam === "4x6" ? 0.4 : 0.8) * (W / 64.5) ** 2, sag = (S.beam === "4x6" ? 0.05 : 0.19) * (W / 64.5) ** 4;
+  $("beamcheck").innerHTML = `<b>Beam check (rough):</b> the beam's longest span is one opening, ${fr(W)}. That's about <b>${Math.round(u * 100)}%</b> of what a ${S.beam} can carry, with about ${fr(Math.max(sag, 1 / 16))} of sag under a full snow load${u > 1 ? ` — <b style="color:var(--cp-danger)">over the limit: add a header or a bigger beam</b>` : ""}. ${S.beam === "4x4" ? "A 4x6 would be about " + Math.round(0.4 * (W / 64.5) ** 2 * 100) + "%." : ""} Leave the ½″ gap above each window so the beam never rests on it.`;
+
+  // cut list + stock packing
+  const pieces = [];
+  full.forEach(([, , k]) => pieces.push({ len: stud, t: k === "E" ? "E" : "D" }));
+  if (fill) for (let i = 0; i < 2; i++) pieces.push({ len: W, t: "F" });
+  for (let i = 0; i < 4; i++) pieces.push({ len: W, t: "G" });
+  crips.forEach(() => pieces.push({ len: crip, t: "H" }));
+  const STOCK = [[92.625, "2x4 studs, 92⅝″ precut"], [104.625, "2x4 studs, 104⅝″ precut"], [120, "2x4 × 10′"], [144, "2x4 × 12′"], [168, "2x4 × 14′"], [192, "2x4 × 16′"]];
+  const maxp = Math.max(...pieces.map((p) => p.len));
+  const [stock, stockName] = STOCK.find(([s]) => s >= maxp) || STOCK.at(-1);
+  const bins = [];
+  [...pieces].sort((p, q) => q.len - p.len).forEach((p) => {
+    const need = p.len + 0.125, bin = bins.find((b) => b.left >= p.len);
+    if (bin) { bin.left -= need; bin.items.push(p); } else bins.push({ left: stock - need, items: [p] });
+  });
+  const spares = Math.max(2, Math.ceil(bins.length * 0.15));
+  const plateStock = (need) => { for (const f of [8, 10, 12, 14, 16]) if (f * 12 >= need + 0.5) return `${f}′`; return `16′ (2 pieces, joint under a stud)`; };
+  const extras = full.filter(([, , k]) => k === "X" || k === "S").length;
+  const C = [`<tr><th></th><th>Piece</th><th style="text-align:right">Qty</th><th style="text-align:right">Cut length</th><th>Notes</th></tr>`];
+  C.push(row([TG("A"), "PT 4x4 corner posts", N(2), N(both(post)), "Cut each to fit snug between the bottom plate and the beam."]));
+  C.push(row([TG("B"), "PT 2x4 bottom plate", N(1), N(both(plate)), `From a ${plateStock(plate)}. Runs under both posts, on sill seal.`]));
+  C.push(row([TG("C"), "2x4 top plate", N(1), N(both(g.L)), `From a ${plateStock(g.L)}. Between the posts, screwed up into the beam.`]));
+  C.push(row([TG("D"), "Studs, outer side of each window (doubled)", N(4), N(fr(stud)), "Full height, tight to the opening."]));
+  C.push(row([TG("E"), "Studs between the windows", N(nC), N(fr(stud)), "Full height, nailed into one pack."]));
+  if (extras) C.push(row(["", "Extra studs (wide end bay / sheathing joint)", N(extras), N(fr(stud)), "Darker on the drawing."]));
+  if (fill) C.push(row([TG("F"), "Filler over each window, 2x4 on edge", N(2), N(fr(W)), "Under the top plate; screw through the studs into its ends."]));
+  C.push(row([TG("G"), "Rough sills, 2 flat per window", N(4), N(fr(W)), `Top of sill at ${fr(g.roBot)}. Set the first one dead level.`]));
+  C.push(row([TG("H"), "Cripples under the sills", N(crips.length), N(fr(crip)), "Cut to fit at each spot if the slab slopes."]));
+  $("cuts").innerHTML = C.join("");
+  const nStudLike = bins.length;
+  $("cutnote").innerHTML = `D through H all come out of <b>${nStudLike} ${stockName}</b> (the cripples come from the sill and filler offcuts). Buy <b>${spares}</b> extra for crooked ones.`;
+
+  // shopping
+  const nShore = Math.ceil(g.L / 24) + 1;
+  const screws = Math.ceil((full.length * 6 + crips.length * 4 + 32 + (fill ? 8 : 0) + Math.ceil(g.L / 8) + 30) / 50) * 50;
+  const nSheets = g.joints.length + 1, tall = g.Hb + g.bd > 96;
+  const Sx = [`<tr><th>Item</th><th style="text-align:right">Buy</th><th>For</th></tr>`];
+  const grp = (t) => Sx.push(row([t, "", ""], "grp"));
+  const it = (a, b, c) => Sx.push(row([a, N(b), c]));
+  grp("Lumber");
+  it("PT 4x4 × 8′, ground-contact rated", "1", `The second corner post (you have one). Both get cut to about ${fr(post)}.`);
+  it(`PT 2x4 × ${plateStock(plate)}`, "1", "Bottom plate");
+  it(`2x4 × ${plateStock(g.L)}`, "1", "Top plate");
+  it(stockName, String(nStudLike + spares), `${nStudLike} for the framing + ${spares} spare`);
+  it(`Sheathing, 4×8${tall ? " (wall is over 8′: get 4×9s)" : ""}: 7/16″ OSB or ½″ (15/32″) CDX plywood`, String(nSheets), "The east wall. Or ZIP System 7/16″ + ZIP tape and skip the housewrap.");
+  grp("Temporary shoring (reuse the wood later)");
+  it(`2x4 × ${plateStock(g.L)}`, "2", "Top and bottom plate of the temporary wall");
+  it(STOCK[0][1], String(nShore), "Cut to fit, about every 2′");
+  grp("Hardware");
+  it("⅜″ × 4″ concrete screw anchors (Simpson Titen HD or Tapcon+), with washers", String(anchors.length), "Bottom plate to slab. Screw anchors are kinder near a slab edge than wedge anchors. ⅜″ masonry bit + hammer drill.");
+  it("Foam sill seal, 3½″ roll", "1", "Under the bottom plate");
+  it("Simpson A35 framing angles", "8", "2 at the top and 2 at the bottom of each post");
+  it("Simpson SD #9 × 1½″ connector screws (or 10d × 1½″ connector nails)", "1 box", "For the A35s");
+  it("3″ exterior construction screws, rated for treated lumber (or 16d galvanized nails)", `≈${screws}`, "Framing");
+  it("8d galvanized ring-shank nails (or 2⅜″ gun nails)", "2 lb", "Sheathing");
+  it("Composite shims", "1 pack", "Shoring + windows");
+  grp("If the windows go in too");
+  it("Flexible flashing, 9″ (sill pans)", "1 roll", "");
+  it("Flashing tape, 4″", "1 roll", "Fins + seams");
+  it("Housewrap + cap staples", "1 small roll", "Skip it with ZIP sheathing");
+  it("1¾″ galvanized roofing nails", "1 lb", "Window fins, or whatever the window's instructions say");
+  it("Low-expansion window & door foam", "1 can", "Not regular foam; it can bow the frames");
+  grp("Later");
+  it("R-15 batts for 2x4 walls", "1 bag", "After any wiring");
+  $("shop").innerHTML = Sx.join("");
+
+  // sheathing note, steps, rough-ins, notes
+  $("sheathnote").innerHTML = `Hang ${nSheets} sheets vertically, starting at the north corner, cut to ${fr(g.Hb + g.bd)} tall${nSheets > 1 ? ` (the last one ripped to ${fr(plate - 48 * (nSheets - 1))} wide)` : ""}. Every joint lands on a cripple below the windows and on the filler, plate and beam above. End flush with the outside of the posts. Nail 8d every 6″ on the edges and 12″ in the field, <b>including into the posts, both plates and the beam</b>; that ties the wall to the slab and the roof and stops racking. Cut the window holes after nailing, with a flush-trim router bit or a saw run from inside along the framing.`;
+  $("steps").innerHTML = [
+    `<b>Shore the roof first.</b> Build a temporary 2x4 wall 2–3′ inside the east wall: top plate across the rafters (find them first), studs about every 2′, tapped snug with shims. Scrap plywood under it protects the mosaic. Don't pull a post or the old wall without it; that beam can't carry the roof across ${ftin(g.L)} alone.`,
+    `<b>Tear out</b> the old windows, knee wall, studs, bottom plate and the rotten post(s).`,
+    `<b>Check the beam:</b> confirm 4x4 or 4x6 (set it above), look for rot, and find any splice. A splice has to sit over a post or the ${nC}-stud pack; if it lands over a window, add a stud pack under it or replace that piece. Pull a string along the bottom. If it sags, jack it straight with a bottle jack and a 4x4, ⅛″ at a time, before you measure.`,
+    `<b>Measure</b> the slab to the beam at both posts and the middle, and between the posts. Type the numbers in above. Slabs slope to drain, so cut every stud and cripple to its own spot.`,
+    `<b>Bottom plate:</b> PT 2x4, full length under both posts, on sill seal. Lay out both plates together (table above). Set the ${anchors.length} anchors in open spots, not under a stud.`,
+    `<b>Posts:</b> cut each to fit snug (about ${fr(post)}), stand it on the plate, plumb it both ways, and put 2 A35s at the top (into the beam) and 2 at the bottom.`,
+    `<b>Top plate:</b> marks facing down, up under the beam between the posts, with 3″ screws up into the beam every 16″, staggered.`,
+    `<b>Studs:</b> cut each to fit snug (about ${fr(stud)}), crowns all one way, 3 toe-screws at each end. Screw the doubles and the ${nC}-stud pack together every 12″.`,
+    ...(fill ? [`<b>Fillers:</b> a 2x4 on edge under the top plate in each opening, screwed in through the studs.`] : []),
+    `<b>Rough sills:</b> mark ${fr(g.roBot)} on the studs (top of the sill). Cut the cripples to fit, set the first sill dead level on them, then nail the second on top. Check each opening: ${fr(W)} wide × ${fr(Hr)} tall, with the diagonals within ⅛″.`,
+    `<b>Sheathe it</b> (layout above), then wrap, flash and set the windows per their instructions. Sit each window on its sill and leave the ½″ at the head; the beam needs room to flex.`,
+    `<b>Pull the shoring</b> once every post and stud is in tight.`,
+  ].map((t) => `<li>${t}</li>`).join("");
+  $("rough").innerHTML = [
+    `<b>Outlets:</b> the ${fr(Math.max(g.gap, 0))} end bays and the bays under the sills take a box, e.g. one by the daybed and one by the desk.`,
+    `<b>Outward floods:</b> in the mockup they sit about 6″ in from each corner, just under the roof edge (about 6′-7″ up). That's in the end bay: add a flat 2x block there for the box and run the wire now.`,
+    `<b>Smart film</b> (if you do it later): leave a low-voltage wire run to the edge of each window opening.`,
+    `<b>Insulation</b> goes in after the wiring: R-15 batts in the bays, and low-expansion foam around the window frames.`,
+  ].map((t) => `<li>${t}</li>`).join("");
+  $("notes").innerHTML = [
+    `A rough plan from the measurements above, <b>not engineering</b>. The beam check assumes light roof loads (about 20 psf snow).`,
+    `The window size is assumed to be the window itself, with the rough opening ½″ bigger. If the label says the <b>rough opening</b> is 64 × 61, switch “That size is the…”.`,
+    `A 2x4 wall (3½″) is flush with the 4x4 posts and beam.`,
+    `Anything touching PT lumber needs hot-dip galvanized or treated-lumber-rated fasteners and connectors.`,
+    `Turning a porch into a four-season room usually needs a permit.`,
+  ].map((t) => `<li>${t}</li>`).join("");
+}
+
+// ---------- wiring ----------
+const IDS = { L: "in-L", H: "in-H", beam: "in-beam", ww: "in-ww", wh: "in-wh", is: "in-is", head: "in-head", center: "in-center" };
+function syncInputs() { for (const k in IDS) $(IDS[k]).value = S[k]; }
+function render() {
+  const g = calc();
+  for (const k of ["L", "H", "ww", "wh"]) $(IDS[k]).classList.toggle("bad", !!g.bad?.[k]);
+  const b = $("banner");
+  window.__g = g;
+  document.body.classList.toggle("stale", !g.ok);
+  if (!g.ok) {
+    b.className = "banner err";
+    b.innerHTML = g.errs ? g.errs.join("<br>") : "Check the highlighted measurement (inches, or feet like 13′ 2″).";
+    return;
+  }
+  b.className = "banner";
+  b.innerHTML = `<b>Rough openings ${fr(g.W)} × ${fr(g.Hr)}</b>, ${fr(g.end)} in from each post, sills at <b>${fr(g.roBot)}</b>, tops at <b>${fr(g.roTop)} (${ftin(g.roTop)})</b>. Studs <b>${fr(g.stud)}</b>, cripples <b>${fr(g.crip)}</b>, posts <b>${fr(g.post)}</b>.`;
+  $("elev").innerHTML = elevation(g);
+  $("sheath").innerHTML = sheathing(g);
+  tables(g);
+}
+function persist() {
+  const p = new URLSearchParams();
+  for (const k in DEF) if (S[k] !== DEF[k]) p.set(k, S[k]);
+  if (QS.get("scoutTheme")) p.set("scoutTheme", QS.get("scoutTheme"));
+  const q = p.toString();
+  history.replaceState(null, "", location.pathname + (q ? "?" + q : ""));
+}
+for (const k in IDS) $(IDS[k]).addEventListener("input", (e) => { S[k] = e.target.value; render(); persist(); });
+$("reset").onclick = () => { Object.assign(S, DEF); syncInputs(); render(); persist(); };
+$("print").onclick = () => window.print();
+syncInputs();
+render();
+window.__set = (o) => { Object.assign(S, o); syncInputs(); render(); };
+window.__ready = true;
+</script>
+</body>
+</html>
